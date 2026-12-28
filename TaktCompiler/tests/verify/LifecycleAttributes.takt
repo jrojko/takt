@@ -1,0 +1,52 @@
+// Runtime test (tests/Integration/test_lifecycleattributes.py): the other forms of R09 and R11 – a [Startup] method,
+// 'on cycleStart' and a [CycleEnd] method. Order digits: 1 startup, 2 cycle start, 3 Takt(), 4 cycle end.
+global int Startups;        global int Order;           global bool StartupFirst;
+global int Starts;          global int Takts;           global int Ends;
+global int Violations;      global int FirstSum;
+global int SnapStarts;      global int SnapTakts;       global int SnapEnds;
+
+program LifecycleAttributes
+{
+    int phase;
+
+    void Log(int digit) { if (Ends == 0) Order = Order * 10 + digit; }
+
+    [Startup]
+    void Prepare()
+    {
+        Startups = Startups + 1;
+        StartupFirst = firstCycle();
+        Log(1);
+    }
+
+    on cycleStart
+    {
+        if (phase != 0 && phase != 4) Violations = Violations + 1;
+        phase = 2;
+        Starts = Starts + 1;
+        if (firstCycle()) FirstSum = FirstSum + 1;
+        Log(2);
+    }
+
+    void Takt()
+    {
+        if (phase != 2) Violations = Violations + 1;
+        phase = 3;
+        Takts = Takts + 1;
+        if (firstCycle()) FirstSum = FirstSum + 10;
+        Log(3);
+    }
+
+    [CycleEnd]
+    void Finish()
+    {
+        if (phase != 3) Violations = Violations + 1;
+        phase = 4;
+        if (firstCycle()) FirstSum = FirstSum + 100;
+        Log(4);
+        Ends = Ends + 1;
+        SnapStarts = Starts;
+        SnapTakts = Takts;
+        SnapEnds = Ends;
+    }
+}

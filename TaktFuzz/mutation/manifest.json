@@ -1,0 +1,844 @@
+{
+ "mutants": {
+  "H-R3-01": {
+   "set": "H",
+   "part": "tuning",
+   "sha256": "c3c0db133de522b7",
+   "added": "2026-12-17"
+  },
+  "H-R3-02": {
+   "set": "H",
+   "part": "tuning",
+   "sha256": "8d79a81729feb0b6",
+   "added": "2026-12-17"
+  },
+  "H-R3-03": {
+   "set": "H",
+   "part": "validation",
+   "sha256": "0fa6538476b5df35",
+   "added": "2026-12-17"
+  },
+  "H-R3-04": {
+   "set": "H",
+   "part": "validation",
+   "sha256": "02fe896fc694f4ce",
+   "added": "2026-12-17"
+  },
+  "H-R3-05": {
+   "set": "H",
+   "part": "tuning",
+   "sha256": "dea5d4b446688b2e",
+   "added": "2026-12-17"
+  },
+  "H-R3-06": {
+   "set": "H",
+   "part": "tuning",
+   "sha256": "e1c5f6413d9949fa",
+   "added": "2026-12-17"
+  },
+  "H-R3-07": {
+   "set": "H",
+   "part": "tuning",
+   "sha256": "3813685daf014664",
+   "added": "2026-12-17"
+  },
+  "H-R3-08": {
+   "set": "H",
+   "part": "tuning",
+   "sha256": "dda0d9f80f2a3f7f",
+   "added": "2026-12-17"
+  },
+  "H-R3-09": {
+   "set": "H",
+   "part": "tuning",
+   "sha256": "c8fe94c3210e4c41",
+   "added": "2026-12-17"
+  },
+  "H-D098": {
+   "set": "H",
+   "part": "tuning",
+   "sha256": "3306843100bb46c4",
+   "added": "2026-12-17"
+  },
+  "H-N-001": {
+   "set": "H",
+   "part": "validation",
+   "sha256": "0188bea85ce92000",
+   "added": "2026-12-17"
+  },
+  "H-N-002": {
+   "set": "H",
+   "part": "validation",
+   "sha256": "280a75a46108376e",
+   "added": "2026-12-17"
+  },
+  "H-N-003": {
+   "set": "H",
+   "part": "validation",
+   "sha256": "203e66fe6c05e56a",
+   "added": "2026-12-17"
+  },
+  "H-N-004": {
+   "set": "H",
+   "part": "tuning",
+   "sha256": "f53870b67f34ce6a",
+   "added": "2026-12-17"
+  },
+  "H-N-005": {
+   "set": "H",
+   "part": "tuning",
+   "sha256": "62b0bd8692bfacaa",
+   "added": "2026-12-17"
+  },
+  "S-LT-LE": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "8528aa8b1ddaeee7",
+   "added": "2026-12-17"
+  },
+  "S-LT-LE-REAL": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "96c2de5f7c620b90",
+   "added": "2026-12-17"
+  },
+  "S-GT-UNSIGNED": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "de4f2e1ea633ae5c",
+   "added": "2026-12-17"
+  },
+  "S-DIV-UNSIGNED": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "23fa54d39de6c828",
+   "added": "2026-12-17"
+  },
+  "S-REM-SIGNED": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "d6971eaa257289d7",
+   "added": "2026-12-17"
+  },
+  "S-ULF-SIGNED": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "592cb5ad1c31828d",
+   "added": "2026-12-17",
+   "equivalent": "implicit integer -> float: the language rejects implicit uint -> float (TK2001, TK2002 in operators, clamp), byte and ushort already compute signed, so ILF and ULF never differ; replaced by S-ULF-EXPLICIT (2026-12-18)"
+  },
+  "S-EXT-SHORT": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "5ae2c34dfadff4ba",
+   "added": "2026-12-17"
+  },
+  "S-EXT-LOAD-SBYTE": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "0944de3c54097569",
+   "added": "2026-12-17"
+  },
+  "S-SHL-MASK": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "3c458608d3cfbeb3",
+   "added": "2026-12-17"
+  },
+  "S-BYTE-TRUNC": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "d12b242a9a5ca9a1",
+   "added": "2026-12-17"
+  },
+  "S-EVAL-ORDER": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "cce571915bbbfeab",
+   "added": "2026-12-17"
+  },
+  "S-ARG-ORDER": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "c7d29f7b189a1519",
+   "added": "2026-12-17"
+  },
+  "S-NO-SHORT-CIRCUIT": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "1517807b27baa0fe",
+   "added": "2026-12-17"
+  },
+  "S-APPEND-NO-COPY": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "abcf185884e6b3f4",
+   "added": "2026-12-17",
+   "note": "survived campaign 1: the mutated path is the append to a tracked string (loss flag), which the generator does not produce; xUnit kills it (the IR differs); E6 found it equivalent on the target",
+   "equivalent": "on the target: without the snapshot `t += t` appends the target to itself with SCON, which copies the original text correctly on F2 (hand case of 5 capacities and 10 generated batches with 74 observed t += t, run 69, 2026-12-18); only the IR differs, which xUnit sees; replaced by S-TRK-SUFFIX-FLAG (2026-12-18)"
+  },
+  "S-STR-CAPACITY": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "2ef245aa35871ddc",
+   "added": "2026-12-17"
+  },
+  "S-ULF-EXPLICIT": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "ce9aee8633aa1f7d",
+   "added": "2026-12-18",
+   "note": "added 2026-12-18 after the split as the replacement of the equivalent S-ULF-SIGNED"
+  },
+  "S-TRK-SUFFIX-FLAG": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "5e2780c4c6226326",
+   "added": "2026-12-18",
+   "note": "added 2026-12-18 after the split as the replacement of the equivalent S-APPEND-NO-COPY"
+  },
+  "S-DO-CONTINUE": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "3dfb312b30306f09",
+   "added": "2026-12-23"
+  },
+  "S-FOR-BREAK": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "e5349168879eb7f0",
+   "added": "2026-12-23"
+  },
+  "S-WHILE-CONTINUE": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "5c5f8c80f56de9a4",
+   "added": "2026-12-23"
+  },
+  "S-SWITCH-BREAK": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "7727e2e7ad397b44",
+   "added": "2026-12-23"
+  },
+  "S-SWITCH-DEFAULT": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "5ba33e57b214ce31",
+   "added": "2026-12-23"
+  },
+  "S-SWITCH-NOBREAK": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "8ff799530b6197ae",
+   "added": "2026-12-23"
+  },
+  "S-SWITCH-SELECTOR": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "65b0fe261132f5d0",
+   "added": "2026-12-23"
+  },
+  "S-SWX-ORDER": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "b994cd683696763a",
+   "added": "2026-12-23"
+  },
+  "S-SWX-NAN": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "43880ff11584415b",
+   "added": "2026-12-23"
+  },
+  "S-BIT-READ-ORDER": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "539c1df8f1a253a2",
+   "added": "2026-12-23"
+  },
+  "S-BIT-WRITE-STALE": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "508e8257181f69e4",
+   "added": "2026-12-23"
+  },
+  "S-RANGE-READ-MASK": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "2555cba67ad37d4e",
+   "added": "2026-12-23"
+  },
+  "S-RANGE-WRITE-KEEP": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "0f64ed16f0937bbb",
+   "added": "2026-12-23"
+  },
+  "S-FLAGS-OLD": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "60a0da8b8f239683",
+   "added": "2026-12-23"
+  },
+  "S-CHAIN-LAST": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "071a99eaf96b4fec",
+   "added": "2026-12-23"
+  },
+  "S-IN-UPPER": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "95496705b3305cf1",
+   "added": "2026-12-23"
+  },
+  "S-IN-LIST-FIRST": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "e5d94e0dd1e4379d",
+   "added": "2026-12-23"
+  },
+  "S-SAT-32": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "4ff800a0ad79685f",
+   "added": "2026-12-23"
+  },
+  "S-CLAMP-ORDER": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "a41037c94c4204b3",
+   "added": "2026-12-23"
+  },
+  "S-DIM-STRIDE": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "0e22ea6a0cf7c41c",
+   "added": "2026-12-23"
+  },
+  "S-HAS-ALL": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "4cb98be1e504dc2b",
+   "added": "2026-12-23"
+  },
+  "S-SHIFT-RIGHT-ASSOC": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "a010f6959793ddf9",
+   "added": "2026-12-23"
+  },
+  "S-DAY-TRUNC": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "4f2ada88225dabd4",
+   "added": "2026-12-23"
+  },
+  "S-WEEKDAY-NEG": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "209f1edbe36f9f50",
+   "added": "2026-12-23"
+  },
+  "S-DIFF-LIMIT": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "5e763bb58e4ffe6b",
+   "added": "2026-12-23"
+  },
+  "S-SHIFT-ROUND": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "6c3a60b66b9ec0d9",
+   "added": "2026-12-23"
+  },
+  "S-LEAP-400": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "531a7123287ed67b",
+   "added": "2026-12-23"
+  },
+  "S-RISING-FIRST": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "9282aac4c1ef2bac",
+   "added": "2026-12-23"
+  },
+  "S-CHANGED-FIRST": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "a90018490a89c449",
+   "added": "2026-12-23"
+  },
+  "S-ONCE-AFTER": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "ddc333c4ceafad71",
+   "added": "2026-12-23"
+  },
+  "S-AFTER-AGAIN": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "9ddccb9d16994f31",
+   "added": "2026-12-23"
+  },
+  "S-EVERY-PHASE": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "d49a74620f6a3c07",
+   "added": "2026-12-23"
+  },
+  "S-PHASE-GT": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "f036c6b354e76287",
+   "added": "2026-12-23"
+  },
+  "S-BLINK-SWAP": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "e5c22cf9a6b2e877",
+   "added": "2026-12-23"
+  },
+  "S-REPEAT-DONE": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "f39ca3d9ef7ba9ae",
+   "added": "2026-12-23"
+  },
+  "S-THEN-SAME": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "a0dd1df9925f556c",
+   "added": "2026-12-23"
+  },
+  "S-UNTIL-LAST": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "c48be1a28b83a641",
+   "added": "2026-12-23"
+  },
+  "S-RESET-FIRST": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "41ce87ac46e54657",
+   "added": "2026-12-23"
+  },
+  "S-ELAPSED-WRAP": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "f3bfc36b43db7000",
+   "added": "2026-12-23"
+  },
+  "S-DELTA-FIRST": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "76bd51223f00b7e3",
+   "added": "2026-12-23"
+  },
+  "S-CONSUME-ALL": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "92d678c2f8b34937",
+   "added": "2026-12-24"
+  },
+  "S-HANDLER-ORDER": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "b6887034c48436fc",
+   "added": "2026-12-24"
+  },
+  "S-HANDLER-INDEX": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "760dc43822c8b1fd",
+   "added": "2026-12-24"
+  },
+  "S-HANDLER-FIRST": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "aded257769a2272e",
+   "added": "2026-12-24"
+  },
+  "S-EMIT-CAPTURE": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "decf7b2ee19664c3",
+   "added": "2026-12-24"
+  },
+  "S-EMIT-NOBODY": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "ee4f7da72d8d9247",
+   "added": "2026-12-24"
+  },
+  "S-NAMED-ORDER": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "15b26693f109e283",
+   "added": "2026-12-24"
+  },
+  "S-DEFAULT-OWNER": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "e37a31a7b36630a1",
+   "added": "2026-12-24"
+  },
+  "S-LOCAL-ARRAY": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "473119c1fbcbd812",
+   "added": "2026-12-24"
+  },
+  "S-LOCAL-STRUCT": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "47d72bc7346af99f",
+   "added": "2026-12-24"
+  },
+  "S-PROP-PREFIX": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "f4e63fa4bc552676",
+   "added": "2026-12-24"
+  },
+  "S-INIT-ORDER": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "b4544b5ea336c5df",
+   "added": "2026-12-24"
+  },
+  "S-SLICE-COUNT": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "b8c378d4d8e098d3",
+   "added": "2026-12-24"
+  },
+  "S-REF-FIRST": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "ea304b8c9e6d9dfc",
+   "added": "2026-12-24"
+  },
+  "S-GROUP-ALL": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "3deebf7f6f294baa",
+   "added": "2026-12-24"
+  },
+  "S-GROUP-MAX": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "495660054d445ac9",
+   "added": "2026-12-24"
+  },
+  "S-GROUP-LENGTH": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "21b8d7c6687160d2",
+   "added": "2026-12-24"
+  },
+  "S-JSON-HEX": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "e8c430bca7be7e39",
+   "added": "2026-12-24"
+  },
+  "S-JSON-SURROGATE": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "03b30b36ed8e8b85",
+   "added": "2026-12-24"
+  },
+  "S-JSON-DEPTH": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "6c513eac33f5b421",
+   "added": "2026-12-24"
+  },
+  "S-JSON-LEADING-ZERO": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "59a737b31e0613d3",
+   "added": "2026-12-24"
+  },
+  "S-JSON-KEY-PREFIX": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "c9274f0ab87a64d9",
+   "added": "2026-12-24"
+  },
+  "S-JSON-DUPLICATE": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "ac4994d394791999",
+   "added": "2026-12-24"
+  },
+  "S-JSON-LOW": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "9583372ec82b3342",
+   "added": "2026-12-24"
+  },
+  "S-JSON-EXPONENT": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "2f5af47922ab0e06",
+   "added": "2026-12-24"
+  },
+  "S-JSON-CAPACITY": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "fbc6cb7a0314b803",
+   "added": "2026-12-24"
+  },
+  "S-JSON-FORMFEED": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "4d1e0061456a62da",
+   "added": "2026-12-24"
+  },
+  "S-JSON-SKIP": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "49a0ca8de0478dec",
+   "added": "2026-12-24"
+  },
+  "S-JSON-SCALE": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "5c240062195c0310",
+   "added": "2026-12-24"
+  },
+  "S-JSON-DEFAULT": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "079a35e7140cc084",
+   "added": "2026-12-24"
+  },
+  "S-JSON-SHORT": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "b4dd21f937469617",
+   "added": "2026-12-24"
+  },
+  "S-JSON-OPTIONAL": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "cc0b97927ecbd264",
+   "added": "2026-12-24"
+  },
+  "S-JSON-FLAGS": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "867c3a2327809cea",
+   "added": "2026-12-24"
+  },
+  "S-JSON-COUNT": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "53f526a8672448bf",
+   "added": "2026-12-24"
+  },
+  "S-TPL-LIMIT": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "78dd0427ba0353d9",
+   "added": "2026-12-24"
+  },
+  "S-TPL-FLAG": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "2e6454f1ed8106fe",
+   "added": "2026-12-24"
+  },
+  "S-TPL-SOURCE-LOSS": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "967479451b3a6185",
+   "added": "2026-12-24"
+  },
+  "S-TPL-TAB": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "5b91f9cb79f0fdb5",
+   "added": "2026-12-24"
+  },
+  "S-TPL-APPEND": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "9e1139a2315831d0",
+   "added": "2026-12-24"
+  },
+  "S-STR-ESCAPE": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "1cff69092c18281c",
+   "added": "2026-12-24"
+  },
+  "S-STR-RAW-BLANK": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "4a9bc733e0c6c782",
+   "added": "2026-12-24"
+  },
+  "S-PRE-ELIF": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "95dae418b5df15cc",
+   "added": "2026-12-24"
+  },
+  "S-PRE-PRIORITY": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "ea39ea742acf1b20",
+   "added": "2026-12-24"
+  },
+  "S-PRE-RAW": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "faa60bcbdeb2e46f",
+   "added": "2026-12-24"
+  },
+  "S-PRE-UNDEF": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "0979ac408d72cdfd",
+   "added": "2026-12-24"
+  },
+  "S-COND-ORDER": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "d37adc3d2cd0a463",
+   "added": "2026-12-24"
+  },
+  "S-COND-INTERFACE": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "cba031a7f742e56d",
+   "added": "2026-12-24"
+  },
+  "S-ATTR-TARGET": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "6ad4d9573302f2e1",
+   "added": "2026-12-24"
+  },
+  "S-RAW-INDENT": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "d021733e28994e4c",
+   "added": "2026-12-24"
+  },
+  "S-RAW-ERROR": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "ba3efb8e949562c3",
+   "added": "2026-12-24"
+  },
+  "S-RAW-BRACE": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "4e37cdf218258cd3",
+   "added": "2026-12-24"
+  },
+  "S-NS-OUTER": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "21029fd60b50af69",
+   "added": "2026-12-24"
+  },
+  "S-NS-AMBIGUOUS": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "6186ccdfaa117056",
+   "added": "2026-12-24"
+  },
+  "S-SCOPE-MEMBER": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "e8f8a0bc0f21e348",
+   "added": "2026-12-24"
+  },
+  "S-SCOPE-REDECLARED": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "d896ca9e42c3a177",
+   "added": "2026-12-24"
+  },
+  "S-ALIAS-BIND": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "dedd4f4fb6f67e54",
+   "added": "2026-12-24"
+  },
+  "S-ALIAS-INDEX": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "6fec8c1282f316fb",
+   "added": "2026-12-24"
+  },
+  "S-TYPEDEF-OPERATOR": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "9e60c4ee8cae78f3",
+   "added": "2026-12-24"
+  },
+  "S-TYPEDEF-CONVERT": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "490fe87de59905db",
+   "added": "2026-12-24"
+  },
+  "S-SIZE-BITS": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "8a2f1f00de3a3d8a",
+   "added": "2026-12-24"
+  },
+  "S-SIZE-TRACKED": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "e977bad3b47bb59d",
+   "added": "2026-12-24"
+  },
+  "S-IMPLEMENTS-SELF": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "48df39e6bbae4dfc",
+   "added": "2026-12-24"
+  },
+  "S-STATIC-IF": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "d9e80d7bbbc84f03",
+   "added": "2026-12-24"
+  },
+  "S-ENUM-NEXT": {
+   "set": "S",
+   "part": "validation",
+   "sha256": "560ac93739b8a137",
+   "added": "2026-12-24"
+  },
+  "S-CONST-TEXT": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "e73ae703c3ff7919",
+   "added": "2026-12-24"
+  },
+  "S-VAR-NARROW": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "81c66cf975efd124",
+   "added": "2026-12-24"
+  },
+  "S-DEPTH-LIMIT": {
+   "set": "S",
+   "part": "tuning",
+   "sha256": "b6aac5890cc620c1",
+   "added": "2026-12-24"
+  }
+ },
+ "rule": "per set, a third of the newly added mutants with the smallest SHA-256 of the id is validation; validation mutants are not inspected while the generator is tuned (DESIGN.md ch. 9.1)"
+}

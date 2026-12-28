@@ -1,0 +1,88 @@
+// Stage C runtime test: exercises every code path of the first xPRO backend.
+// The test (tests/Integration/test_features.py) drives `input`/`run` and checks the results.
+
+global int  input;            // written by the test
+global bool run;              // written by the test
+global int  answer = 42;      // initial value set in P 58
+global uint big = 4000000000;
+
+int Clamp(int v, int lo, int hi)          // free function, parameter block as its instance
+{
+    if (v < lo) return lo;
+    if (v > hi) return hi;
+    return v;
+}
+
+void Swap(ref int a, ref int b)           // ref parameters = pointers in the parameter block
+{
+    int t = a;
+    a = b;
+    b = t;
+}
+
+type Calc
+{
+    in int source;
+    out int result;
+    int calls;
+
+    int Square(int x) { return x * x; }
+
+    int SumTo(int n)                       // loops, break, continue, locals
+    {
+        int sum = 0;
+        for (int i = 1; i <= 100; i = i + 1)
+        {
+            if (i > n) break;
+            if (i % 2 == 0) continue;
+            sum = sum + i;                 // sum of odd numbers 1..n
+        }
+        int k = 0;
+        while (k < 3) { k = k + 1; }
+        return sum + k;                    // + 3
+    }
+
+    void Takt()
+    {
+        calls = calls + 1;
+        result = Square(source) + SumTo(source);   // own methods: this kept in the frame
+    }
+}
+
+program Main
+{
+    Calc calc = { source = input, result = out1 };
+    TON timer;
+    int out1;
+    int clamped;
+    int x = 5;
+    int y = 7;
+    int q;
+    int r;
+    int neg;
+    uint ubig;
+    uint udiv;
+    time t;
+    bool timerQ;
+    bool flags;
+    bool prevRun;
+    int cycles;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        calc.Takt();
+        clamped = Clamp(input, -10, 10);
+        if (run && !prevRun) { Swap(ref x, ref y); }   // once per rising edge of run
+        prevRun = run;
+        q = -17 / 5;                       // signed division: -3
+        r = -17 % 5;                       // signed remainder: -2
+        neg = -input;
+        ubig = big + 1;
+        udiv = big / 3;                    // unsigned division
+        t = 2 * 750ms + 1s;                // 2500 ms
+        timer(IN: run, PT: 300ms);
+        timerQ = timer.Q;
+        flags = (input >= 3 && input != 4) || !run;
+    }
+}

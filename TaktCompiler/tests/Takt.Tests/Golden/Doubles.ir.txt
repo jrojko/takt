@@ -1,0 +1,166 @@
+module Doubles
+root Main entry Main.Takt init Main.<init>
+
+global double gTenth = 0.1
+global double gHuge = -1.5E+300
+global double gTiny = 1E-300
+global double gIn
+global int gI
+global float gF
+global string[80] gS
+global double gLeft
+global double gRight
+
+public double published [Public]
+public double energy [Public]
+
+data struct Sample
+  double value
+  double[2] pair
+
+struct Main
+  double sum
+  double third
+  double neg
+  double mixed
+  double product
+  double diff
+  bool less
+  bool equal
+  bool greaterOrEqual
+  float narrowed
+  int truncPos
+  int truncNeg
+  uint asUint
+  short asShort
+  double fromUint
+  string[80] text
+  double parsed
+  double[4] arr
+  double total
+  double picked
+  struct Sample sample
+  double viaStruct
+  double fromFunction
+  double viaRef
+  double localResult
+  bool cmpEq
+  bool cmpNe
+  bool cmpLt
+  bool cmpGt
+  bool cmpLe
+  bool cmpGe
+
+init Main.<init>() : void
+  public:published = 0.0025:double
+  this.third = 0.3333333333333333:double
+  this.arr[0:int] = 1:double
+  this.arr[1:int] = 2:double
+  this.arr[2:int] = 3:double
+  this.arr[3:int] = 4:double
+  this.sample.value = 1.25:double
+  this.sample.pair[0:int] = 0.5:double
+  this.sample.pair[1:int] = -0.25:double
+  this.viaRef = 10:double
+
+method Main.Takt() : void
+  local double wide
+  local string[80] __s0
+  local int __i0
+  # 63: sum = gTenth + 0.2;
+  this.sum = (add.double gTenth 0.2:double)
+  # 64: neg = -gIn;
+  this.neg = (negate gIn)
+  # 65: double wide = gI;                   // int widens to double
+  %wide = (double)(gI)
+  # 66: mixed = wide + gF + 0.5;            // float widens to double
+  this.mixed = (add.double (add.double %wide (double)(gF)) 0.5:double)
+  # 67: product = gHuge * 2.0 * gTiny;
+  this.product = (mul.double (mul.double gHuge 2:double) gTiny)
+  # 68: diff = gIn - 0.5;
+  this.diff = (sub.double gIn 0.5:double)
+  # 69: less = gIn < gTenth;
+  this.less = (lt.bool gIn gTenth)
+  # 70: equal = sum == 0.30000000000000004;
+  this.equal = (eq.bool this.sum 0.30000000000000004:double)
+  # 71: greaterOrEqual = gIn >= 1.7;
+  this.greaterOrEqual = (lebyequalflag.bool 1.7:double gIn)
+  # 72: cmpEq = gLeft == gRight;
+  this.cmpEq = (eq.bool gLeft gRight)
+  # 73: cmpNe = gLeft != gRight;
+  this.cmpNe = (ne.bool gLeft gRight)
+  # 74: cmpLt = gLeft < gRight;
+  this.cmpLt = (lt.bool gLeft gRight)
+  # 75: cmpGt = gLeft > gRight;
+  this.cmpGt = (lt.bool gRight gLeft)
+  # 76: cmpLe = gLeft <= gRight;
+  this.cmpLe = (lebyequalflag.bool gLeft gRight)
+  # 77: cmpGe = gLeft >= gRight;
+  this.cmpGe = (lebyequalflag.bool gRight gLeft)
+  # 78: narrowed = (float)gIn;
+  this.narrowed = float(gIn)
+  # 79: truncPos = (int)gIn;
+  this.truncPos = int(gIn)
+  # 80: truncNeg = (int)(-gIn);
+  this.truncNeg = int((negate gIn))
+  # 81: asUint = (uint)(gIn * 1000.0);
+  this.asUint = uint((mul.double gIn 1000:double))
+  # 82: asShort = (short)(gIn * 100000.0);
+  this.asShort = short((mul.double gIn 100000:double))
+  # 83: fromUint = (double)4000000000;
+  this.fromUint = 4000000000:double
+  # 84: text = (string)gIn;
+  %__s0 = string[80](gIn)
+  this.text = %__s0
+  # 85: parsed = (double)gS;
+  this.parsed = double(gS)
+  # 86: total = 0.0;
+  this.total = 0:double
+  # 87: foreach (double x in arr) total = total + x;
+  %__i0 = 0:int
+ L0:
+  ifnot (lt.bool %__i0 4:int) goto L2
+  this.total = (add.double this.total this.arr[%__i0])
+ L1:
+  %__i0 = (add.int %__i0 1:int)
+  goto L0
+ L2:
+  # 88: picked = arr[gI % 4];
+  this.picked = this.arr[(rem.int gI 4:int)]
+  # 89: arr[gI % 4] = gIn * 10.0;
+  this.arr[(rem.int gI 4:int)] = (mul.double gIn 10:double)
+  # 90: sample.pair[1] = -0.25 * gIn;
+  this.sample.pair[1:int] = (mul.double -0.25:double gIn)
+  # 91: viaStruct = sample.value + sample.pair[0] + sample.pair[1];
+  this.viaStruct = (add.double (add.double this.sample.value this.sample.pair[0:int]) this.sample.pair[1:int])
+  # 92: fromFunction = Half(gIn + 1.0);
+  this.fromFunction = call Main.Half(this; (add.double gIn 1:double))
+  # 93: Scale(ref viaRef, 0.5);
+  call Main.Scale(this; &this.viaRef, 0.5:double)
+  # 94: localResult = Local(gIn);
+  this.localResult = call Main.Local(this; gIn)
+  # 95: published = published + 1.0;
+  public:published = (add.double public:published 1:double)
+  # 96: energy = gIn * 2.0;
+  public:energy = (mul.double gIn 2:double)
+
+method Main.Half(double x) : double
+  # 99: double Half(double x) { return x / 2.0; }
+  return (div.double param:x 2:double)
+
+method Main.Scale(ref double v, double factor) : void
+  # 101: void Scale(ref double v, double factor) { v = v * factor; if (v < 1.0) v = 10.0; }
+  *param:v = (mul.double *param:v param:factor)
+  ifnot (lt.bool *param:v 1:double) goto L0
+  *param:v = 10:double
+ L0:
+
+method Main.Local(double x) : double
+  local double y
+  local double[2] tmp
+  # 105: double y = x * x;
+  %y = (mul.double param:x param:x)
+  # 106: double[2] tmp = [0.25, 0.75];
+  %tmp = [0.25:double, 0.75:double]
+  # 107: return y + tmp[1];
+  return (add.double %y %tmp[1:int])

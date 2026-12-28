@@ -1,0 +1,117 @@
+// D-091: shared web / Home Assistant export, strategy full (block 4 of plan-spolecneho-exportu.md).
+// An exported instance of strategy full moves as one block into its segment of TaktExport, right after the 8-byte header; its owner
+// keeps a pointer to it. The client reads the stored data of the instance as it is (helper fields included); properties without storage in
+// the block (computed getter, port, [Public] field) are materialized into cells after the block. The project default is full; the
+// type SplitLight keeps split in the same project. Verified on the Foxtrot 2 simulator by tests/Integration/test_exportfull.py.
+
+global bool inA;          // the test drives these over EPSNET
+global bool inB;
+global byte inLevel;
+global short inPos;
+global int tiltSrc;
+global bool outA;         // what the program reads back from the moved instance (through its pointer)
+global int chodbaPulses;  // a member of a moved instance read by its owner (offset from the layout instance)
+global int servisPulses;
+global int pokojPulses;   // a member of an element of a moved component array, written and read by the owner
+global int lightCalls;    // setter calls (commands)
+
+[Device("light")]
+type DimmableLight {
+    bool isOn;
+    byte level = 100;
+    int pulses;
+
+    [Control("on")]
+    bool On { get => isOn; set { isOn = value; lightCalls = lightCalls + 1; } }
+
+    [Control("brightness", Max = 100)]
+    byte Brightness {
+        get => level;
+        set { level = value <= 100 ? value : (byte)100; lightCalls = lightCalls + 1; }
+    }
+
+    void Takt() {
+        if (isOn) { pulses = pulses + 1; }
+    }
+}
+
+// [Public] field: its value lives in the mirror (D-034), the block holds its pointer; the property is materialized after the block.
+[Device("light")]
+type PubLight {
+    [Public] bool state;
+
+    [Control("on")]
+    bool On { get => state; set => state = value; }
+}
+
+// computed getter and port: no storage in the block, materialized after it
+[Device("cover")]
+type Blind {
+    in int tiltSource;
+    short pos;
+    int calls;
+
+    [Status("position", Min = 0, Max = 1000)]
+    short Position { get => (short)(pos / 10); }
+
+    [Status("tilt")]
+    int Tilt { get => tiltSource; }
+
+    [Command("open")]
+    void Open() { pos = 1000; calls = calls + 1; }
+
+    [Command("close")]
+    void Close() { pos = 0; calls = calls + 1; }
+
+    [Command("stop")]
+    void Stop() { calls = calls + 1; }
+
+    [Command("set_position")]
+    void SetPosition(short position) { pos = position * 10; calls = calls + 1; }
+
+    void Move(short to) { pos = to; }
+}
+
+// mixed project: this type keeps split
+[Device("light", Strategy = "split")]
+type SplitLight {
+    bool isOn;
+
+    [Control("on")]
+    bool On { get => isOn; set => isOn = value; }
+}
+
+// an exported instance nested in a type that is not exported: every Room moves its light into the export
+type Room {
+    int visits;
+    [Web] DimmableLight svetlo;
+}
+
+program House {
+    [Web] DimmableLight chodba;
+    [HaLight(Name = "Pracovna", Id = "pracovna")] DimmableLight pracovna;
+    [Web] DimmableLight[2] pokoje;
+    DimmableLight servis;   // not exported: stays in the program instance, outside the read range
+    [Web] PubLight pub;
+    [Web(Segment = "slow"), HaCover(Name = "Žaluzie", Id = "zaluzie")] Blind zaluzie = { tiltSource = tiltSrc };
+    [Web] SplitLight split;
+    Room[2] mistnosti;
+
+    void Takt() {
+        chodba.On = inA;
+        pokoje[1].Brightness = inLevel;
+        servis.On = inB;
+        pub.On = inB;
+        split.On = inB;
+        mistnosti[1].svetlo.On = inB;
+        mistnosti[1].visits = mistnosti[1].visits + 1;
+        zaluzie.Move(inPos);
+        chodba.Takt();
+        servis.Takt();
+        outA = chodba.On;
+        chodbaPulses = chodba.pulses;
+        servisPulses = servis.pulses;
+        pokoje[0].pulses = pokoje[0].pulses + 1;
+        pokojPulses = pokoje[0].pulses;
+    }
+}

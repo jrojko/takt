@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Takt.Backend.XPro/Takt.Backend.XPro.csproj" />
+    <Project Path="src/Takt.Cli/Takt.Cli.csproj" />
+    <Project Path="src/Takt.Compiler/Takt.Compiler.csproj" />
+    <Project Path="src/Takt.Interop.Mosaic/Takt.Interop.Mosaic.csproj" />
+    <Project Path="src/Takt.Syntax/Takt.Syntax.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Takt.Tests/Takt.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,6 @@
+{
+  "name": "Public",
+  "target": "F2",
+  "sources": ["Public.takt"],
+  "homeAssistant": { "controllerId": "takt_public_test", "name": "Takt Public test" }
+}

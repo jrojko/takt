@@ -1,0 +1,157 @@
+<TecoConfiguration xmlns="http://www.tecomat.com">
+  <Configuration version="2022.2" system="FOXTROT">
+    <Device xmlns="http://www.tecomat.com" alias="Centrální jednotka" enabled="true" rack="0" position="0" statLoc="%S100" validStat="A2">
+      <Info>
+        <ProductCode>1001</ProductCode>
+        <ProductName>CP-1001</ProductName>
+        <VendorID>00000000</VendorID>
+        <DeviceGroup>CPU</DeviceGroup>
+        <Descriptor>1001_CP-1001.tdd</Descriptor>
+      </Info>
+      <Objects xmlns="http://www.tecomat.com" inputsLen="0" outputsLen="0">
+        <Data/>
+        <Aliases/>
+        <Notes/>
+        <Tags xmlns="http://www.tecomat.com"/>
+      </Objects>
+      <SerialChannels expandable="3">
+        <Channel xmlns="http://www.tecomat.com" Mode="PC" Alias="EPSNET kanál" enabled="true" Options="PC PLC UNI MPC MDB PFB" Name="CH1" LAddr="0101" SysMap="CH1" SysMapCode="0101">
+          <Info>
+            <Descriptor>PC_SC.tdd</Descriptor>
+          </Info>
+          <Objects xmlns="http://www.tecomat.com" inputsLen="10" outputsLen="4">
+            <Data/>
+            <Aliases/>
+            <Notes/>
+            <Tags xmlns="http://www.tecomat.com">
+              <Tag name="__io_in_first">r0_p0_Statistic_CH1</Tag>
+              <Tag name="__io_in_len">10</Tag>
+              <Tag name="__io_out_first">r0_p0_Control_CH1</Tag>
+              <Tag name="__io_out_len">2</Tag>
+            </Tags>
+          </Objects>
+          <Interfaces/>
+          <Editor/>
+        </Channel>
+      </SerialChannels>
+      <Ethernets>
+        <Ethernet Name="ETH1" LAddr="E1">
+          <Channel Name="SOCK0" Options="PC"/>
+          <Channel Name="SOCK1" Options="PLC"/>
+          <Channel Name="SOCK2" Options="PLCx"/>
+          <Channel Name="SOCK3" Options="BAC"/>
+          <Channel Name="SOCK4" Options="UNI"/>
+          <Channel Name="SOCK5" Options="UNI"/>
+          <Channel Name="SOCK6" Options="UNI"/>
+          <Channel Name="SOCK7" Options="UNI"/>
+          <Channel Name="SOCK8" Options="UNI"/>
+          <Channel Name="SOCK9" Options="UNI"/>
+          <Channel Name="SOCK10" Options="UNI"/>
+          <Channel Name="SOCK11" Options="UNI"/>
+        </Ethernet>
+      </Ethernets>
+      <Piggybacks>
+        <Piggyback slot="0"/>
+      </Piggybacks>
+      <Interfaces>
+        <Interface Class="TCL2" SubClass="INTERN" alias="Interní sbìrnice" rackOffset="0" busID="0" Icon="tcl2_interface">
+          <Peripheries>
+            <Device xmlns="http://www.tecomat.com" alias="CIB Master" enabled="true" rack="0" position="2" statLoc="%S102" validStat="A2" default="true" sw="2.5" tfw="2.5" hw="0.1">
+              <Info>
+                <ProductCode>1141</ProductCode>
+                <ProductName>CF-1140</ProductName>
+                <VendorID>00000000</VendorID>
+                <DeviceGroup>CFM</DeviceGroup>
+                <Descriptor>1141_CF-1140.tdd</Descriptor>
+              </Info>
+              <Objects xmlns="http://www.tecomat.com" inputsLen="78" outputsLen="3">
+                <Data/>
+                <Aliases/>
+                <Notes/>
+                <Tags xmlns="http://www.tecomat.com">
+                  <Tag name="__io_in_first">r0_p2_CIB_Statistic</Tag>
+                  <Tag name="__io_in_len">78</Tag>
+                  <Tag name="__io_out_first">r0_p2_CIB_Control</Tag>
+                  <Tag name="__io_out_len">3</Tag>
+                </Tags>
+              </Objects>
+              <SerialChannels/>
+              <Ethernets/>
+              <Piggybacks/>
+              <Interfaces>
+                <Interface Class="CIB" SubClass="UNDEF" rackOffset="0" busID="8" Icon="cib_interface">
+                  <Peripheries/>
+                </Interface>
+              </Interfaces>
+              <Editor xmlns="http://www.tecomat.com"/>
+            </Device>
+            <Device xmlns="http://www.tecomat.com" alias="CIB Master" enabled="true" rack="0" position="3" statLoc="%S103" validStat="A2" default="true" sw="2.5" tfw="2.5" hw="0.1">
+              <Info>
+                <ProductCode>1141</ProductCode>
+                <ProductName>CF-1140</ProductName>
+                <VendorID>00000000</VendorID>
+                <DeviceGroup>CFM</DeviceGroup>
+                <Descriptor>1141_CF-1140.tdd</Descriptor>
+              </Info>
+              <Objects xmlns="http://www.tecomat.com" inputsLen="78" outputsLen="3">
+                <Data/>
+                <Aliases/>
+                <Notes/>
+                <Tags xmlns="http://www.tecomat.com">
+                  <Tag name="__io_in_first">r0_p3_CIB_Statistic</Tag>
+                  <Tag name="__io_in_len">78</Tag>
+                  <Tag name="__io_out_first">r0_p3_CIB_Control</Tag>
+                  <Tag name="__io_out_len">3</Tag>
+                </Tags>
+              </Objects>
+              <SerialChannels/>
+              <Ethernets/>
+              <Piggybacks/>
+              <Interfaces>
+                <Interface Class="CIB" SubClass="UNDEF" rackOffset="1" busID="9" Icon="cib_interface">
+                  <Peripheries/>
+                </Interface>
+              </Interfaces>
+              <Editor xmlns="http://www.tecomat.com"/>
+            </Device>
+            <Device xmlns="http://www.tecomat.com" enabled="true" rack="0" position="5" statLoc="%S105" validStat="A2" default="true" sw="1.3" tfw="1.3" hw="0.1">
+              <Info>
+                <ProductCode>1061</ProductCode>
+                <ProductName>IR-1061</ProductName>
+                <VendorID>00000000</VendorID>
+                <DeviceGroup>IO</DeviceGroup>
+                <Descriptor>1061_IR-1061.tdd</Descriptor>
+              </Info>
+              <Objects xmlns="http://www.tecomat.com" inputsLen="66" outputsLen="1">
+                <Data/>
+                <Aliases>
+                  <ObjectAlias name="r{RACK}_p{POSITION}_DI.DI0" public="false" publicAPI="false" userDef="true">Input_DI0</ObjectAlias>
+                  <ObjectAlias name="r{RACK}_p{POSITION}_DO.DO1" public="false" publicAPI="false" userDef="true">Output_DO1</ObjectAlias>
+                </Aliases>
+                <Notes/>
+                <Tags xmlns="http://www.tecomat.com">
+                  <Tag name="__io_in_first">r0_p5_DI</Tag>
+                  <Tag name="__io_in_len">66</Tag>
+                  <Tag name="__io_out_first">r0_p5_DO</Tag>
+                  <Tag name="__io_out_len">1</Tag>
+                </Tags>
+              </Objects>
+              <SerialChannels/>
+              <Ethernets/>
+              <Piggybacks/>
+              <Interfaces/>
+              <Editor xmlns="http://www.tecomat.com"/>
+            </Device>
+          </Peripheries>
+        </Interface>
+        <Interface Class="TCL2" SubClass="EXTERN" rackSize="4" alias="Externí sbìrnice" rackOffset="0" busID="0" Icon="tcl2_interface">
+          <Peripheries/>
+        </Interface>
+        <Interface Class="RF2" SubClass="UNDEF" alias="RFox2 sbìrnice" rackOffset="0" busID="40" Icon="rf2_interface" ChannelRefOnly="true" DevGroupRefOnly="RFM2">
+          <Peripheries/>
+        </Interface>
+      </Interfaces>
+      <Editor xmlns="http://www.tecomat.com"/>
+    </Device>
+  </Configuration>
+</TecoConfiguration>

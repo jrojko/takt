@@ -1,0 +1,13 @@
+global int observed;
+
+[IecExport]
+type Marker
+{
+    void Mark() { observed = 73; }
+    void Takt() { Mark(); }
+}
+
+program Audit
+{
+    void Takt() { observed = 0; }
+}

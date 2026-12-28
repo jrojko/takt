@@ -1,0 +1,80 @@
+:root {
+  --sl-font: 'Inter Variable', system-ui, sans-serif;
+  --sl-font-mono: 'JetBrains Mono Variable', monospace;
+  --sl-content-width: 53rem;
+  --sl-line-height: 1.7;
+  --sl-color-accent-low: #123d3c;
+  --sl-color-accent: #50cbb1;
+  --sl-color-accent-high: #a4f5dc;
+  --sl-color-bg: #101923;
+  --sl-color-bg-nav: #131e29;
+  --sl-color-bg-sidebar: #111b26;
+  --takt-rule: #294151;
+  --takt-rail: #e8f7f3;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e4f5ef;
+  --sl-color-accent: #087c6c;
+  --sl-color-accent-high: #124e46;
+  --sl-color-bg: #fcfdfc;
+  --sl-color-bg-nav: #f3f8f6;
+  --sl-color-bg-sidebar: #f7faf8;
+  --takt-rule: #d3e4de;
+}
+.site-title { font-weight: 720; letter-spacing: -.042em; }
+.site-title img { border-radius: .6rem; }
+h1, h2, h3 { letter-spacing: -.034em; }
+.sl-markdown-content .sl-heading-wrapper.level-h2 { padding-block-start: .55rem; border-block-start: 1px solid var(--takt-rule); }
+.sl-markdown-content figure { max-inline-size: 100%; }
+.sl-markdown-content img:is([src*='/generated/syntax/'], [src*='/generated/cs/syntax/']) {
+  display:block; min-inline-size:min(100%, 19rem); max-inline-size:100%;
+  margin:1.15rem auto; border: 1px solid #b4dbce; border-radius:.8rem;
+  background:var(--takt-rail); padding: .5rem;
+}
+.sl-markdown-content a { text-underline-offset: .2em; }
+.sl-markdown-content p:has(> code:only-child) { overflow-wrap: anywhere; }
+.takt-hero {
+  isolation:isolate; display:grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items:center; gap:clamp(1.4rem, 5vw, 4rem); padding:clamp(1.6rem, 5vw, 4.2rem);
+  border-radius:1.35rem; background:radial-gradient(ellipse at 85% 12%,#15454c 0,transparent 58%), #14232e;
+  color:#e7f2ef; border:1px solid #31515c;
+  position:relative; overflow:hidden;
+}
+.takt-hero::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.17;
+  background-image: linear-gradient(to right,#68ada8 1px,transparent 1px),linear-gradient(to bottom,#68ada8 1px,transparent 1px);
+  background-size:34px 34px; mask-image:linear-gradient(100deg, transparent 10%,#000 85%);
+}
+.takt-kicker,.takt-example p,.takt-terminal,.takt-route { font-family:var(--sl-font-mono); }
+.takt-kicker { color:#a4f5dc; font-size:.75rem; letter-spacing:.13em; font-weight:650; }
+.takt-kicker span,.takt-terminal .led { display:inline-block; block-size:.52rem; inline-size:.52rem; border-radius:50%; background:#81ebbc; margin-inline-end:.4rem; }
+.takt-hero h1 { font-size:clamp(4.25rem,10vw,8.35rem); line-height:.97; margin:.6rem 0 1rem; letter-spacing:-.088em; color:#f1fff8; }
+.takt-hero h1 span { color:#86efc2; }
+.takt-deck { margin:0; color:#f1fff8; font-size:clamp(1.2rem, 2.45vw, 2.15rem); line-height:1.17; letter-spacing:-.035em; font-weight:650; }
+.takt-summary { color:#bccfd2; max-inline-size:43ch; margin:.85rem 0 1.35rem; }
+.takt-actions { display:flex; flex-wrap:wrap; gap:.75rem; }
+.takt-actions a { display:inline-flex; align-items:center; gap:.6rem; color:#eafff7; border:1px solid #658b8d; padding:.55rem .85rem; border-radius:.55rem; text-decoration:none; font-size:.92rem; font-weight:650; }
+.takt-actions a:hover { outline:2px solid #86efc2; outline-offset:2px; }
+.takt-actions .primary { color:#092c2b; border-color:#86efc2; background:#86efc2; }
+.takt-example { min-inline-size:0; padding: .95rem; border:1px solid #48656d; border-radius:1rem; background:#102126; }
+.takt-terminal { display:flex; align-items:center; color:#d5ece8; gap:.2rem; font-size:.73rem; margin-block-end:.65rem; }
+.takt-terminal span:last-child { margin-inline-start:auto; color:#b3cbc9; }
+.takt-example p { display:flex; flex-wrap:wrap; margin:.65rem 0 0; gap:.45rem .8rem; color:#c3d6d5; font-size:.76rem; }
+.example-metric { color:#ffc590; }
+.takt-route { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:.7rem 1rem; gap:.3rem; margin-top:.75rem; border-block-end:1px solid var(--takt-rule); font-size:clamp(.65rem,1.3vw,.9rem); }
+.takt-route b { color:var(--sl-color-accent-high); margin-inline-end:.2rem; }
+@media (max-width: 49rem) { .takt-hero { grid-template-columns:minmax(0,1fr); } .takt-summary { max-inline-size:55ch; } }
+
+/* Keep multi-character source operators visually distinct in code and print. */
+code, pre, kbd, samp {
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0, "clig" 0, "dlig" 0;
+}
+
+/* In-line glossary links retain a regular clickable target on touch and keyboard. */
+.sl-markdown-content a.acronym-hint {
+  text-decoration-style: dotted;
+  text-underline-offset: .17em;
+}
+.sl-markdown-content a.acronym-hint:hover,
+.sl-markdown-content a.acronym-hint:focus-visible { text-decoration-style: solid; }

@@ -1,0 +1,23 @@
+# Mosaic library, a copy from the LIB folder of the installation
+LocalLib/
+# Takt outputs (L through TaktBridge, F2 by hand)
+out/
+out-f2/
+# SendRoot: files written by Mosaic and takt mosaic-verify (.pub, PSW.TXT, TK*.XML, TKBIND.JS);
+# the hand-written pages SendRoot/WWW/PILOT.* and BLINDS.* are under version control
+SendRoot/*
+!SendRoot/WWW/
+SendRoot/WWW/*
+!SendRoot/WWW/PILOT.HTM
+!SendRoot/WWW/PILOT.JS
+!SendRoot/WWW/TKCMD.JS
+!SendRoot/WWW/BLINDS.HTM
+!SendRoot/WWW/BLINDS.JS
+# working files of Mosaic
+Root/
+*.DSK
+*.pch
+*.prg
+# exports of variables for the PLC (.pux/.exp), Mosaic writes them during a build
+*.pux
+*.exp

@@ -1,0 +1,116 @@
+﻿// Pilot of the common export for the web and Home Assistant (block 6 of the plan TaktCompiler/docs/plan-spolecneho-exportu.md).
+//
+// Three device types: a simple light (profile light, strategy split set on the type), a dimmable light (light with the role
+// brightness, default strategy full of the project) and a blind (cover: position, slat tilt with its own command tilt, commands open/close/stop/set_position).
+// Instances are for the web only, for HA only, for both and without export. The garden lies in the slow segment. The blind only simulates
+// movement (1 % of position in 50 ms, slats 1 % in 10 ms), nothing is wired. Version-1 entities ([HaSensor], [HaSwitch]) stay next to the export.
+// Description, build and verification: README.md.
+
+[Device("light", Strategy = "split")]
+type Light
+{
+    bool isOn;
+
+    [Control("on")]
+    bool On { get => isOn; set => isOn = value; }
+}
+
+[Device("light")]
+type DimLight
+{
+    bool isOn;
+    byte level = 100;
+
+    [Control("on")]
+    bool On { get => isOn; set => isOn = value; }
+
+    [Control("brightness", Min = 1, Max = 100, Unit = "%")]
+    byte Brightness { get => level; set => level = value; }
+}
+
+[Device("cover")]
+type Blind
+{
+    short pos;                // 0 closed … 1000 open (tenths of a percent)
+    short target;
+    short tiltPos;            // 0 … 100 %
+    short tiltTarget;
+    time stepAt;
+    time tiltAt;
+
+    [Status("position", Min = 0, Max = 100, Unit = "%")]
+    short Position { get => (short)(pos / 10); }
+
+    // a command for the slats only: it changes their target, a moving blind keeps going
+    [Control("tilt", Min = 0, Max = 100, Unit = "%")]
+    short Tilt { get => tiltPos; set => tiltTarget = value; }
+
+    [Command("open")]
+    void Open() { target = 1000; }
+
+    [Command("close")]
+    void Close() { target = 0; }
+
+    [Command("stop")]
+    void Stop() { target = pos; tiltTarget = tiltPos; }
+
+    [Command("set_position")]
+    void SetPosition(short position, short tilt) { target = (short)(position * 10); tiltTarget = tilt; }
+
+    void Takt()
+    {
+        if (pos == target) { stepAt = Cycle.Now; }
+        else if (elapsed(stepAt) >= 50ms)
+        {
+            stepAt = Cycle.Now;
+            if (pos < target) { pos = (short)(pos + 10 < target ? pos + 10 : target); }
+            else { pos = (short)(pos - 10 > target ? pos - 10 : target); }
+        }
+
+        if (tiltPos == tiltTarget) { tiltAt = Cycle.Now; }
+        else if (elapsed(tiltAt) >= 10ms)
+        {
+            tiltAt = Cycle.Now;
+            tiltPos = (short)(tiltPos < tiltTarget ? tiltPos + 1 : tiltPos - 1);
+        }
+    }
+}
+
+program Pilot
+{
+    // simple lights (split)
+    [Web(Name = "Hall", Id = "hall")] Light hall;                                                             // web only
+    [HaLight(Name = "Bathroom", Id = "bathroom")] Light bathroom;                                             // HA only
+    [Web(Name = "Kitchen", Id = "kitchen"), HaLight(Name = "Kitchen", Id = "kitchen")] Light kitchen;         // both
+    Light basement;                                                                                           // no export
+
+    // dimmable lights (full)
+    [Web(Name = "Bedroom", Id = "bedroom")] DimLight bedroom;                                                 // web only
+    [HaLight(Name = "Study", Id = "study")] DimLight study;                                                   // HA only
+    [Web(Name = "Living room", Id = "living"), HaLight(Name = "Living room", Id = "living")] DimLight living; // both
+    [Web(Name = "Garden", Id = "garden", Segment = "slow"),
+     HaLight(Name = "Garden", Id = "garden", Segment = "slow")] DimLight garden;                              // both, slow segment
+    DimLight pantry;                                                                                          // no export
+
+    // blinds (full)
+    [Web(Name = "Blind – living room", Id = "blind_living"),
+     HaCover(Name = "Blind – living room", Id = "blind_living")] Blind blindLiving;                           // both
+    [Web(Name = "Blind – bedroom", Id = "blind_bedroom")] Blind blindBedroom;                                 // web only
+    [HaCover(Name = "Blind – study", Id = "blind_study")] Blind blindStudy;                                   // HA only
+    Blind blindBasement;                                                                                      // no export
+
+    // version-1 entities (symbols from .pub), still working next to the export
+    [HaSensor(Name = "Pilot cycles", Id = "pilot_cycles")] int cycles;
+    [HaSwitch(Name = "Pilot mode", Id = "pilot_mode")] bool mode;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        blindLiving.Takt();
+        blindBedroom.Takt();
+        blindStudy.Takt();
+        blindBasement.Takt();
+        basement.On = mode;      // the program uses instances that are not exported
+        pantry.On = mode;
+    }
+}

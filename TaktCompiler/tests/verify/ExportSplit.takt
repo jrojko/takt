@@ -1,0 +1,78 @@
+// D-089: shared web / Home Assistant export, strategy split (block 2 of plan-spolecneho-exportu.md).
+// Properties of exported instances live in the cells of the ST global TaktExport, one segment after another, each with an
+// 8-byte header (marker, length, 01 02, length). Verified on the Foxtrot 2 simulator by tests/Integration/test_exportsplit.py.
+
+global bool inA;          // the test drives these over EPSNET
+global bool inB;
+global byte inLevel;
+global short inPos;
+global int tiltSrc;
+global bool outA;         // what the light logic reads back through its (now indirect) field
+global int servisPulses;
+
+[Device("light")]
+type DimmableLight {
+    bool isOn;
+    byte level = 100;
+    int pulses;
+
+    // getter returns the stored field: the field itself is the cell of the export (no copy)
+    [Control("on")]
+    bool On { get => isOn; set => isOn = value; }
+
+    [Control("brightness", Max = 100, Segment = "slow")]
+    byte Brightness {
+        get => level;
+        set { level = value <= 100 ? value : (byte)100; }
+    }
+
+    void Takt() {
+        if (isOn) { pulses = pulses + 1; }
+    }
+}
+
+// The stored field is also [Public]: its .pub symbol stays (D-034), the export gets a copy at the end of the cycle.
+[Device("light")]
+type PubLight {
+    [Public] bool state;
+
+    [Control("on")]
+    bool On { get => state; set => state = value; }
+}
+
+[Device("cover", Strategy = "split")]
+type Blind {
+    in int tiltSource;
+    short pos;
+
+    // computed getter: evaluated into the cell at the end of the cycle; its own segment with period 0 (every cycle)
+    [Status("position", Segment = "every")]
+    short Position { get => (short)(pos / 10); }
+
+    // port: its value is copied into the cell at the end of the cycle
+    [Status("tilt")]
+    int Tilt { get => tiltSource; }
+
+    void Move(short to) { pos = to; }
+}
+
+program House {
+    [Web] DimmableLight chodba;
+    [HaLight(Name = "Pracovna", Id = "pracovna")] DimmableLight pracovna;
+    [Web] DimmableLight[2] pokoje;
+    DimmableLight servis;   // not exported: its cells lie in TaktExportPrivate, outside the read range
+    [Web] PubLight pub;
+    [Web(Segment = "slow")] Blind zaluzie = { tiltSource = tiltSrc };
+
+    void Takt() {
+        chodba.On = inA;
+        pokoje[1].Brightness = inLevel;
+        servis.On = inB;
+        pub.On = inB;
+        zaluzie.Move(inPos);
+        chodba.Takt();
+        servis.Takt();
+        outA = chodba.On;
+        servisPulses = servis.pulses;
+    }
+}

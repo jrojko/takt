@@ -1,0 +1,12 @@
+program House
+{
+    bool state;
+    bool State;
+
+    void Takt()
+    {
+        state = State;
+    }
+
+    void takt() { }  // běžná metoda, není vstupní bod
+}

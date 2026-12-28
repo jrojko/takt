@@ -1,0 +1,109 @@
+module ShortCircuit
+root Sc entry Sc.Takt init Sc.<init>
+
+global bool a
+global bool b
+global int i
+global int divisor
+
+struct Sc
+  int cycles
+  int calls
+  int callsG
+  bool rAnd
+  bool rOr
+  bool rNested
+  bool rIf
+  bool rIdx
+  bool rDiv
+  int loops
+  int[4] v
+
+init Sc.<init>() : void
+  this.v[0:int] = 1:int
+  this.v[1:int] = 2:int
+  this.v[2:int] = 3:int
+  this.v[3:int] = 4:int
+
+method Sc.Count(bool value) : bool
+  # 23: bool Count(bool value) { calls = calls + 1; return value; }
+  this.calls = (add.int this.calls 1:int)
+  return param:value
+
+method Sc.G(bool value) : bool
+  # 24: bool G(bool value) { callsG = callsG + 1; return value; }
+  this.callsG = (add.int this.callsG 1:int)
+  return param:value
+
+method Sc.Takt() : void
+  local bool __t0
+  local bool __t1
+  local bool __t2
+  local bool __t3
+  local bool __t4
+  local bool __t5
+  local bool __t6
+  local bool __t7
+  # 28: cycles = cycles + 1;
+  this.cycles = (add.int this.cycles 1:int)
+  # 29: calls = 0;
+  this.calls = 0:int
+  # 30: callsG = 0;
+  this.callsG = 0:int
+  # 31: rAnd = a && Count(b);
+  %__t0 = a
+  ifnot %__t0 goto L0
+  %__t0 = call Sc.Count(this; b)
+ L0:
+  this.rAnd = %__t0
+  # 32: rOr = a || Count(b);
+  %__t1 = a
+  ifnot (not %__t1) goto L1
+  %__t1 = call Sc.Count(this; b)
+ L1:
+  this.rOr = %__t1
+  # 33: rNested = a && (Count(b) || G(true));
+  %__t2 = a
+  ifnot %__t2 goto L2
+  %__t3 = call Sc.Count(this; b)
+  ifnot (not %__t3) goto L3
+  %__t3 = call Sc.G(this; true:bool)
+ L3:
+  %__t2 = %__t3
+ L2:
+  this.rNested = %__t2
+  # 34: if (a && Count(true)) rIf = true; else rIf = false;
+  %__t4 = a
+  ifnot %__t4 goto L5
+  %__t4 = call Sc.Count(this; true:bool)
+ L5:
+  ifnot %__t4 goto L4
+  this.rIf = true:bool
+  goto L6
+ L4:
+  this.rIf = false:bool
+ L6:
+  # 35: loops = 0;
+  this.loops = 0:int
+  # 36: while (loops < 3 && Count(true)) loops = loops + 1;
+ L7:
+  %__t5 = (lt.bool this.loops 3:int)
+  ifnot %__t5 goto L9
+  %__t5 = call Sc.Count(this; true:bool)
+ L9:
+  ifnot %__t5 goto L8
+  this.loops = (add.int this.loops 1:int)
+  goto L7
+ L8:
+  # 37: rIdx = i >= 0 && i < 4 && v[i] > 2;   // i = 4 must not reach the range check
+  %__t6 = (and.bool (ge.bool i 0:int) (lt.bool i 4:int))
+  ifnot %__t6 goto L10
+  %__t6 = (gt.bool this.v[i] 2:int)
+ L10:
+  this.rIdx = %__t6
+  # 38: rDiv = divisor != 0 && 100 / divisor > 10;
+  %__t7 = (ne.bool divisor 0:int)
+  ifnot %__t7 goto L11
+  %__t7 = (gt.bool (div.int 100:int divisor) 10:int)
+ L11:
+  this.rDiv = %__t7

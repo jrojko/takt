@@ -1,0 +1,6 @@
+{
+  "name": "Events",
+  "target": "F2",
+  "sources": ["Events.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

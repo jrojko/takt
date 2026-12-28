@@ -1,0 +1,9 @@
+{
+  "name": "Project1TaktLib",
+  "target": "L",
+  "sources": ["Project1TaktLib.takt"],
+  "iecSources": ["prgMain.ST"],
+  "libraries": ["StdLib_V23_20261021.mlb"],
+  "ioConfig": "IOConfigurator",
+  "output": "out"
+}

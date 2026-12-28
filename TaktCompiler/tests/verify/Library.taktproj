@@ -1,0 +1,6 @@
+{
+  "name": "Library",
+  "target": "F2",
+  "sources": ["Library.takt"],
+  "iecSources": ["Library_user.st", "Library_config.st"]
+}

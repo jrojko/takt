@@ -1,0 +1,10 @@
+global bool signal;
+
+program
+{
+    [Cycle]
+    void Takt()
+    {
+        signal = !signal;
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "StringMethods",
+  "target": "F2",
+  "sources": ["StringMethods.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

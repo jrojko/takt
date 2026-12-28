@@ -1,0 +1,24 @@
+Takt
+Copyright 2026 Juraj Rojko
+
+Licensed under the Apache License, Version 2.0 (see the file LICENSE).
+LICENSE-EXCEPTION.md gives additional permissions for programs that Takt generates and for examples.
+
+Takt is an independent project and not a product of Teco a. s. Mosaic, Tecomat and Foxtrot are its names.
+Teco is not responsible for Takt and does not provide support for it.
+
+The .NET runtime in takt.exe
+----------------------------
+The released takt.exe contains the .NET runtime of Microsoft. The Apache License 2.0 applies to Takt and not to
+this runtime. Its Windows part is under the Microsoft .NET Library License, the other parts are under the MIT License.
+The package of the compiler has the texts in the folder "licenses" (dotnet-library-LICENSE.txt,
+dotnet-runtime-LICENSE.txt and dotnet-runtime-THIRD-PARTY-NOTICES.txt).
+
+By using or distributing takt.exe you agree, for the Windows part of the runtime, to terms that protect it at least as
+much as the Microsoft .NET Library License. If you distribute takt.exe, include these texts and require the same of the
+people who receive it from you. This does not limit your rights to the source code of Takt or to a takt.exe that you
+build without the runtime.
+
+Other third-party components
+----------------------------
+They have their own licences. Each package lists them in THIRD-PARTY-NOTICES.md when it contains any.

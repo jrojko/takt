@@ -1,0 +1,16 @@
+global int Samples;
+
+program
+{
+    [Cycle]
+    void Measure()
+    {
+        Samples++;
+    }
+
+    [ColdRestart]
+    void Initialize()
+    {
+        Samples = 0;
+    }
+}

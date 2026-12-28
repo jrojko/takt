@@ -1,0 +1,6 @@
+{
+  "name": "Web",
+  "target": "F2",
+  "sources": ["Web.takt"],
+  "webViews": ["web/ground-floor.webview.json"]
+}

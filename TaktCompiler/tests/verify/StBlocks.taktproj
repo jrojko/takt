@@ -1,0 +1,6 @@
+{
+  "name": "StBlocks",
+  "target": "F2",
+  "sources": ["StBlocks.takt"],
+  "iecSources": ["StBlocks_user.st"]
+}

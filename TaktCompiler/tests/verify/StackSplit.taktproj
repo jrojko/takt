@@ -1,0 +1,6 @@
+{
+  "name": "StackSplit",
+  "target": "F2",
+  "libraries": ["StdLib_V23_20261021.mlb"],
+  "sources": ["StackSplit.takt"]
+}

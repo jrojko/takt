@@ -1,0 +1,42 @@
+// Example 08 – inputs and outputs from the IOConfigurator (D-037).
+//
+// The project gives "ioConfig": the IOConfigurator folder of a Mosaic project. From config.xml and the module descriptors
+// (*.tdd, *.tod) Takt reads the I/O aliases and the program uses them as IO.<alias>. Inputs are read-only, outputs can be
+// read and written.
+// List of the imported symbols:  takt io IoImport.taktproj
+// The IOConfigurator folder here is a small synthetic configuration, not a real project.
+// Apart from the names of the aliases, the program is the same as TaktCompiler/tests/verify/IoImport.takt (verified on F2 9/9).
+
+type Light
+{
+    in bool button;
+    out bool relay;
+    bool state;
+    bool previous;
+
+    void Takt()
+    {
+        if (button && !previous) state = !state;
+        previous = button;
+        relay = state;
+    }
+}
+
+program IoImport
+{
+    Light office = { button = IO.Button, relay = IO.Lamp };   // ports bound to an input and an output
+    int cycles;
+    float temp;
+    byte status;
+    short count;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        office.Takt();
+        IO.Relay = IO.Button;                   // directly: input -> output
+        temp = IO.Temperature;                  // REAL -> float
+        status = IO.LampStatus;                 // BYTE -> byte
+        count = IO.Ch1Count;                    // INT -> short
+    }
+}

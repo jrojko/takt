@@ -1,0 +1,5 @@
+/store/
+/work/
+/findings/
+__pycache__/
+!/taktfuzz/coverage/

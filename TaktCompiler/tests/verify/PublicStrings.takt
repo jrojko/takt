@@ -1,0 +1,52 @@
+// Runtime test (tests/Integration/test_publicstrings.py): published strings (D-052). A [Public] / [PublicApi] /
+// [HaSensor] string[N] lives in the PUBLIC mirror as STRING[N] (<name>.public.st); Mosaic lists it in .pub, entities.json
+// names it for Home Assistant as a text sensor.
+
+global int  mode;                         // test input (written over EPSNET by the test)
+global string gIn;                        // test input
+
+[Public]
+global string[16] greeting = "Ahoj";      // published global with an initial value
+
+[HaSensor(Name = "Stav kotle", Id = "boiler_state")]
+global string[24] boilerState;            // text sensor written by the program
+
+type Display
+{
+    [Public]
+    string[20] line = "ready";            // every display publishes its line: Panel.displays[i].line
+    int count;
+
+    void Show(string[20] text)
+    {
+        line = text;
+        count = count + 1;
+    }
+}
+
+program Panel
+{
+    Display[2] displays;
+
+    [HaSensor(Name = "Poslední událost", Id = "last_event")]
+    string[32] lastEvent = "start";
+
+    [PublicApi]
+    string[10] apiText;
+
+    [Public]
+    string[8] shortText;                  // assignment truncates to 8 characters
+
+    int echoLen;                          // LEN of a published string written from outside
+
+    void Takt()
+    {
+        if (mode == 1) boilerState = "topí"; else boilerState = "vypnuto";
+        if (mode == 2) boilerState = "porucha č. " + (string)mode;
+        lastEvent = "mode=" + (string)mode + ", in=" + gIn;
+        displays[1].Show(greeting + "!");
+        apiText = displays[0].line;
+        shortText = "0123456789";
+        echoLen = greeting.Length;
+    }
+}

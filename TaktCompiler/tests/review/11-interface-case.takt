@@ -1,0 +1,21 @@
+interface ICounter { int next(); int Next(); }
+
+type Counter : ICounter
+{
+    int next() { return 1; }
+    int Next() { return 2; }
+}
+
+type Reader
+{
+    ref ICounter counter;
+    int ReadBoth() { return counter.next() * 10 + counter.Next(); }
+}
+
+program Audit
+{
+    Counter counter;
+    Reader reader = { counter = &counter };
+    [Public] int observed;
+    void Takt() { observed = reader.ReadBoth(); }
+}

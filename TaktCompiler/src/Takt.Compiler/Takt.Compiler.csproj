@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Takt.Syntax\Takt.Syntax.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\contracts\*.contract.json" LogicalName="Takt.Contracts.%(Filename)%(Extension)" />
+    <!-- J09: the JSON scanner of generated programs, compiled together with a program which reads JSON -->
+    <EmbeddedResource Include="Json\JsonRuntime.takt" LogicalName="Takt.Compiler.Json.JsonRuntime.takt" />
+    <!-- D-081: date, tod and dt composed from numbers, compiled together with a program which writes them -->
+    <EmbeddedResource Include="Calendar\CalendarRuntime.takt" LogicalName="Takt.Compiler.Calendar.CalendarRuntime.takt" />
+    <EmbeddedResource Include="Math\TangentRuntime.takt.in" LogicalName="Takt.Compiler.Math.TangentRuntime.takt.in" />
+  </ItemGroup>
+
+</Project>

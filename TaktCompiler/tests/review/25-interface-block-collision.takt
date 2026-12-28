@@ -1,0 +1,14 @@
+namespace A.B
+{
+    interface ICounter { void Apply(int a, int A); }
+}
+
+namespace A_B
+{
+    interface ICounter { void Apply(int value); }
+}
+
+program Audit
+{
+    void Takt() { }
+}

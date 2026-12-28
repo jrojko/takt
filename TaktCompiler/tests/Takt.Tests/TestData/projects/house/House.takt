@@ -1,0 +1,66 @@
+using StdLib;
+
+namespace Home
+{
+    interface ISwitchable
+    {
+        bool IsOn();
+        void Off();
+    }
+
+    [IecExport]
+    type Light : ISwitchable
+    {
+        in bool button;
+        out bool relay;
+        bool state;
+        bool previousButton;
+
+        bool IsOn() { return state; }
+        void Off() { state = false; }
+
+        void Takt()
+        {
+            if (button && !previousButton) state = !state;
+            previousButton = button;
+            relay = state;
+        }
+    }
+
+    type LightGroup
+    {
+        ref ISwitchable[] lights;
+
+        bool AnyOn()
+        {
+            foreach (ref ISwitchable light in lights)
+                if (light.IsOn()) return true;
+            return false;
+        }
+
+        void Off()
+        {
+            foreach (ref ISwitchable light in lights)
+                light.Off();
+        }
+    }
+
+    program House
+    {
+        [HaLight(Name = "Pracovna", Id = "office-main")]
+        Light office = {
+            button = IO.Pracovna.TlacitkoHlavni,
+            relay = IO.Pracovna.ReleSvetlo
+        };
+
+        LightGroup allLights = {
+            lights = [&office]
+        };
+
+        void Takt()
+        {
+            office.Takt();
+            // Toto volání je explicitní; deklarace allLights ho sama nespouští.
+        }
+    }
+}

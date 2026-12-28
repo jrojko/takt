@@ -1,0 +1,225 @@
+{
+  "id": "overview",
+  "title": "House overview · CP-1001",
+  "description": "A simulation in a test Foxtrot CP-1001. The same states and controls are available in Home Assistant.",
+  "header": "full",
+  "body": {
+    "type": "column",
+    "children": [
+      {
+        "type": "grid",
+        "children": [
+          {
+            "type": "stat",
+            "label": "Lights on",
+            "value": {
+              "ref": "count",
+              "query": {
+                "profile": "takt.light"
+              },
+              "property": "IsOn",
+              "equals": true
+            },
+            "icon": "light",
+            "total": {
+              "ref": "count",
+              "query": {
+                "profile": "takt.light"
+              }
+            }
+          },
+          {
+            "type": "stat",
+            "label": "House power",
+            "value": {
+              "ref": "property",
+              "device": "contract:meter:power",
+              "property": "Value"
+            },
+            "icon": "activity",
+            "unit": "W"
+          },
+          {
+            "type": "stat",
+            "label": "Outside",
+            "value": {
+              "ref": "property",
+              "device": "contract:weather:outside",
+              "property": "Value"
+            },
+            "icon": "rain",
+            "unit": "°C"
+          }
+        ],
+        "layout": "stats"
+      },
+      {
+        "type": "grid",
+        "children": [
+          {
+            "type": "panel",
+            "title": "House lighting",
+            "children": [
+              {
+                "type": "grid",
+                "children": [
+                  {
+                    "type": "button",
+                    "label": "Turn all on",
+                    "action": {
+                      "kind": "command",
+                      "device": "group:all-lights",
+                      "command": "takt.light:main:TurnOn",
+                      "args": {}
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "label": "Turn all off",
+                    "action": {
+                      "kind": "command",
+                      "device": "group:all-lights",
+                      "command": "takt.light:main:TurnOff",
+                      "args": {}
+                    }
+                  }
+                ],
+                "layout": "split"
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "indicator",
+                    "value": {
+                      "ref": "property",
+                      "device": "contract:hall:main",
+                      "property": "IsOn"
+                    },
+                    "on": "Hall · on",
+                    "off": "Hall · off"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "button",
+                        "label": "Turn on hall",
+                        "action": {
+                          "kind": "command",
+                          "device": "contract:hall:main",
+                          "command": "TurnOn",
+                          "args": {}
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Turn off hall",
+                        "action": {
+                          "kind": "command",
+                          "device": "contract:hall:main",
+                          "command": "TurnOff",
+                          "args": {}
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "indicator",
+                    "value": {
+                      "ref": "property",
+                      "device": "contract:terrace:main",
+                      "property": "IsOn"
+                    },
+                    "on": "Terrace · on",
+                    "off": "Terrace · off"
+                  },
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "button",
+                        "label": "Turn on terrace",
+                        "action": {
+                          "kind": "command",
+                          "device": "contract:terrace:main",
+                          "command": "TurnOn",
+                          "args": {}
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Turn off terrace",
+                        "action": {
+                          "kind": "command",
+                          "device": "contract:terrace:main",
+                          "command": "TurnOff",
+                          "args": {}
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "title": "Wind protection",
+            "children": [
+              {
+                "type": "indicator",
+                "value": {
+                  "ref": "property",
+                  "device": "contract:weather:Protected",
+                  "property": "IsOn"
+                },
+                "on": "Protection active",
+                "off": "Normal operation"
+              },
+              {
+                "type": "value",
+                "value": {
+                  "ref": "property",
+                  "device": "contract:weather:wind",
+                  "property": "Value"
+                },
+                "unit": "m/s"
+              },
+              {
+                "type": "field",
+                "label": "Simulate strong wind",
+                "kind": "boolean",
+                "showLabel": true,
+                "value": {
+                  "ref": "property",
+                  "device": "contract:weather:gust",
+                  "property": "Value"
+                },
+                "action": {
+                  "kind": "write",
+                  "device": "contract:weather:gust",
+                  "property": "Value",
+                  "value": {
+                    "ref": "event"
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "style": "muted",
+                "text": "In strong wind, both blinds go up and closing stays blocked."
+              }
+            ]
+          }
+        ],
+        "layout": "split"
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+// Runtime test (tests/Integration/test_arrays.py): arrays with bounds and several dimensions (D-054, experiment X15),
+// IEC arrays ARRAY[1..5], ARRAY[-2..2], ARRAY[0..2, 0..3] imported from Arrays_user.st, and the operator ?: (D-055).
+// Storage is that of the ST compiler: one block of all elements, row by row, element 0 at the lower bounds.
+
+global int[1..5] gScores = [10, 20, 30, 40, 50];   // global with bounds and initial values
+global int idx;                                     // test inputs
+global int row;
+global int col;
+
+struct Cell
+{
+    short[-1..1] d = [-5, 0, 5];                    // bounds in a struct field, with defaults
+}
+
+program Main
+{
+    int[1..5]       scores = [1, 2, 3, 4, 5];
+    short[-2..2]    offs;
+    int[3, 4]       m = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]];
+    int[1..3, 1..4] m1;
+    string[8][1..3] names = ["a", "bb", "ccc"];
+    float[2, 2]     grid;
+    Cell[1..2]      cells;
+    int  first;                 // scores[1]
+    int  last;                  // scores[5]
+    int  dyn;                   // scores[idx] before the write
+    int  mConst;                // m[2, 3]
+    int  mDyn;                  // m[row, col]
+    int  total;                 // foreach over m (row by row)
+    int  fromGlobal;            // gScores[idx]
+    string[8] picked;           // names[idx % 3 + 1]
+    int  fromStruct;            // cells[2].d[-1]
+    int  iecRead;               // iecShift[idx] + iecNeg[-2]
+    // ?: (D-055)
+    int  tern;                  // idx > 2 ? idx * 10 : -idx
+    int  larger;                // the larger of scores[1], scores[2]
+    string[8] labelText;        // nested ?: with strings
+    double dsel;                // double ?: float literal -> double
+    int  halfOrZero;            // idx > 2 ? Half(idx) : 0 - Half runs only when chosen
+    int  calls;                 // how many times Half ran
+    time delay;                 // ?: on time values
+    int[1..5] order;            // order[slotIdx] = Bump(): the address is taken before the call (D-068)
+    int[1..5] pure;             // pure[idx] = scores[idx] + 1: only reads, the value goes first (D-068)
+    int  slotIdx;
+
+    void Takt()
+    {
+        // inputs start at 0, which is outside 1..5: an index outside the bounds stops the PLC (RCHK), as in ST
+        if (idx < 1 || idx > 5) return;
+        first = scores[1];
+        last = scores[5];
+        dyn = scores[idx];
+        scores[idx] = 100 + idx;
+        offs[-2] = -20;
+        offs[2] = 20;
+        offs[idx - 3] = 7;
+        mConst = m[2, 3];
+        mDyn = m[row, col];
+        m1[1, 1] = 11;
+        m1[3, 4] = 34;
+        m1[row + 1, col + 1] = 77;
+        total = 0;
+        foreach (int x in m) total = total + x;
+        fromGlobal = gScores[idx];
+        picked = names[idx % 3 + 1];
+        grid[1, 0] = 2.5;
+        cells[2].d[-1] = -50;
+        fromStruct = cells[2].d[-1] + cells[1].d[1];
+        // IEC arrays
+        iecShift[1] = 11;
+        iecShift[5] = 55;
+        iecNeg[-2] = -2;
+        iecNeg[2] = 2;
+        iecM[1, 2] = 12;
+        iecM[row, col] = 77;
+        iecM1[3, 4] = 34;
+        iecRec.v[3] = 3.5;
+        iecRec.g[1, 0] = true;
+        iecRead = iecShift[idx] + iecNeg[-2];
+        // ?:
+        tern = idx > 2 ? idx * 10 : -idx;
+        larger = scores[1] > scores[2] ? scores[1] : scores[2];
+        labelText = idx == 1 ? "jedna" : idx == 2 ? "dva" : "hodně";
+        double unit = 0.125;
+        dsel = idx > 2 ? unit : 0.25;
+        halfOrZero = idx > 2 ? Half(idx) : 0;
+        delay = idx > 2 ? 2s : 500ms;
+        // D-068: the target of an element is the one named before the call, a value which only reads needs no held address
+        slotIdx = idx;
+        order[slotIdx] = Bump();
+        pure[idx] = scores[idx] + 1;
+    }
+
+    int Bump()
+    {
+        slotIdx = slotIdx + 1;
+        return 70;
+    }
+
+    int Half(int v)
+    {
+        calls = calls + 1;
+        return v / 2;
+    }
+}

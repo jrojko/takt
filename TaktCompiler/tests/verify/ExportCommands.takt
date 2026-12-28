@@ -1,0 +1,56 @@
+// D-090: command channel of the shared web / Home Assistant export (block 3 of plan-spolecneho-exportu.md).
+// Every [Control] setter and [Command] method of an exported instance has a command id; Home Assistant and the web each write a
+// mailbox in the ST global TaktCommand (outside TaktExport), the PLC validates and calls the setter or method at the start of the
+// cycle. Verified on the Foxtrot 2 simulator by tests/Integration/test_exportcommands.py.
+
+global int lightCalls;    // every setter call of a light counts here (a rejected command must not call anything)
+
+[Device("light")]
+type Light {
+    bool isOn;
+    byte level = 50;
+
+    [Control("on")]
+    bool On { get => isOn; set { isOn = value; lightCalls = lightCalls + 1; } }
+
+    [Control("brightness", Min = 10, Max = 90)]
+    byte Brightness { get => level; set { level = value; lightCalls = lightCalls + 1; } }
+}
+
+[Device("cover")]
+type Blind {
+    short pos;
+    float tiltValue;
+    int calls;
+    byte last;            // 1 open, 2 close, 3 stop, 4 set_position, 5 tilt
+
+    [Status("position", Min = 0, Max = 100)]
+    short Position { get => pos; }
+
+    [Control("tilt", Min = -90, Max = 90)]
+    float Tilt { get => tiltValue; set { tiltValue = value; last = 5; calls = calls + 1; } }
+
+    [Command("open")]
+    void Open() { pos = 100; last = 1; calls = calls + 1; }
+
+    [Command("close")]
+    void Close() { pos = 0; last = 2; calls = calls + 1; }
+
+    [Command("stop")]
+    void Stop() { last = 3; calls = calls + 1; }
+
+    [Command("set_position")]
+    void SetPosition(short position, float tilt) { pos = position; tiltValue = tilt; last = 4; calls = calls + 1; }
+}
+
+program House {
+    [Web] Light chodba;                                              // web only
+    [HaLight(Name = "Pracovna", Id = "pracovna")] Light pracovna;    // Home Assistant only
+    [Web, HaLight(Name = "Obývák", Id = "obyvak")] Light obyvak;     // both
+    Light servis;                                                    // not exported: no command
+    [Web, HaCover(Name = "Žaluzie", Id = "zaluzie")] Blind zaluzie;
+
+    void Takt() {
+        // nothing: every setter call comes from a command (lightCalls counts them)
+    }
+}

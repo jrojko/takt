@@ -1,0 +1,476 @@
+{
+  "name": "takt-workbench",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "takt-lang",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "PLC",
+    "Tecomat",
+    "Foxtrot",
+    "Structured Text",
+    "IEC 61131-3"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/*.[mM][pP][rR]",
+    "workspaceContains:**/*.[pP][lL][cC]",
+    "workspaceContains:**/*.taktproj"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "%trust%",
+      "restrictedConfigurations": [
+        "taktWorkbench.takt.compilerPath"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "%virtual%"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p . --noEmit && tsc -p src/webview --noEmit && node scripts/build.mjs",
+    "test": "tsc -p test && node --test \"out/test/unit/*.test.js\"",
+    "vsix": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "elkjs": "0.12.2"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "takt",
+        "aliases": [
+          "Takt",
+          "takt"
+        ],
+        "extensions": [
+          ".takt"
+        ],
+        "configuration": "./syntaxes/takt.language.json"
+      },
+      {
+        "id": "mosaic-st",
+        "aliases": [
+          "Structured Text (Mosaic)"
+        ],
+        "configuration": "./syntaxes/mosaic-st.language.json"
+      },
+      {
+        "id": "mosaic-xpro",
+        "aliases": [
+          "xPRO (Mosaic)"
+        ],
+        "configuration": "./syntaxes/mosaic-xpro.language.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "takt",
+        "scopeName": "source.takt",
+        "path": "./syntaxes/takt.tmLanguage.json"
+      },
+      {
+        "language": "mosaic-st",
+        "scopeName": "source.mosaic-st",
+        "path": "./syntaxes/mosaic-st.tmLanguage.json"
+      },
+      {
+        "language": "mosaic-xpro",
+        "scopeName": "source.mosaic-xpro",
+        "path": "./syntaxes/mosaic-xpro.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "takt",
+        "path": "./snippets/takt.json"
+      },
+      {
+        "language": "mosaic-st",
+        "path": "./snippets/mosaic-st.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "taktWorkbench",
+          "title": "%container%",
+          "icon": "media/plc.svg"
+        }
+      ]
+    },
+    "views": {
+      "taktWorkbench": [
+        {
+          "id": "taktWorkbench.projects",
+          "name": "%view.projects%"
+        },
+        {
+          "id": "taktWorkbench.tools",
+          "name": "%view.tools%"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "taktWorkbench.projects",
+        "contents": "%welcome%",
+        "when": "!taktWorkbench.hasProjects"
+      }
+    ],
+    "commands": [
+      {
+        "command": "taktWorkbench.openGroup",
+        "title": "%openGroup%",
+        "category": "PLC",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "taktWorkbench.selectProject",
+        "title": "%selectProject%",
+        "category": "PLC"
+      },
+      {
+        "command": "taktWorkbench.setActive",
+        "title": "%setActive%",
+        "category": "PLC",
+        "icon": "$(check)"
+      },
+      {
+        "command": "taktWorkbench.refresh",
+        "title": "%refresh%",
+        "category": "PLC",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "taktWorkbench.openInMosaic",
+        "title": "%openInMosaic%",
+        "category": "PLC",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "taktWorkbench.build",
+        "title": "%build%",
+        "category": "PLC",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "taktWorkbench.check",
+        "title": "%check%",
+        "category": "PLC",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "taktWorkbench.run",
+        "title": "%run%",
+        "category": "PLC",
+        "icon": "$(play)"
+      },
+      {
+        "command": "taktWorkbench.simulatorHalt",
+        "title": "%simulatorHalt%",
+        "category": "PLC",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "taktWorkbench.simulatorRestart",
+        "title": "%simulatorRestart%",
+        "category": "PLC",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "taktWorkbench.upload",
+        "title": "%upload%",
+        "category": "PLC",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "taktWorkbench.plcHalt",
+        "title": "%plcHalt%",
+        "category": "PLC",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "taktWorkbench.plcRestart",
+        "title": "%plcRestart%",
+        "category": "PLC",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "taktWorkbench.showStatus",
+        "title": "%showStatus%",
+        "category": "PLC",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "taktWorkbench.showDependencyGraph",
+        "title": "%showDependencyGraph%",
+        "category": "PLC",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "taktWorkbench.showOutput",
+        "title": "%showOutput%",
+        "category": "PLC",
+        "icon": "$(output)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "taktWorkbench.setActive",
+          "when": "false"
+        },
+        {
+          "command": "taktWorkbench.selectProject",
+          "when": "taktWorkbench.hasProjects"
+        },
+        {
+          "command": "taktWorkbench.openInMosaic",
+          "when": "taktWorkbench.hasMosaic"
+        },
+        {
+          "command": "taktWorkbench.build",
+          "when": "taktWorkbench.canBuild"
+        },
+        {
+          "command": "taktWorkbench.check",
+          "when": "taktWorkbench.hasTakt"
+        },
+        {
+          "command": "taktWorkbench.run",
+          "when": "taktWorkbench.hasSimulator"
+        },
+        {
+          "command": "taktWorkbench.simulatorHalt",
+          "when": "taktWorkbench.hasSimulator"
+        },
+        {
+          "command": "taktWorkbench.simulatorRestart",
+          "when": "taktWorkbench.hasSimulator"
+        },
+        {
+          "command": "taktWorkbench.upload",
+          "when": "taktWorkbench.hasPlc"
+        },
+        {
+          "command": "taktWorkbench.plcRestart",
+          "when": "taktWorkbench.hasPlc"
+        },
+        {
+          "command": "taktWorkbench.plcHalt",
+          "when": "taktWorkbench.hasPlc"
+        },
+        {
+          "command": "taktWorkbench.showStatus",
+          "when": "taktWorkbench.hasSimulator || taktWorkbench.hasPlc"
+        },
+        {
+          "command": "taktWorkbench.showDependencyGraph",
+          "when": "taktWorkbench.hasTakt"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "taktWorkbench.openGroup",
+          "when": "view == taktWorkbench.projects",
+          "group": "navigation@1"
+        },
+        {
+          "command": "taktWorkbench.refresh",
+          "when": "view == taktWorkbench.projects || view == taktWorkbench.tools",
+          "group": "navigation@2"
+        },
+        {
+          "command": "taktWorkbench.showOutput",
+          "when": "view == taktWorkbench.tools",
+          "group": "navigation@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "taktWorkbench.setActive",
+          "when": "view == taktWorkbench.projects && viewItem =~ /^project/",
+          "group": "1_project@1"
+        },
+        {
+          "command": "taktWorkbench.openInMosaic",
+          "when": "view == taktWorkbench.projects && viewItem =~ / mosaic/",
+          "group": "1_project@2"
+        },
+        {
+          "command": "taktWorkbench.build",
+          "when": "view == taktWorkbench.projects && viewItem =~ /^project/ && isWorkspaceTrusted",
+          "group": "inline@1"
+        },
+        {
+          "command": "taktWorkbench.run",
+          "when": "view == taktWorkbench.projects && viewItem =~ / simulator/ && isWorkspaceTrusted",
+          "group": "inline@2"
+        },
+        {
+          "command": "taktWorkbench.upload",
+          "when": "view == taktWorkbench.projects && viewItem =~ / plc/ && isWorkspaceTrusted",
+          "group": "inline@2"
+        },
+        {
+          "command": "taktWorkbench.build",
+          "when": "view == taktWorkbench.projects && viewItem =~ /^project/",
+          "group": "2_build@1"
+        },
+        {
+          "command": "taktWorkbench.check",
+          "when": "view == taktWorkbench.projects && viewItem =~ / takt/",
+          "group": "2_build@2"
+        },
+        {
+          "command": "taktWorkbench.showDependencyGraph",
+          "when": "view == taktWorkbench.projects && viewItem =~ / takt/",
+          "group": "2_build@3"
+        },
+        {
+          "command": "taktWorkbench.run",
+          "when": "view == taktWorkbench.projects && viewItem =~ / simulator/",
+          "group": "3_target@1"
+        },
+        {
+          "command": "taktWorkbench.simulatorRestart",
+          "when": "view == taktWorkbench.projects && viewItem =~ / simulator/",
+          "group": "3_target@2"
+        },
+        {
+          "command": "taktWorkbench.simulatorHalt",
+          "when": "view == taktWorkbench.projects && viewItem =~ / simulator/",
+          "group": "3_target@3"
+        },
+        {
+          "command": "taktWorkbench.upload",
+          "when": "view == taktWorkbench.projects && viewItem =~ / plc/",
+          "group": "3_target@1"
+        },
+        {
+          "command": "taktWorkbench.plcRestart",
+          "when": "view == taktWorkbench.projects && viewItem =~ / plc/",
+          "group": "3_target@2"
+        },
+        {
+          "command": "taktWorkbench.plcHalt",
+          "when": "view == taktWorkbench.projects && viewItem =~ / plc/",
+          "group": "3_target@3"
+        },
+        {
+          "command": "taktWorkbench.showStatus",
+          "when": "view == taktWorkbench.projects && viewItem =~ / (simulator|plc)/",
+          "group": "3_target@4"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "taktWorkbench.check",
+          "when": "resourceLangId == takt || resourceExtname == .taktproj",
+          "group": "navigation@1"
+        },
+        {
+          "command": "taktWorkbench.showDependencyGraph",
+          "when": "resourceLangId == takt || resourceExtname == .taktproj",
+          "group": "navigation@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "taktWorkbench.build",
+          "when": "resourceExtname =~ /^\\.(plc|mpr|taktproj)$/i",
+          "group": "7_plc@1"
+        },
+        {
+          "command": "taktWorkbench.check",
+          "when": "resourceExtname =~ /^\\.takt(proj)?$/i",
+          "group": "7_plc@2"
+        },
+        {
+          "command": "taktWorkbench.showDependencyGraph",
+          "when": "resourceExtname =~ /^\\.takt(proj)?$/i",
+          "group": "7_plc@3"
+        }
+      ]
+    },
+    "taskDefinitions": [
+      {
+        "type": "plc",
+        "required": [
+          "action",
+          "project"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "build",
+              "check"
+            ],
+            "description": "%task.action%"
+          },
+          "project": {
+            "type": "string",
+            "description": "%task.project%"
+          }
+        }
+      }
+    ],
+    "configuration": {
+      "title": "Takt Workbench",
+      "properties": {
+        "taktWorkbench.automation.path": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "order": 1,
+          "description": "%config.automation%"
+        },
+        "taktWorkbench.mosaic.path": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "order": 2,
+          "description": "%config.mosaic%"
+        },
+        "taktWorkbench.mosaic.startupMonitor": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "order": 3,
+          "description": "%config.monitor%"
+        },
+        "taktWorkbench.takt.compilerPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "order": 4,
+          "description": "%config.compiler%"
+        },
+        "taktWorkbench.takt.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "order": 5,
+          "description": "%config.codeLens%"
+        }
+      }
+    }
+  }
+}

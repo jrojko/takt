@@ -1,0 +1,11 @@
+{
+  "name": "Integrace",
+  "target": "F2",
+  "sources": ["Integration.takt"],
+  "webViews": ["Status.webview.json"],
+  "homeAssistant": {
+    "controllerId": "takt_demo",
+    "name": "Test PLC"
+  },
+  "output": "out"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "CalendarParts",
+  "target": "F2",
+  "sources": ["CalendarParts.takt"]
+}

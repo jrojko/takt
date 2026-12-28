@@ -1,0 +1,15 @@
+{
+  // The same pilot for the Foxtrot 2 simulator (tests/Integration/Run-Integration.ps1, test_exportpilot.py).
+  "name": "ExportPilotF2",
+  "target": "F2",
+  "sources": ["ExportPilot.takt"],
+  "output": "out-f2",
+  "homeAssistant": { "controllerId": "export_pilot", "name": "Export pilot" },
+  "export": {
+    "strategy": "full",
+    "segments": [
+      { "name": "fast", "period": 100 },
+      { "name": "slow", "period": 1000 }
+    ]
+  }
+}

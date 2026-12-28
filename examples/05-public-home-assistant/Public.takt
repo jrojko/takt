@@ -1,0 +1,96 @@
+// Example 05 – PUBLIC, PUBLIC_API and Home Assistant.
+//
+// Shows: [Public] and [PublicApi] on members and globals, HA attributes ([HaLight], [HaSwitch], [HaBinarySensor],
+// [HaButton], [HaSensor]), the generated mirror <name>.public.st, entities.json and the build number TaktRevision.
+// Apart from the displayed names, the program is the same as TaktCompiler/tests/verify/Public.takt (verified on F2 23/23, K 15/15).
+// Mosaic writes the published variables to .pub (option "Assembler (.pub file)") under their Takt paths,
+// for example House.rooms[1].temperature or Home.away.
+
+global bool button1;                    // buttons (the test writes them over EPSNET)
+global bool button2;
+global bool lamp1;                      // outputs of the lights
+global bool lamp2;
+
+[Public]
+global int bootCount = 5;               // a published global with an initial value
+
+namespace Home
+{
+    [Public]
+    global bool away;                   // in .pub as Home.away
+}
+
+interface ISwitchable { void Off(); bool IsOn(); }
+
+type Light : ISwitchable
+{
+    in bool button;
+    out bool relay;
+    bool state;                         // [HaLight] publishes this member: the state and the command of the light
+    bool previous;
+
+    void Off() { state = false; }
+    bool IsOn() { return state; }
+
+    void Takt()
+    {
+        if (button && !previous) state = !state;
+        previous = button;
+        relay = state;
+    }
+}
+
+type Room
+{
+    [Public]
+    short temperature = 20;             // each room: House.rooms[i].temperature
+    int ticks;
+
+    void Takt() { ticks = ticks + 1; }
+}
+
+program House
+{
+    [HaLight(Name = "Study", Id = "office-main")]
+    Light office = { button = button1, relay = lamp1 };
+    Light hall = { button = button2, relay = lamp2 };     // the same type without an attribute: its state is not published
+
+    Room[2] rooms;
+
+    [HaBinarySensor(Name = "Alarm", Id = "alarm")]
+    bool alarmActive;
+
+    [PublicApi]
+    float requestedTemperature = 22.5;
+
+    [Public, PublicApi]
+    int cycles;
+
+    [HaSensor(Name = "Living room temperature", Id = "living_temperature", Unit = "°C", DeviceClass = "temperature", StateClass = "measurement")]
+    float temperature = 21.5;
+
+    [HaSwitch(Name = "Away mode", Id = "away_mode")]
+    bool awayMode;
+
+    [HaButton(Name = "All off", Id = "all_off")]
+    bool allOff;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        office.Takt();
+        hall.Takt();
+        foreach (Room r in rooms) r.Takt();
+        if (allOff)
+        {
+            office.Off();
+            hall.Off();
+            allOff = false;             // the HA button only sets the request bit, the PLC clears it
+        }
+        Home.away = awayMode;
+        bool anyOn = office.IsOn();
+        if (hall.IsOn()) anyOn = true;
+        alarmActive = awayMode && anyOn;
+        rooms[1].temperature = rooms[0].temperature + 1;
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Arrays",
+  "target": "F2",
+  "sources": ["Arrays.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

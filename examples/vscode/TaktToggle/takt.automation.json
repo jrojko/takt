@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "hooks": {
+    "beforeCompile": [
+      {
+        "id": "takt",
+        "projects": ["TaktToggle"],
+        "run": "../../../../TaktCompiler/src/Takt.Cli/bin/Debug/net10.0/takt.exe",
+        "cwd": "${groupDir}/..",
+        "args": ["mosaic-frontend", "TaktToggle.taktproj"],
+        "protocol": "taktFrontend"
+      }
+    ]
+  }
+}

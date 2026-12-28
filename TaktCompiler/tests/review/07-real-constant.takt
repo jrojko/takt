@@ -1,0 +1,14 @@
+program Audit
+{
+    float a = 16777216.0;
+    float b = 1.0;
+    [Public] bool folded;
+    [Public] bool runtime;
+    [Public] float tiny = 0.00000000000000000001;
+
+    void Takt()
+    {
+        folded = (16777216.0 + 1.0) == 16777216.0;
+        runtime = (a + b) == a;
+    }
+}

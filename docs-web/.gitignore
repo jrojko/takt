@@ -1,0 +1,8 @@
+# Local dependencies and Astro cache
+/node_modules/
+/.astro/
+
+# Generated assets and builds (including the PDF)
+/public/generated/
+/dist/
+/dist-public/

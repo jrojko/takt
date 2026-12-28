@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 542" role="img" aria-labelledby="title desc">
+  <title id="title">Program start and the repeated Foxtrot cycle</title>
+  <desc id="desc">P58 performs the static initialization and then Startup. P62 follows on a warm restart or P63 on a cold restart. In the repeated cycle, the order in P0 is CycleStart, the cyclic methods, CycleEnd and the explicit IEC programs. P1 to P40 are scheduled separately by phase, period or enabling. EndCycle is a separate P64 at the end of the cycle.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L6 4L1 7" fill="none" stroke="#31716a" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <style>
+    text{font:15px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#173c37}
+    .heading{font-weight:700;font-size:19px}
+    .tag{font-weight:650;font-size:13px;letter-spacing:1px;fill:#28635b}
+    .label{font-weight:650}
+    .small{font-size:13px;fill:#395d56}
+    .code{font:14px ui-monospace,Consolas,monospace;font-weight:600}
+    .panel{fill:#fff;stroke:#cadfd8}
+    .block{fill:#eaf6f2;stroke:#a8cfc4}
+    .step{fill:#fff;stroke:#b7d5cc}
+    .aux{fill:#fff6e2;stroke:#e2c784}
+    .line{stroke:#31716a;stroke-width:1.55;fill:none;marker-end:url(#arrow)}
+  </style>
+
+  <rect class="panel" x="1" y="1" width="638" height="540" rx="14"/>
+  <text class="tag" x="22" y="29">01 · AT START</text>
+  <text class="heading" x="22" y="54">Initialization and restart entry point</text>
+
+  <rect class="block" x="22" y="72" width="330" height="94" rx="9"/>
+  <text class="label" x="37" y="96">P58 · Initialization</text>
+  <text x="54" y="122">Static values, bindings and instances</text>
+  <path class="line" d="M40 118V143"/>
+  <text class="code" x="54" y="148">[Startup]</text>
+  <text class="small" x="152" y="148">or on startup, if given</text>
+
+  <path class="line" d="M359 119H379"/>
+  <rect class="step" x="386" y="72" width="232" height="94" rx="9"/>
+  <text class="label" x="402" y="96">By the kind of restart</text>
+  <text x="402" y="121">P62 · Warm restart</text>
+  <text x="402" y="145">P63 · Cold restart</text>
+
+  <path d="M22 190H618" stroke="#cadfd8"/>
+  <text class="tag" x="22" y="219">02 · AT RUN TIME</text>
+  <text class="heading" x="22" y="244">Repeated PLC cycle</text>
+
+  <rect class="block" x="22" y="260" width="330" height="206" rx="9"/>
+  <text class="label" x="37" y="285">Inside P0 · in this order</text>
+  <path class="line" d="M40 312V341"/>
+  <path class="line" d="M40 352V381"/>
+  <path class="line" d="M40 392V421"/>
+  <text class="code" x="54" y="314">[CycleStart]</text>
+  <text class="code" x="54" y="354">[Cycle]</text>
+  <text class="small" x="127" y="354">or the implicit Takt()</text>
+  <text class="code" x="54" y="394">[CycleEnd]</text>
+  <text x="54" y="434">Explicit</text>
+  <text class="code" x="133" y="434">iecPrograms</text>
+
+  <rect class="aux" x="368" y="260" width="250" height="206" rx="9"/>
+  <text class="label" x="384" y="285">Scheduled outside P0</text>
+  <text class="code" x="384" y="314">P1–P4</text>
+  <text x="462" y="314">by cycle phase</text>
+  <text class="code" x="384" y="354">P5–P9</text>
+  <text x="462" y="354">by period</text>
+  <text class="code" x="384" y="394">P10–P40</text>
+  <text x="462" y="394">when enabled</text>
+  <text class="small" x="384" y="434">Their relative order is not shown.</text>
+
+  <rect class="step" x="22" y="480" width="596" height="39" rx="9"/>
+  <text class="label" x="37" y="505">P64 · Native end of cycle</text>
+  <text class="code" x="250" y="505">[EndCycle]</text>
+</svg>

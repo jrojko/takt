@@ -1,0 +1,6 @@
+{
+  "name": "DateTime",
+  "target": "F2",
+  "sources": ["DateTime.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb", "SysLib_V54_20261015.mlb"]
+}

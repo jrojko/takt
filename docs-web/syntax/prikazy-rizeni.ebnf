@@ -1,0 +1,4 @@
+(* Reader's diagrams of short statements from the rule statement. *)
+onceStatementDoc = "once", block ;
+nobreakDoc = "nobreak", ";" ;
+loopControlDoc = ( "break" | "continue" ), ";" ;

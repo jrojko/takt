@@ -1,0 +1,235 @@
+module Strings
+root Main entry Main.Takt init Main.<init>
+
+global int nIn
+global float fIn
+global string[20] gName = "Foxtrot"
+global string[80] sIn
+
+data struct Msg
+  string[16] text
+  int code
+
+struct Main
+  string[10] small
+  string[40] greeting
+  string[5] cut
+  string[80] numText
+  string[80] realText
+  int len
+  int pos
+  int notFound
+  int parsed
+  bool eq
+  bool ne
+  bool lt
+  bool ge
+  string[20] left
+  string[20] right
+  string[20] mid
+  string[20] ins
+  string[20] del
+  string[20] rep
+  string[20] self
+  struct Msg msg
+  struct Msg msgCopy
+  string[20] viaOut
+  string[20] viaValue
+  string[80] upper
+  int upperLen
+  int exParsed
+  string[80] formatted
+  string[3] local3
+  bool czech
+  string[20] czText
+  int echoes
+
+init Main.<init>() : void
+  this.msg.text = "init":string[4]
+  this.msgCopy.text = "init":string[4]
+
+method Main.Takt() : void
+  local string[80] __s0
+  local int __t0
+  local int __t1
+  local int __t2
+  local int __t3
+  local int __t4
+  local int __t5
+  local int __t6
+  local int __t7
+  local int __t8
+  local int __t9
+  local int __t10
+  local int __t11
+  local int __t12
+  local int __t13
+  local int __t14
+  local int __t15
+  local int __t16
+  local int __t17
+  local string[20] __s1
+  local ushort __t18
+  local short __t19
+  # 51: small = "Ahoj";
+  this.small = "Ahoj":string[4]
+  # 52: greeting = small + ", " + gName + "!";         // concatenation, global
+  %__s0 = concat(this.small, ", ":string[2], gName, "!":string[1])
+  this.greeting = %__s0
+  # 53: cut = greeting;                                // truncated
+  this.cut = this.greeting
+  # 54: len = greeting.Length;
+  this.len = len(this.greeting)
+  # 55: pos = greeting.IndexOf("Fox");
+  this.pos = (sub.int find(this.greeting, "Fox":string[3]) 1:int)
+  # 56: notFound = greeting.IndexOf("xyz");
+  this.notFound = (sub.int find(this.greeting, "xyz":string[3]) 1:int)
+  # 57: numText = (string)nIn;                         // INT_TO_STRING
+  %__s0 = string[80](nIn)
+  this.numText = %__s0
+  # 58: realText = (string)fIn;
+  %__s0 = string[80](fIn)
+  this.realText = %__s0
+  # 59: parsed = (int)sIn;                             // STRING_TO_DINT of a string written by the test
+  this.parsed = int(sIn)
+  # 61: eq = small == "Ahoj";
+  this.eq = (eq.bool this.small "Ahoj":string[4])
+  # 62: ne = small != gName;
+  this.ne = (ne.bool this.small gName)
+  # 63: lt = "Abc" < small;
+  this.lt = (lt.bool "Abc":string[3] this.small)
+  # 64: ge = gName >= "Foxtrot";
+  this.ge = (ge.bool gName "Foxtrot":string[7])
+  # 66: left = greeting.Left(4);
+  %__t0 = len(this.greeting)
+  %__t1 = 4:int
+  ifnot (gt.bool %__t1 %__t0) goto L0
+  %__t1 = %__t0
+ L0:
+  this.left = left@0(this.greeting, %__t1)
+  # 67: right = greeting.Right(8);
+  %__t2 = len(this.greeting)
+  %__t3 = 8:int
+  ifnot (gt.bool %__t3 %__t2) goto L1
+  %__t3 = %__t2
+ L1:
+  this.right = right@0(this.greeting, %__t3)
+  # 68: mid = greeting.Substring(6, 3);                     // 3 bytes from index 6
+  %__t4 = len(this.greeting)
+  %__t5 = 6:int
+  ifnot (gt.bool %__t5 %__t4) goto L2
+  %__t5 = %__t4
+ L2:
+  %__t6 = (sub.int %__t4 %__t5)
+  %__t7 = 3:int
+  ifnot (gt.bool %__t7 %__t6) goto L3
+  %__t7 = %__t6
+ L3:
+  this.mid = mid@0(this.greeting, %__t7, %__t5)
+  # 69: ins = small.Insert(2, "XY");                  // before byte at index 2
+  %__t8 = len(this.small)
+  %__t9 = 2:int
+  ifnot (gt.bool %__t9 %__t8) goto L4
+  %__t9 = %__t8
+ L4:
+  this.ins = insert@0(this.small, "XY":string[2], %__t9)
+  # 70: del = greeting.Remove(0, 2);                  // 2 bytes from index 0
+  %__t10 = len(this.greeting)
+  %__t11 = 2:int
+  ifnot (gt.bool %__t11 %__t10) goto L5
+  %__t11 = %__t10
+ L5:
+  %__s0 = delete@0(this.greeting, %__t11, 0:int)
+  this.del = %__s0
+  # 71: rep = small.Replace(1, 2, "**");              // 2 bytes from index 1
+  %__t12 = len(this.small)
+  %__t13 = 1:int
+  ifnot (gt.bool %__t13 %__t12) goto L6
+  %__t13 = %__t12
+ L6:
+  %__t14 = (sub.int %__t12 %__t13)
+  %__t15 = 2:int
+  ifnot (gt.bool %__t15 %__t14) goto L7
+  %__t15 = %__t14
+ L7:
+  this.rep = replace@0(this.small, "**":string[2], %__t15, %__t13)
+  # 72: self = "abcdef";
+  this.self = "abcdef":string[6]
+  # 73: self = self.Left(3) + "-" + self;      // the old value is read before the target is built
+  %__t16 = len(this.self)
+  %__t17 = 3:int
+  ifnot (gt.bool %__t17 %__t16) goto L8
+  %__t17 = %__t16
+ L8:
+  %__s0 = left@0(this.self, %__t17)
+  %__s1 = concat(%__s0, "-":string[1], this.self)
+  this.self = %__s1
+  # 75: msg.code = nIn;
+  this.msg.code = nIn
+  # 76: msg.text = msg.text + "/" + numText;
+  %__s1 = concat(this.msg.text, "/":string[1], this.numText)
+  this.msg.text = %__s1
+  # 77: msgCopy = msg;                                 // struct with a string field copied as a block
+  this.msgCopy = this.msg
+  # 79: Greet(gName, out viaOut);
+  call Main.Greet(this; gName, &this.viaOut)
+  # 80: viaValue = Echo(greeting);
+  %__s1 = call Main.Echo(this; this.greeting)
+  this.viaValue = %__s1
+  # 82: upper = greeting;
+  this.upper = this.greeting
+  # 83: upperLen = STRING_TO_UPPER(ref upper);
+  %__t18 = iec STRING_TO_UPPER(input: &this.upper)
+  this.upperLen = (int)(%__t18)
+  # 84: exParsed = STRING_TO_INT_EX("  321");
+  %__t19 = iec STRING_TO_INT_EX(input: "  321":string[5])
+  this.exParsed = (int)(%__t19)
+  # 85: formatted = DINT_TO_STRINGF(nIn, "%d");
+  %__s0 = iec DINT_TO_STRINGF(in: nIn, format: "%d":string[2])
+  this.formatted = %__s0
+  # 87: local3 = Local();
+  %__s1 = call Main.Local(this)
+  this.local3 = %__s1
+  # 88: czech = "Žluťoučký kůň" == "Žluťoučký kůň";
+  this.czech = true:bool
+  # 89: czText = "Žluťoučký kůň";
+  this.czText = "Žluťoučký kůň":string[13]
+
+method Main.Greet(string[10] who, ref string[20] result) : void
+  local string[13] __s0
+  # 94: result = "Hi " + who;
+  %__s0 = concat("Hi ":string[3], param:who)
+  *param:result = %__s0
+
+method Main.Echo(string[20] text, string[20] __result) : string[20]
+  # 100: echoes = echoes + 1;
+  this.echoes = (add.int this.echoes 1:int)
+  # 101: return text;
+  param:__result = param:text
+  return &param:__result
+
+method Main.Local(string[3] __result) : string[3]
+  local string[8] t
+  local int before
+  local string[80] __s0
+  local int __t0
+  local int __t1
+  local string[2] __s1
+  local string[3] __s2
+  # 106: string[8] t;                                   // a local string starts empty
+  %t = "":string[8]
+  # 107: int before = t.Length;
+  %before = len(%t)
+  # 108: t = "xyz";
+  %t = "xyz":string[3]
+  # 109: return (string)before + t.Left(2);
+  %__s0 = string[80](%before)
+  %__t0 = len(%t)
+  %__t1 = 2:int
+  ifnot (gt.bool %__t1 %__t0) goto L0
+  %__t1 = %__t0
+ L0:
+  %__s1 = left@0(%t, %__t1)
+  %__s2 = concat(%__s0, %__s1)
+  param:__result = %__s2
+  return &param:__result

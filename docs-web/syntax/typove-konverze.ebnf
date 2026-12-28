@@ -1,0 +1,3 @@
+(* Explicit cast branch of unary. *)
+explicitCast = "(", castTarget, ")", unary ;
+castTarget = builtinType | qualifiedName ;

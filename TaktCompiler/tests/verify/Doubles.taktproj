@@ -1,0 +1,7 @@
+{
+  "name": "Doubles",
+  "target": "F2",
+  "sources": ["Doubles.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"],
+  "homeAssistant": { "controllerId": "takt_doubles_test", "name": "Takt Doubles test" }
+}

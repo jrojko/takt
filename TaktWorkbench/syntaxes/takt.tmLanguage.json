@@ -1,0 +1,103 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Takt",
+  "scopeName": "source.takt",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#preprocessor" },
+    { "include": "#literals" },
+    { "include": "#declarations" },
+    { "include": "#keywords" },
+    { "include": "#operators" },
+    { "match": "\\b[a-zA-Z_][a-zA-Z_0-9]*\\b", "name": "variable.other.takt" }
+  ],
+  "repository": {
+    "comments": { "patterns": [
+      { "match": "//.*$", "name": "comment.line.double-slash.takt" },
+      { "begin": "/\\*", "end": "\\*/", "name": "comment.block.takt" }
+    ] },
+    "interpolationBraces": {"patterns": [{"begin": "\\{", "end": "\\}|$", "patterns": [{"include": "#interpolationBraces"}, {"include": "$self"}]}]},
+    "strings": { "patterns": [
+      {"match": "\\b(json|compact)(?=\\s*(\\$\\$)?\"\"\")", "name": "storage.modifier.takt"},
+      {"match": "\\b(?!(?:return|case)\\b)[A-Za-z_][A-Za-z0-9_]*(?=(?:\\$\\$?)?\")", "name": "storage.modifier.encoding.takt"},
+      {"name": "string.quoted.triple.interpolated.takt", "begin": "\\$\\$\"\"\"", "end": "\"\"\"", "patterns": [{"name": "meta.interpolation.takt", "begin": "\\{\\{(?!\\{)", "end": "\\}\\}", "beginCaptures": {"0": {"name": "punctuation.section.interpolation.begin.takt"}}, "endCaptures": {"0": {"name": "punctuation.section.interpolation.end.takt"}}, "patterns": [{"match": ":\\s*[FD][0-9]\\s*(?=\\})", "name": "constant.other.format.takt"}, {"include": "#interpolationBraces"}, {"include": "$self"}]}]},
+      {"name": "string.quoted.double.interpolated.takt", "begin": "\\$\"", "end": "\"|$", "patterns": [{"match": "\\\\[\"\\\\nrt]|\\{\\{|\\}\\}", "name": "constant.character.escape.takt"}, {"name": "meta.interpolation.takt", "begin": "\\{", "end": "\\}|$", "beginCaptures": {"0": {"name": "punctuation.section.interpolation.begin.takt"}}, "endCaptures": {"0": {"name": "punctuation.section.interpolation.end.takt"}}, "patterns": [{"match": ":\\s*[FD][0-9]\\s*(?=\\})", "name": "constant.other.format.takt"}, {"include": "#interpolationBraces"}, {"include": "$self"}]}]},
+      { "name": "string.quoted.triple.takt", "begin": "\"\"\"", "end": "\"\"\"" },
+      { "name": "string.quoted.double.takt", "begin": "\"", "end": "\"|$", "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.takt" } }, "endCaptures": { "0": { "name": "punctuation.definition.string.end.takt" } }, "patterns": [{ "match": "\\\\[\\\"\\\\nrt]", "name": "constant.character.escape.takt" }] }
+    ] },
+    "preprocessor": { "patterns": [
+      {
+        "name": "meta.preprocessor.takt",
+        "begin": "^[ \\t]*(#)[^\\S\\r\\n]*(if|elif|else|endif|define|undef)(?![A-Za-z0-9_])",
+        "end": "$",
+        "beginCaptures": {
+          "1": { "name": "punctuation.definition.directive.takt" },
+          "2": { "name": "keyword.control.directive.takt" }
+        },
+        "patterns": [
+          { "match": "//.*$", "name": "comment.line.double-slash.takt" },
+          { "match": "\\b(?:true|false)\\b", "name": "constant.language.boolean.takt" },
+          { "match": "&&|\\|\\||==|!=|!", "name": "keyword.operator.logical.takt" },
+          { "match": "[A-Za-z_][A-Za-z0-9_]*", "name": "constant.other.preprocessor.takt" }
+        ]
+      },
+      {
+        "name": "meta.preprocessor.takt",
+        "match": "^[ \\t]*(#)[^\\S\\r\\n]*(error|warning|region|endregion)(?![A-Za-z0-9_])(.*)$",
+        "captures": {
+          "1": { "name": "punctuation.definition.directive.takt" },
+          "2": { "name": "keyword.control.directive.takt" },
+          "3": { "name": "string.unquoted.preprocessor.takt" }
+        }
+      }
+    ] },
+    "literals": { "patterns": [
+      { "match": "(?<![\\w.])(?:@\\d+-\\d+-\\d+T\\d+:\\d+(?::\\d+(?:\\.\\d+)?)?|@\\d+-\\d+-\\d+|@\\d+:\\d+(?::\\d+(?:\\.\\d+)?)?)", "name": "constant.language.date-time.takt" },
+      { "match": "\\b0[xX][0-9A-Fa-f](?:_?[0-9A-Fa-f])*\\b", "name": "constant.numeric.hex.takt" },
+      { "match": "\\b0[bB][01](?:_?[01])*\\b", "name": "constant.numeric.binary.takt" },
+      { "match": "\\b0[oO][0-7](?:_?[0-7])*\\b", "name": "constant.numeric.octal.takt" },
+      { "match": "(?<![\\w.])(?:\\d(?:_?\\d)*(?:ms|min|m|s|h|d)_?)*\\d(?:_?\\d)*(?:\\.\\d(?:_?\\d)*)?(?:ms|min|m|s|h|d)\\b", "name": "constant.numeric.time.takt" },
+      { "match": "\\b(?:\\d(?:_?\\d)*\\.\\d(?:_?\\d)*(?:[eE][+-]?\\d(?:_?\\d)*)?|\\d(?:_?\\d)*[eE][+-]?\\d(?:_?\\d)*)\\b", "name": "constant.numeric.real.takt" },
+      { "match": "\\b\\d(?:_?\\d)*\\b", "name": "constant.numeric.integer.takt" },
+      { "match": "\\b(?:true|false)\\b", "name": "constant.language.boolean.takt" }
+    ] },
+    "declarations": { "patterns": [
+      { "name": "meta.attribute.takt", "begin": "(?:^|(?<=[{};\\]]))[ \\t]*\\[(?=[ \\t]*[A-Za-z_][A-Za-z_0-9]*)", "end": "\\]", "patterns": [
+        { "include": "#comments" },
+        { "include": "#strings" },
+        { "include": "#literals" },
+        { "match": "\\b(?:Cycle|Phase[1-4]|Every(?:400|3200|25600|204800|1638400)ms|Task|WarmRestart|ColdRestart|EndCycle)\\b(?=\\s*(?:\\(|,|\\]))", "name": "entity.other.attribute-name.process.takt" },
+        { "match": "\\b(Aggregate)\\s*\\(\\s*(any|all|min|max|sum)\\s*(?=[,)])", "captures": { "1": { "name": "entity.other.attribute-name.takt" }, "2": { "name": "constant.language.aggregate.takt" } } },
+        { "match": ",", "name": "punctuation.separator.takt" },
+        { "match": "\\b([A-Za-z_][A-Za-z_0-9]*)\\s*(?=\\(|,|\\])", "captures": { "1": { "name": "entity.other.attribute-name.takt" } } }
+      ] },
+      { "match": "(?<![\\w.])(event)\\s+(?:(bool|void)\\s+)?([a-zA-Z_][a-zA-Z_0-9]*)(?=\\s*[(;])", "captures": { "1": { "name": "storage.type.event.takt" }, "2": { "name": "storage.type.builtin.takt" }, "3": { "name": "entity.name.event.takt" } } },
+      { "match": "(?<![\\w.])(emit)\\s+([a-zA-Z_][a-zA-Z_0-9]*)(?=\\s*\\()", "captures": { "1": { "name": "keyword.control.event.takt" }, "2": { "name": "entity.name.event.takt" } } },
+      { "match": "(?<![\\w.])(on)\\s+(after|every|rising|falling|changed|repeat)(?=\\s*\\()", "captures": { "1": { "name": "keyword.control.event.takt" }, "2": { "name": "keyword.control.event.takt" } } },
+      { "match": "(?<![\\w.])(on)\\s+(startup|cycleStart|cycleEnd)(?=\\s*\\{)", "captures": { "1": { "name": "keyword.control.event.takt" }, "2": { "name": "keyword.control.event.takt" } } },
+      { "match": "(?<![\\w.])on(?=\\s+[a-zA-Z_][a-zA-Z_0-9]*\\s*[.\\[({])", "name": "keyword.control.event.takt" },
+      { "match": "\\b(alias)\\s+([a-zA-Z_][a-zA-Z_0-9]*)\\s*(?==)", "captures": { "1": { "name": "storage.type.takt" }, "2": { "name": "entity.name.alias.takt" } } },
+      { "match": "\\b(using|namespace)\\s+([a-zA-Z_][a-zA-Z_0-9]*(?:\\.[a-zA-Z_][a-zA-Z_0-9]*)*)", "captures": { "1": { "name": "keyword.control.takt" }, "2": { "name": "entity.name.namespace.takt" } } },
+      { "match": "\\b(type|struct|enum|interface|program)\\s+([a-zA-Z_][a-zA-Z_0-9]*)", "captures": { "1": { "name": "storage.type.takt" }, "2": { "name": "entity.name.type.takt" } } },
+      { "match": "\\b(global|extern)\\s+(?:retain\\s+)?([a-zA-Z_][a-zA-Z_0-9]*(?:\\.[a-zA-Z_][a-zA-Z_0-9]*)?(?:\\[[^]]*\\])?)\\s+([a-zA-Z_][a-zA-Z_0-9]*)", "captures": { "1": { "name": "storage.modifier.takt" }, "2": { "name": "storage.type.takt" }, "3": { "name": "variable.other.takt" } } },
+      { "match": "\\b(?!(?:return|else|static|switch|once|triggered|until|then)\\b)([a-zA-Z_][a-zA-Z_0-9]*(?:\\.[a-zA-Z_][a-zA-Z_0-9]*)*(?:\\[[^]\\r\\n]*\\])?)\\s+([a-zA-Z_][a-zA-Z_0-9]*)\\s*(?=\\()", "captures": { "1": { "name": "storage.type.takt" }, "2": { "name": "entity.name.function.takt" } } }
+    ] },
+    "keywords": { "patterns": [
+      { "match": "(?<![\\w.])json(?=\\s*\\.)", "name": "support.class.json.takt" },
+      { "match": "(?<![\\w.])Cycle(?=\\s*\\.\\s*(?:Now|Delta|Count|First)\\b)", "name": "support.class.cycle.takt" },
+      { "match": "(?<![\\w.])Tasks(?=\\s*\\.)", "name": "support.class.tasks.takt" },
+      { "match": "(?<![\\w.])(?:elapsed|firstCycle)(?=\\s*\\()", "name": "support.function.cycle.takt" },
+      { "match": "(?<![\\w.])signal(?=\\s+[A-Za-z_]\\w*\\s*=)", "name": "storage.type.signal.takt" },
+      { "match": "(?<![\\w.])(?:pulse|delay|blink|hold|repeat)(?=\\s*\\()", "name": "support.function.reactive.takt" },
+      { "match": "(?<![\\w.])(?:triggered|until|then)(?=\\s+[A-Za-z_!(])", "name": "keyword.control.reactive.takt" },
+      { "match": "\\b(static)(\\s+)(assert|if)\\b", "captures": { "1": { "name": "keyword.control.takt" }, "3": { "name": "keyword.control.takt" } } },
+      { "match": "(?<![\\w.])(?:switch(?=\\s*(?:\\(|\\{))|case(?=\\s+[^\\s;,)=.])|default(?=\\s*(?::|=>))|nobreak(?=\\s*;)|once(?=\\s*\\{))", "name": "keyword.control.takt" },
+      { "match": "(?<![\\w.])(?:const|readonly|typedef)(?=[ \\t]+[A-Za-z_][A-Za-z_0-9]*(?:[.\\[]|[ \\t]+[A-Za-z_]))", "name": "storage.modifier.takt" },
+      { "match": "(?:^|(?<=[{};]))[ \\t]*(get|set)(?=[ \\t]*(?:\\{|=>))", "captures": { "1": { "name": "keyword.control.accessor.takt" } } },
+      { "match": "\\b(?:using|namespace|type|interface|program|enum|struct|global|extern|retain|in|out|ref|if|else|do|while|for|foreach|break|continue|return)\\b", "name": "keyword.control.takt" },
+      { "match": "\\b(?:void|bool|byte|sbyte|short|ushort|int|uint|float|double|time|string|date|tod|dt|word|dword)\\b", "name": "storage.type.builtin.takt" }
+    ] },
+    "operators": { "patterns": [{ "match": "<<=|>>=|\\+\\+|--|[+*/%&|^-]=|==|!=|<=|>=|<<|>>|\\|\\||&&|\\.\\.|[=<>+*/%!?&|^~:-]", "name": "keyword.operator.takt" }, { "match": "[{}()\\[\\],.;]", "name": "punctuation.separator.takt" }] }
+  }
+}

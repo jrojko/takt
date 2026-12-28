@@ -1,0 +1,96 @@
+// Stage D runtime test (tests/Integration/test_types.py): arrays, foreach, references to instances,
+// interface ports, fixed reference arrays, float/short/ushort/byte, retain, call order.
+
+global int   in1;            // test input (0..7)
+global float fin;            // test input
+global retain int keep;      // remanent zone (#rem), no initial value (spec § 11.4)
+global bool[8] bits;         // global bool array (bit array)
+
+interface ICounter { void Bump(int by); int Value(); }
+
+type Counter : ICounter
+{
+    int n;
+    void Bump(int by) { n = n + by; }
+    int Value() { return n; }
+}
+
+type Probe
+{
+    ref Counter direct;      // reference to an instance
+    ref ICounter any;        // single interface reference
+    ref int[2] watched;      // fixed array of references to int
+    int sum;
+    int seen;
+
+    void Takt()
+    {
+        direct.Bump(1);
+        any.Bump(10);
+        seen = any.Value();
+        sum = 0;
+        foreach (ref int w in watched) sum = sum + w;
+    }
+}
+
+program Main
+{
+    Counter c1;
+    Counter c2;
+    Counter[3] many;                     // array of instances
+    int[5] values = [1, 2, 3, 4, 5];
+    float[3] samples;
+    bool[4] flags;                       // member bool array
+    short s = -5;
+    ushort us = 65000;
+    byte b = 200;
+    int x = 7;
+    int y = 8;
+    Probe probe = { direct = c1, any = c2, watched = [&x, &y] };
+    int total;
+    int idxSum;
+    float avg;
+    float scaled;
+    int sExt;
+    int usSum;
+    int bSum;
+    bool bitsAll;
+    int flagCount;
+    time t2;
+    bool invalid;
+    int order;
+    int cycles;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        probe.Takt();
+        total = 0;
+        foreach (int v in values) total = total + v;
+        values[in1 % 5] = values[in1 % 5] + 0;
+        idxSum = values[in1 % 5] * 10;
+        for (int i = 0; i < 3; i = i + 1) { many[i].Bump(i + 1); }
+        samples[0] = fin;
+        samples[1] = fin * 2.0;
+        samples[2] = 1.5;
+        avg = (samples[0] + samples[1] + samples[2]) / 3.0;
+        scaled = s;
+        sExt = s * 1000;
+        usSum = us + 1000;
+        bSum = b + b;
+        bits[in1 % 8] = true;
+        bitsAll = bits[0] && bits[1];
+        flags[in1 % 4] = true;
+        flagCount = 0;
+        foreach (bool f in flags) { if (f) flagCount = flagCount + 1; }
+        t2 = 1s + 500ms;
+        invalid = !fin.IsFinite;
+        keep = keep + 1;
+        order = 0;
+        Step(1);
+        Step(2);
+        Step(3);
+    }
+
+    void Step(int k) { order = order * 10 + k; }
+}

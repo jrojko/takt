@@ -1,0 +1,25 @@
+// A minimal VS Code task without an extension: a build through the TaktAutomation CLI with a problemMatcher.
+// The recommended way is the Takt Workbench extension (PLC: Build, errors in Problems without a task). See README.md.
+// Copy to <folder with K_group.mpr>\.vscode\tasks.json and change the path to TaktAutomation.exe.
+// The problemMatcher reads lines of the human CLI output "[source] file(line[,column]): severity [code]: message".
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Mosaic: build",
+      "type": "process",
+      "command": "C:\\Takt\\TaktAutomation\\out\\publish\\TaktAutomation.exe",
+      "args": ["build", "--timeout", "300s"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": {
+        "owner": "takt-automation",
+        "source": "Mosaic",
+        "fileLocation": ["autoDetect", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^\\s*\\[(?:compiler|hook|bridge)\\]\\s+(.+?)\\((\\d+)(?:,(\\d+))?\\):\\s+(error|warning|info)(?:\\s+(\\S+))?:\\s+(.*)$",
+          "file": 1, "line": 2, "column": 3, "severity": 4, "code": 5, "message": 6
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+(* Forms of arguments and optional parameters of native Takt. *)
+valueArgumentDoc = [ Identifier, ":" ], expression ;
+outputArgumentDoc = "out", ( typeName, Identifier | expression ) ;
+optionalParameterDoc = typeName, Identifier, "=", constantExpression ;

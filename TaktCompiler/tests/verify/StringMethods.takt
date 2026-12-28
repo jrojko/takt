@@ -1,0 +1,129 @@
+// Runtime test (tests/Integration/test_stringmethods.py): built-in string methods (X19-X26, X30, X31-X33). The test
+// writes the inputs and compares every result with a reference model, so nothing is folded at compile time. Runs on the
+// Foxtrot 2 and Foxtrot 1 simulators and on a PLC.
+
+global string[255] gS;        // receiver
+global string[255] gT;        // searched or inserted text
+global int         gI;        // index / start
+global int         gN;        // count
+global uint        gU;        // unsigned count (values above int.MaxValue are large, not negative)
+
+program Main
+{
+    // queries
+    int  length;
+    int  indexOf;
+    bool contains;
+    bool startsWith;
+    bool endsWith;
+
+    // results of the full capacity
+    string[255] left;
+    string[255] right;
+    string[255] sub;
+    string[255] inserted;
+    string[255] removed;
+    string[255] replaced;
+    string[255] leftUnsigned;
+    string[255] chained;
+    string[255] unchanged;    // the source after the non-modifying methods
+
+    // destinations which are also operands
+    string[255] selfInsert;
+    string[255] selfReplace;
+    string[255] selfRemove;
+    string[255] selfAppend;
+    string[255] selfDouble;
+
+    // small destinations cut the result
+    string[8] small;
+    string[1] one;
+
+    // tracked results, copied out because tracked strings are not published
+    string[255 tracked] trackedInsert;
+    string[255 tracked] trackedReplace;
+    string[8 tracked]   trackedSmall;
+    string[8 tracked]   trackedCut;
+    string[8 tracked]   trackedAppend;
+    string[255] trackedInsertText;
+    string[255] trackedReplaceText;
+    string[8]   trackedSmallText;
+    string[8]   trackedCutText;
+    string[8]   trackedAppendText;
+    bool insertLost;
+    bool replaceLost;
+    bool smallLost;
+    bool cutLost;
+    bool cutAgainLost;
+    bool appendLost;
+
+    int calls;
+
+    void Takt()
+    {
+        length = gS.Length;
+        indexOf = gS.IndexOf(gT);
+        contains = gS.Contains(gT);
+        startsWith = gS.StartsWith(gT);
+        endsWith = gS.EndsWith(gT);
+
+        left = gS.Left(gN);
+        right = gS.Right(gN);
+        sub = gS.Substring(gI, gN);
+        inserted = gS.Insert(gI, gT);
+        removed = gS.Remove(gI, gN);
+        replaced = gS.Replace(gI, gN, gT);
+        leftUnsigned = gS.Left(gU);
+        chained = gS.Left(10).Insert(0, "ID:").Replace(gI, gN, gT).Right(12);
+        unchanged = gS;
+
+        selfInsert = gS;
+        selfInsert = selfInsert.Insert(gI, selfInsert);
+        selfReplace = gS;
+        selfReplace = selfReplace.Replace(gI, gN, selfReplace);
+        selfRemove = gS;
+        selfRemove = selfRemove.Remove(selfRemove.IndexOf(gT), selfRemove.Length);
+        selfAppend = gS;
+        selfAppend += selfAppend.Substring(gI, gN);
+        selfDouble = gS;
+        selfDouble += selfDouble;
+
+        small = gS.Insert(gI, gT);
+        one = gS.Right(gN);
+
+        trackedInsert = gS.Insert(gI, gT);
+        insertLost = trackedInsert.Truncated;
+        trackedInsertText = trackedInsert;
+        trackedReplace = gS.Replace(gI, gN, gT);
+        replaceLost = trackedReplace.Truncated;
+        trackedReplaceText = trackedReplace;
+        trackedSmall = gS;                       // loses text when gS is longer than 8
+        smallLost = trackedSmall.Truncated;
+        trackedSmallText = trackedSmall;
+        trackedCut = gS.Left(gN);                // the cut is requested; only the capacity loses text
+        cutLost = trackedCut.Truncated;
+        trackedCutText = trackedCut;
+        cutAgainLost = trackedSmall.Left(1).Truncated;   // the flag of the receiver is kept
+        trackedAppend = "";
+        trackedAppend += gS.Left(gN);
+        trackedAppend += gT;
+        appendLost = trackedAppend.Truncated;
+        trackedAppendText = trackedAppend;
+
+        // receiver first, then the arguments; each once
+        calls = 0;
+        indexOf = indexOf + Once().Substring(Index(), 1).Length - 1;
+    }
+
+    string[8] Once()
+    {
+        calls = calls * 10 + 1;
+        return "abc";
+    }
+
+    int Index()
+    {
+        calls = calls * 10 + 2;
+        return 1;
+    }
+}

@@ -1,0 +1,1443 @@
+{
+  "schema": "takt-export",
+  "schemaVersion": 1,
+  "project": "ExportFull",
+  "target": "F2",
+  "revision": "5510b2c3",
+  "layoutHash": "ac881908c5f93d9b1f0ea201ba5714366a182733d76e07261169c2916653365f",
+  "resolved": false,
+  "strategy": "full",
+  "homeAssistant": {
+    "controllerId": "exportfull",
+    "name": "ExportFull"
+  },
+  "plc": {
+    "revision": {
+      "symbol": "TaktRevision",
+      "type": "UDINT",
+      "size": 4,
+      "address": null
+    },
+    "export": {
+      "symbol": "TaktExport",
+      "type": "BYTE",
+      "size": 74,
+      "address": null
+    },
+    "commands": {
+      "symbol": "TaktCommand",
+      "type": "BYTE",
+      "size": 180,
+      "address": null
+    }
+  },
+  "segments": [
+    {
+      "name": "fast",
+      "period": 100,
+      "offset": 0,
+      "headerSize": 8,
+      "dataLength": 42,
+      "size": 50,
+      "instances": 8,
+      "address": null,
+      "dataAddress": null
+    },
+    {
+      "name": "slow",
+      "period": 1000,
+      "offset": 50,
+      "headerSize": 8,
+      "dataLength": 16,
+      "size": 24,
+      "instances": 1,
+      "address": null,
+      "dataAddress": null
+    }
+  ],
+  "types": [
+    {
+      "type": "Blind",
+      "profile": "cover",
+      "strategy": "full",
+      "strategySource": "project",
+      "instances": 1,
+      "instanceSize": 10,
+      "addressBytes": 4
+    },
+    {
+      "type": "DimmableLight",
+      "profile": "light",
+      "strategy": "full",
+      "strategySource": "project",
+      "instances": 6,
+      "instanceSize": 6,
+      "addressBytes": 0
+    },
+    {
+      "type": "PubLight",
+      "profile": "light",
+      "strategy": "full",
+      "strategySource": "project",
+      "instances": 1,
+      "instanceSize": 4,
+      "addressBytes": 4
+    },
+    {
+      "type": "SplitLight",
+      "profile": "light",
+      "strategy": "split",
+      "strategySource": "type",
+      "instances": 1,
+      "instanceSize": 4,
+      "addressBytes": 4
+    }
+  ],
+  "devices": [
+    {
+      "path": "House.chodba",
+      "type": "DimmableLight",
+      "profile": "light",
+      "strategy": "full",
+      "targets": [
+        "web"
+      ],
+      "web": {
+        "id": "House.chodba",
+        "name": null
+      },
+      "ha": null,
+      "members": [
+        {
+          "name": "on",
+          "kind": "control",
+          "member": "On",
+          "type": "BOOL",
+          "value": "bool",
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "kind": "control",
+          "member": "Brightness",
+          "type": "USINT",
+          "value": "integer",
+          "unit": null,
+          "min": null,
+          "max": 100,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "House.pracovna",
+      "type": "DimmableLight",
+      "profile": "light",
+      "strategy": "full",
+      "targets": [
+        "ha"
+      ],
+      "web": null,
+      "ha": {
+        "id": "pracovna",
+        "name": "Pracovna",
+        "platform": "light",
+        "deviceClass": null
+      },
+      "members": [
+        {
+          "name": "on",
+          "kind": "control",
+          "member": "On",
+          "type": "BOOL",
+          "value": "bool",
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "kind": "control",
+          "member": "Brightness",
+          "type": "USINT",
+          "value": "integer",
+          "unit": null,
+          "min": null,
+          "max": 100,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "House.pokoje[0]",
+      "type": "DimmableLight",
+      "profile": "light",
+      "strategy": "full",
+      "targets": [
+        "web"
+      ],
+      "web": {
+        "id": "House.pokoje[0]",
+        "name": null
+      },
+      "ha": null,
+      "members": [
+        {
+          "name": "on",
+          "kind": "control",
+          "member": "On",
+          "type": "BOOL",
+          "value": "bool",
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "kind": "control",
+          "member": "Brightness",
+          "type": "USINT",
+          "value": "integer",
+          "unit": null,
+          "min": null,
+          "max": 100,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "House.pokoje[1]",
+      "type": "DimmableLight",
+      "profile": "light",
+      "strategy": "full",
+      "targets": [
+        "web"
+      ],
+      "web": {
+        "id": "House.pokoje[1]",
+        "name": null
+      },
+      "ha": null,
+      "members": [
+        {
+          "name": "on",
+          "kind": "control",
+          "member": "On",
+          "type": "BOOL",
+          "value": "bool",
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "kind": "control",
+          "member": "Brightness",
+          "type": "USINT",
+          "value": "integer",
+          "unit": null,
+          "min": null,
+          "max": 100,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "House.pub",
+      "type": "PubLight",
+      "profile": "light",
+      "strategy": "full",
+      "targets": [
+        "web"
+      ],
+      "web": {
+        "id": "House.pub",
+        "name": null
+      },
+      "ha": null,
+      "members": [
+        {
+          "name": "on",
+          "kind": "control",
+          "member": "On",
+          "type": "BOOL",
+          "value": "bool",
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "House.zaluzie",
+      "type": "Blind",
+      "profile": "cover",
+      "strategy": "full",
+      "targets": [
+        "web",
+        "ha"
+      ],
+      "web": {
+        "id": "House.zaluzie",
+        "name": null
+      },
+      "ha": {
+        "id": "zaluzie",
+        "name": "Žaluzie",
+        "platform": "cover",
+        "deviceClass": null
+      },
+      "members": [
+        {
+          "name": "position",
+          "kind": "status",
+          "member": "Position",
+          "type": "INT",
+          "value": "integer",
+          "unit": null,
+          "min": 0,
+          "max": 1000,
+          "read": true,
+          "write": false,
+          "parameters": null
+        },
+        {
+          "name": "tilt",
+          "kind": "status",
+          "member": "Tilt",
+          "type": "DINT",
+          "value": "integer",
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": true,
+          "write": false,
+          "parameters": null
+        },
+        {
+          "name": "open",
+          "kind": "command",
+          "member": "Open",
+          "type": null,
+          "value": null,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": false,
+          "write": true,
+          "parameters": []
+        },
+        {
+          "name": "close",
+          "kind": "command",
+          "member": "Close",
+          "type": null,
+          "value": null,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": false,
+          "write": true,
+          "parameters": []
+        },
+        {
+          "name": "stop",
+          "kind": "command",
+          "member": "Stop",
+          "type": null,
+          "value": null,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": false,
+          "write": true,
+          "parameters": []
+        },
+        {
+          "name": "set_position",
+          "kind": "command",
+          "member": "SetPosition",
+          "type": null,
+          "value": null,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": false,
+          "write": true,
+          "parameters": [
+            {
+              "name": "position",
+              "type": "INT",
+              "value": "integer",
+              "min": 0,
+              "max": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "House.split",
+      "type": "SplitLight",
+      "profile": "light",
+      "strategy": "split",
+      "targets": [
+        "web"
+      ],
+      "web": {
+        "id": "House.split",
+        "name": null
+      },
+      "ha": null,
+      "members": [
+        {
+          "name": "on",
+          "kind": "control",
+          "member": "On",
+          "type": "BOOL",
+          "value": "bool",
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "House.mistnosti[0].svetlo",
+      "type": "DimmableLight",
+      "profile": "light",
+      "strategy": "full",
+      "targets": [
+        "web"
+      ],
+      "web": {
+        "id": "House.mistnosti[0].svetlo",
+        "name": null
+      },
+      "ha": null,
+      "members": [
+        {
+          "name": "on",
+          "kind": "control",
+          "member": "On",
+          "type": "BOOL",
+          "value": "bool",
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "kind": "control",
+          "member": "Brightness",
+          "type": "USINT",
+          "value": "integer",
+          "unit": null,
+          "min": null,
+          "max": 100,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "House.mistnosti[1].svetlo",
+      "type": "DimmableLight",
+      "profile": "light",
+      "strategy": "full",
+      "targets": [
+        "web"
+      ],
+      "web": {
+        "id": "House.mistnosti[1].svetlo",
+        "name": null
+      },
+      "ha": null,
+      "members": [
+        {
+          "name": "on",
+          "kind": "control",
+          "member": "On",
+          "type": "BOOL",
+          "value": "bool",
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "kind": "control",
+          "member": "Brightness",
+          "type": "USINT",
+          "value": "integer",
+          "unit": null,
+          "min": null,
+          "max": 100,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "properties": [
+      {
+        "device": "House.chodba",
+        "property": "on",
+        "segment": "fast",
+        "type": "BOOL",
+        "offset": 0,
+        "bit": 0,
+        "size": 1,
+        "storage": "field",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.chodba",
+        "property": "brightness",
+        "segment": "fast",
+        "type": "USINT",
+        "offset": 1,
+        "bit": null,
+        "size": 1,
+        "storage": "field",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.pracovna",
+        "property": "on",
+        "segment": "fast",
+        "type": "BOOL",
+        "offset": 6,
+        "bit": 0,
+        "size": 1,
+        "storage": "field",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.pracovna",
+        "property": "brightness",
+        "segment": "fast",
+        "type": "USINT",
+        "offset": 7,
+        "bit": null,
+        "size": 1,
+        "storage": "field",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.pokoje[0]",
+        "property": "on",
+        "segment": "fast",
+        "type": "BOOL",
+        "offset": 12,
+        "bit": 0,
+        "size": 1,
+        "storage": "field",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.pokoje[0]",
+        "property": "brightness",
+        "segment": "fast",
+        "type": "USINT",
+        "offset": 13,
+        "bit": null,
+        "size": 1,
+        "storage": "field",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.pokoje[1]",
+        "property": "on",
+        "segment": "fast",
+        "type": "BOOL",
+        "offset": 18,
+        "bit": 0,
+        "size": 1,
+        "storage": "field",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.pokoje[1]",
+        "property": "brightness",
+        "segment": "fast",
+        "type": "USINT",
+        "offset": 19,
+        "bit": null,
+        "size": 1,
+        "storage": "field",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.pub",
+        "property": "on",
+        "segment": "fast",
+        "type": "BOOL",
+        "offset": 28,
+        "bit": 0,
+        "size": 1,
+        "storage": "fieldcopy",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.zaluzie",
+        "property": "position",
+        "segment": "slow",
+        "type": "INT",
+        "offset": 10,
+        "bit": null,
+        "size": 2,
+        "storage": "getter",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.zaluzie",
+        "property": "tilt",
+        "segment": "slow",
+        "type": "DINT",
+        "offset": 12,
+        "bit": null,
+        "size": 4,
+        "storage": "port",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.split",
+        "property": "on",
+        "segment": "fast",
+        "type": "BOOL",
+        "offset": 29,
+        "bit": 0,
+        "size": 1,
+        "storage": "field",
+        "strategy": "split",
+        "address": null
+      },
+      {
+        "device": "House.mistnosti[0].svetlo",
+        "property": "on",
+        "segment": "fast",
+        "type": "BOOL",
+        "offset": 30,
+        "bit": 0,
+        "size": 1,
+        "storage": "field",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.mistnosti[0].svetlo",
+        "property": "brightness",
+        "segment": "fast",
+        "type": "USINT",
+        "offset": 31,
+        "bit": null,
+        "size": 1,
+        "storage": "field",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.mistnosti[1].svetlo",
+        "property": "on",
+        "segment": "fast",
+        "type": "BOOL",
+        "offset": 36,
+        "bit": 0,
+        "size": 1,
+        "storage": "field",
+        "strategy": "full",
+        "address": null
+      },
+      {
+        "device": "House.mistnosti[1].svetlo",
+        "property": "brightness",
+        "segment": "fast",
+        "type": "USINT",
+        "offset": 37,
+        "bit": null,
+        "size": 1,
+        "storage": "field",
+        "strategy": "full",
+        "address": null
+      }
+    ],
+    "blocks": [
+      {
+        "declaration": "House.chodba",
+        "devices": [
+          "House.chodba"
+        ],
+        "type": "DimmableLight",
+        "segment": "fast",
+        "offset": 0,
+        "elementSize": 6,
+        "count": 1,
+        "size": 6,
+        "addresses": [],
+        "address": null
+      },
+      {
+        "declaration": "House.pracovna",
+        "devices": [
+          "House.pracovna"
+        ],
+        "type": "DimmableLight",
+        "segment": "fast",
+        "offset": 6,
+        "elementSize": 6,
+        "count": 1,
+        "size": 6,
+        "addresses": [],
+        "address": null
+      },
+      {
+        "declaration": "House.pokoje",
+        "devices": [
+          "House.pokoje[0]",
+          "House.pokoje[1]"
+        ],
+        "type": "DimmableLight",
+        "segment": "fast",
+        "offset": 12,
+        "elementSize": 6,
+        "count": 2,
+        "size": 12,
+        "addresses": [],
+        "address": null
+      },
+      {
+        "declaration": "House.pub",
+        "devices": [
+          "House.pub"
+        ],
+        "type": "PubLight",
+        "segment": "fast",
+        "offset": 24,
+        "elementSize": 4,
+        "count": 1,
+        "size": 4,
+        "addresses": [
+          0
+        ],
+        "address": null
+      },
+      {
+        "declaration": "House.zaluzie",
+        "devices": [
+          "House.zaluzie"
+        ],
+        "type": "Blind",
+        "segment": "slow",
+        "offset": 0,
+        "elementSize": 10,
+        "count": 1,
+        "size": 10,
+        "addresses": [
+          0
+        ],
+        "address": null
+      },
+      {
+        "declaration": "House.mistnosti[0].svetlo",
+        "devices": [
+          "House.mistnosti[0].svetlo"
+        ],
+        "type": "DimmableLight",
+        "segment": "fast",
+        "offset": 30,
+        "elementSize": 6,
+        "count": 1,
+        "size": 6,
+        "addresses": [],
+        "address": null
+      },
+      {
+        "declaration": "House.mistnosti[1].svetlo",
+        "devices": [
+          "House.mistnosti[1].svetlo"
+        ],
+        "type": "DimmableLight",
+        "segment": "fast",
+        "offset": 36,
+        "elementSize": 6,
+        "count": 1,
+        "size": 6,
+        "addresses": [],
+        "address": null
+      }
+    ]
+  },
+  "commands": {
+    "mailboxSize": 60,
+    "arguments": 1,
+    "results": {
+      "none": 0,
+      "ok": 1,
+      "revision": 2,
+      "unknown": 3,
+      "argument": 4,
+      "range": 5,
+      "value": 6
+    },
+    "mailboxes": [
+      {
+        "client": "ha",
+        "offset": 0,
+        "members": [
+          {
+            "name": "ack",
+            "type": "UINT",
+            "offset": 0,
+            "address": null
+          },
+          {
+            "name": "result",
+            "type": "UINT",
+            "offset": 2,
+            "address": null
+          },
+          {
+            "name": "boot",
+            "type": "UDINT",
+            "offset": 4,
+            "address": null
+          },
+          {
+            "name": "ticket",
+            "type": "UDINT",
+            "offset": 8,
+            "address": null
+          },
+          {
+            "name": "owner",
+            "type": "UDINT",
+            "offset": 12,
+            "address": null
+          },
+          {
+            "name": "since",
+            "type": "UDINT",
+            "offset": 16,
+            "address": null
+          },
+          {
+            "name": "ackTicket",
+            "type": "UDINT",
+            "offset": 20,
+            "address": null
+          },
+          {
+            "name": "ackToken",
+            "type": "UDINT",
+            "offset": 24,
+            "address": null
+          },
+          {
+            "name": "claim",
+            "type": "UDINT",
+            "offset": 28,
+            "address": null
+          },
+          {
+            "name": "epoch",
+            "type": "UDINT",
+            "offset": 32,
+            "address": null
+          },
+          {
+            "name": "grant",
+            "type": "UDINT",
+            "offset": 36,
+            "address": null
+          },
+          {
+            "name": "token",
+            "type": "UDINT",
+            "offset": 40,
+            "address": null
+          },
+          {
+            "name": "rev",
+            "type": "UDINT",
+            "offset": 44,
+            "address": null
+          },
+          {
+            "name": "cmd",
+            "type": "UINT",
+            "offset": 48,
+            "address": null
+          },
+          {
+            "name": "arg1",
+            "type": "LREAL",
+            "offset": 50,
+            "address": null
+          },
+          {
+            "name": "seq",
+            "type": "UINT",
+            "offset": 58,
+            "address": null
+          }
+        ],
+        "address": null
+      },
+      {
+        "client": "web",
+        "offset": 60,
+        "members": [
+          {
+            "name": "ack",
+            "type": "UINT",
+            "offset": 0,
+            "address": null
+          },
+          {
+            "name": "result",
+            "type": "UINT",
+            "offset": 2,
+            "address": null
+          },
+          {
+            "name": "boot",
+            "type": "UDINT",
+            "offset": 4,
+            "address": null
+          },
+          {
+            "name": "ticket",
+            "type": "UDINT",
+            "offset": 8,
+            "address": null
+          },
+          {
+            "name": "owner",
+            "type": "UDINT",
+            "offset": 12,
+            "address": null
+          },
+          {
+            "name": "since",
+            "type": "UDINT",
+            "offset": 16,
+            "address": null
+          },
+          {
+            "name": "ackTicket",
+            "type": "UDINT",
+            "offset": 20,
+            "address": null
+          },
+          {
+            "name": "ackToken",
+            "type": "UDINT",
+            "offset": 24,
+            "address": null
+          },
+          {
+            "name": "claim",
+            "type": "UDINT",
+            "offset": 28,
+            "address": null
+          },
+          {
+            "name": "epoch",
+            "type": "UDINT",
+            "offset": 32,
+            "address": null
+          },
+          {
+            "name": "grant",
+            "type": "UDINT",
+            "offset": 36,
+            "address": null
+          },
+          {
+            "name": "token",
+            "type": "UDINT",
+            "offset": 40,
+            "address": null
+          },
+          {
+            "name": "rev",
+            "type": "UDINT",
+            "offset": 44,
+            "address": null
+          },
+          {
+            "name": "cmd",
+            "type": "UINT",
+            "offset": 48,
+            "address": null
+          },
+          {
+            "name": "arg1",
+            "type": "LREAL",
+            "offset": 50,
+            "address": null
+          },
+          {
+            "name": "seq",
+            "type": "UINT",
+            "offset": 58,
+            "address": null
+          }
+        ],
+        "address": null
+      },
+      {
+        "client": "web2",
+        "offset": 120,
+        "members": [
+          {
+            "name": "ack",
+            "type": "UINT",
+            "offset": 0,
+            "address": null
+          },
+          {
+            "name": "result",
+            "type": "UINT",
+            "offset": 2,
+            "address": null
+          },
+          {
+            "name": "boot",
+            "type": "UDINT",
+            "offset": 4,
+            "address": null
+          },
+          {
+            "name": "ticket",
+            "type": "UDINT",
+            "offset": 8,
+            "address": null
+          },
+          {
+            "name": "owner",
+            "type": "UDINT",
+            "offset": 12,
+            "address": null
+          },
+          {
+            "name": "since",
+            "type": "UDINT",
+            "offset": 16,
+            "address": null
+          },
+          {
+            "name": "ackTicket",
+            "type": "UDINT",
+            "offset": 20,
+            "address": null
+          },
+          {
+            "name": "ackToken",
+            "type": "UDINT",
+            "offset": 24,
+            "address": null
+          },
+          {
+            "name": "claim",
+            "type": "UDINT",
+            "offset": 28,
+            "address": null
+          },
+          {
+            "name": "epoch",
+            "type": "UDINT",
+            "offset": 32,
+            "address": null
+          },
+          {
+            "name": "grant",
+            "type": "UDINT",
+            "offset": 36,
+            "address": null
+          },
+          {
+            "name": "token",
+            "type": "UDINT",
+            "offset": 40,
+            "address": null
+          },
+          {
+            "name": "rev",
+            "type": "UDINT",
+            "offset": 44,
+            "address": null
+          },
+          {
+            "name": "cmd",
+            "type": "UINT",
+            "offset": 48,
+            "address": null
+          },
+          {
+            "name": "arg1",
+            "type": "LREAL",
+            "offset": 50,
+            "address": null
+          },
+          {
+            "name": "seq",
+            "type": "UINT",
+            "offset": 58,
+            "address": null
+          }
+        ],
+        "address": null
+      }
+    ],
+    "table": [
+      {
+        "id": 1,
+        "device": "House.chodba",
+        "name": "on",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 2,
+        "device": "House.chodba",
+        "name": "brightness",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 3,
+        "device": "House.pracovna",
+        "name": "on",
+        "kind": "control",
+        "clients": [
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 4,
+        "device": "House.pracovna",
+        "name": "brightness",
+        "kind": "control",
+        "clients": [
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 5,
+        "device": "House.pokoje[0]",
+        "name": "on",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 6,
+        "device": "House.pokoje[0]",
+        "name": "brightness",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 7,
+        "device": "House.pokoje[1]",
+        "name": "on",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 8,
+        "device": "House.pokoje[1]",
+        "name": "brightness",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 9,
+        "device": "House.pub",
+        "name": "on",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 10,
+        "device": "House.zaluzie",
+        "name": "open",
+        "kind": "command",
+        "clients": [
+          "web",
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 11,
+        "device": "House.zaluzie",
+        "name": "close",
+        "kind": "command",
+        "clients": [
+          "web",
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 12,
+        "device": "House.zaluzie",
+        "name": "stop",
+        "kind": "command",
+        "clients": [
+          "web",
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 13,
+        "device": "House.zaluzie",
+        "name": "set_position",
+        "kind": "command",
+        "clients": [
+          "web",
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 14,
+        "device": "House.split",
+        "name": "on",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 15,
+        "device": "House.mistnosti[0].svetlo",
+        "name": "on",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 16,
+        "device": "House.mistnosti[0].svetlo",
+        "name": "brightness",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 17,
+        "device": "House.mistnosti[1].svetlo",
+        "name": "on",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 18,
+        "device": "House.mistnosti[1].svetlo",
+        "name": "brightness",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      }
+    ],
+    "protocol": 2
+  },
+  "symbolicEntities": []
+}

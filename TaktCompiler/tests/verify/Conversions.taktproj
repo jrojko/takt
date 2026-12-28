@@ -1,0 +1,6 @@
+{
+  "name": "Conversions",
+  "target": "F2",
+  "sources": ["Conversions.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

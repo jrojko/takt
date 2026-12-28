@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Takt.Syntax\Takt.Syntax.csproj" />
+    <ProjectReference Include="..\Takt.Compiler\Takt.Compiler.csproj" />
+    <ProjectReference Include="..\Takt.Backend.XPro\Takt.Backend.XPro.csproj" />
+    <ProjectReference Include="..\Takt.Interop.Mosaic\Takt.Interop.Mosaic.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>takt</AssemblyName>
+    <RootNamespace>Takt.Cli</RootNamespace>
+  </PropertyGroup>
+
+</Project>

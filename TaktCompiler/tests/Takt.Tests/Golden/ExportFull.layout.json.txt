@@ -1,0 +1,1224 @@
+{
+  "rule": 1,
+  "objects": [
+    {
+      "name": "House",
+      "kind": "mirror",
+      "cells": [
+        [
+          "~pub~state",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "TaktExport",
+      "kind": "mirror",
+      "cells": [
+        [
+          "~fast~mark",
+          0,
+          null
+        ],
+        [
+          "~fast~len",
+          2,
+          null
+        ],
+        [
+          "~fast~tag",
+          4,
+          null
+        ],
+        [
+          "~fast~ilen",
+          6,
+          null
+        ],
+        [
+          "~fast~House~chodba~self",
+          8,
+          null
+        ],
+        [
+          "~fast~House~pracovna~self",
+          14,
+          null
+        ],
+        [
+          "~fast~House~pokoje~self",
+          20,
+          null
+        ],
+        [
+          "~fast~House~pub~self",
+          32,
+          null
+        ],
+        [
+          "~fast~House~pub~on",
+          36,
+          0
+        ],
+        [
+          "~fast~House~split~on",
+          37,
+          0
+        ],
+        [
+          "~fast~House~mistnosti[0]~svetlo~self",
+          38,
+          null
+        ],
+        [
+          "~fast~House~mistnosti[1]~svetlo~self",
+          44,
+          null
+        ],
+        [
+          "~slow~mark",
+          50,
+          null
+        ],
+        [
+          "~slow~len",
+          52,
+          null
+        ],
+        [
+          "~slow~tag",
+          54,
+          null
+        ],
+        [
+          "~slow~ilen",
+          56,
+          null
+        ],
+        [
+          "~slow~House~zaluzie~self",
+          58,
+          null
+        ],
+        [
+          "~slow~House~zaluzie~position",
+          68,
+          null
+        ],
+        [
+          "~slow~House~zaluzie~tilt",
+          70,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "TaktCommand",
+      "kind": "mirror",
+      "cells": [
+        [
+          "~ha~ack",
+          0,
+          null
+        ],
+        [
+          "~ha~result",
+          2,
+          null
+        ],
+        [
+          "~ha~boot",
+          4,
+          null
+        ],
+        [
+          "~ha~ticket",
+          8,
+          null
+        ],
+        [
+          "~ha~owner",
+          12,
+          null
+        ],
+        [
+          "~ha~since",
+          16,
+          null
+        ],
+        [
+          "~ha~ackTicket",
+          20,
+          null
+        ],
+        [
+          "~ha~ackToken",
+          24,
+          null
+        ],
+        [
+          "~ha~claim",
+          28,
+          null
+        ],
+        [
+          "~ha~epoch",
+          32,
+          null
+        ],
+        [
+          "~ha~grant",
+          36,
+          null
+        ],
+        [
+          "~ha~token",
+          40,
+          null
+        ],
+        [
+          "~ha~rev",
+          44,
+          null
+        ],
+        [
+          "~ha~cmd",
+          48,
+          null
+        ],
+        [
+          "~ha~arg1",
+          50,
+          null
+        ],
+        [
+          "~ha~seq",
+          58,
+          null
+        ],
+        [
+          "~web~ack",
+          60,
+          null
+        ],
+        [
+          "~web~result",
+          62,
+          null
+        ],
+        [
+          "~web~boot",
+          64,
+          null
+        ],
+        [
+          "~web~ticket",
+          68,
+          null
+        ],
+        [
+          "~web~owner",
+          72,
+          null
+        ],
+        [
+          "~web~since",
+          76,
+          null
+        ],
+        [
+          "~web~ackTicket",
+          80,
+          null
+        ],
+        [
+          "~web~ackToken",
+          84,
+          null
+        ],
+        [
+          "~web~claim",
+          88,
+          null
+        ],
+        [
+          "~web~epoch",
+          92,
+          null
+        ],
+        [
+          "~web~grant",
+          96,
+          null
+        ],
+        [
+          "~web~token",
+          100,
+          null
+        ],
+        [
+          "~web~rev",
+          104,
+          null
+        ],
+        [
+          "~web~cmd",
+          108,
+          null
+        ],
+        [
+          "~web~arg1",
+          110,
+          null
+        ],
+        [
+          "~web~seq",
+          118,
+          null
+        ],
+        [
+          "~web2~ack",
+          120,
+          null
+        ],
+        [
+          "~web2~result",
+          122,
+          null
+        ],
+        [
+          "~web2~boot",
+          124,
+          null
+        ],
+        [
+          "~web2~ticket",
+          128,
+          null
+        ],
+        [
+          "~web2~owner",
+          132,
+          null
+        ],
+        [
+          "~web2~since",
+          136,
+          null
+        ],
+        [
+          "~web2~ackTicket",
+          140,
+          null
+        ],
+        [
+          "~web2~ackToken",
+          144,
+          null
+        ],
+        [
+          "~web2~claim",
+          148,
+          null
+        ],
+        [
+          "~web2~epoch",
+          152,
+          null
+        ],
+        [
+          "~web2~grant",
+          156,
+          null
+        ],
+        [
+          "~web2~token",
+          160,
+          null
+        ],
+        [
+          "~web2~rev",
+          164,
+          null
+        ],
+        [
+          "~web2~cmd",
+          168,
+          null
+        ],
+        [
+          "~web2~arg1",
+          170,
+          null
+        ],
+        [
+          "~web2~seq",
+          178,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "L_T_Blind",
+      "kind": "instance",
+      "cells": [
+        [
+          "~tiltSource",
+          0,
+          null
+        ],
+        [
+          "~pos",
+          4,
+          null
+        ],
+        [
+          "~calls",
+          6,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "L_T_DimmableLight",
+      "kind": "instance",
+      "cells": [
+        [
+          "~isOn",
+          0,
+          0
+        ],
+        [
+          "~level",
+          1,
+          null
+        ],
+        [
+          "~pulses",
+          2,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "L_T_PubLight",
+      "kind": "instance",
+      "cells": [
+        [
+          "~state",
+          0,
+          null
+        ]
+      ]
+    }
+  ],
+  "export": {
+    "root": "TaktExport",
+    "privateRoot": "TaktExportPrivate",
+    "size": 74,
+    "headerSize": 8,
+    "tag": 513,
+    "segments": [
+      {
+        "name": "fast",
+        "period": 100,
+        "offset": 0,
+        "dataOffset": 8,
+        "dataLength": 42,
+        "length": 46
+      },
+      {
+        "name": "slow",
+        "period": 1000,
+        "offset": 50,
+        "dataOffset": 58,
+        "dataLength": 16,
+        "length": 20
+      }
+    ],
+    "properties": [
+      {
+        "instance": "House.chodba",
+        "property": "on",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.chodba.self",
+        "type": "BOOL",
+        "offset": 0,
+        "bit": 0,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "full",
+        "member": "~isOn",
+        "memberOffset": 0,
+        "element": null
+      },
+      {
+        "instance": "House.chodba",
+        "property": "brightness",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.chodba.self",
+        "type": "USINT",
+        "offset": 1,
+        "bit": null,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "full",
+        "member": "~level",
+        "memberOffset": 1,
+        "element": null
+      },
+      {
+        "instance": "House.pracovna",
+        "property": "on",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.pracovna.self",
+        "type": "BOOL",
+        "offset": 6,
+        "bit": 0,
+        "storage": "field",
+        "targets": [
+          "ha"
+        ],
+        "strategy": "full",
+        "member": "~isOn",
+        "memberOffset": 0,
+        "element": null
+      },
+      {
+        "instance": "House.pracovna",
+        "property": "brightness",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.pracovna.self",
+        "type": "USINT",
+        "offset": 7,
+        "bit": null,
+        "storage": "field",
+        "targets": [
+          "ha"
+        ],
+        "strategy": "full",
+        "member": "~level",
+        "memberOffset": 1,
+        "element": null
+      },
+      {
+        "instance": "House.pokoje[0]",
+        "property": "on",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.pokoje.self",
+        "type": "BOOL",
+        "offset": 12,
+        "bit": 0,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "full",
+        "member": "~isOn",
+        "memberOffset": 0,
+        "element": 0
+      },
+      {
+        "instance": "House.pokoje[0]",
+        "property": "brightness",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.pokoje.self",
+        "type": "USINT",
+        "offset": 13,
+        "bit": null,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "full",
+        "member": "~level",
+        "memberOffset": 1,
+        "element": 0
+      },
+      {
+        "instance": "House.pokoje[1]",
+        "property": "on",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.pokoje.self",
+        "type": "BOOL",
+        "offset": 18,
+        "bit": 0,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "full",
+        "member": "~isOn",
+        "memberOffset": 0,
+        "element": 1
+      },
+      {
+        "instance": "House.pokoje[1]",
+        "property": "brightness",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.pokoje.self",
+        "type": "USINT",
+        "offset": 19,
+        "bit": null,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "full",
+        "member": "~level",
+        "memberOffset": 1,
+        "element": 1
+      },
+      {
+        "instance": "House.pub",
+        "property": "on",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.pub.on",
+        "type": "BOOL",
+        "offset": 28,
+        "bit": 0,
+        "storage": "fieldcopy",
+        "targets": [
+          "web"
+        ],
+        "strategy": "full"
+      },
+      {
+        "instance": "House.zaluzie",
+        "property": "position",
+        "segment": "slow",
+        "cell": "TaktExport.slow.House.zaluzie.position",
+        "type": "INT",
+        "offset": 10,
+        "bit": null,
+        "storage": "getter",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "strategy": "full"
+      },
+      {
+        "instance": "House.zaluzie",
+        "property": "tilt",
+        "segment": "slow",
+        "cell": "TaktExport.slow.House.zaluzie.tilt",
+        "type": "DINT",
+        "offset": 12,
+        "bit": null,
+        "storage": "port",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "strategy": "full"
+      },
+      {
+        "instance": "House.split",
+        "property": "on",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.split.on",
+        "type": "BOOL",
+        "offset": 29,
+        "bit": 0,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "split"
+      },
+      {
+        "instance": "House.mistnosti[0].svetlo",
+        "property": "on",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.mistnosti[0].svetlo.self",
+        "type": "BOOL",
+        "offset": 30,
+        "bit": 0,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "full",
+        "member": "~isOn",
+        "memberOffset": 0,
+        "element": null
+      },
+      {
+        "instance": "House.mistnosti[0].svetlo",
+        "property": "brightness",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.mistnosti[0].svetlo.self",
+        "type": "USINT",
+        "offset": 31,
+        "bit": null,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "full",
+        "member": "~level",
+        "memberOffset": 1,
+        "element": null
+      },
+      {
+        "instance": "House.mistnosti[1].svetlo",
+        "property": "on",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.mistnosti[1].svetlo.self",
+        "type": "BOOL",
+        "offset": 36,
+        "bit": 0,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "full",
+        "member": "~isOn",
+        "memberOffset": 0,
+        "element": null
+      },
+      {
+        "instance": "House.mistnosti[1].svetlo",
+        "property": "brightness",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.mistnosti[1].svetlo.self",
+        "type": "USINT",
+        "offset": 37,
+        "bit": null,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "full",
+        "member": "~level",
+        "memberOffset": 1,
+        "element": null
+      }
+    ],
+    "instances": [
+      {
+        "instance": "House.chodba",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.chodba.self",
+        "type": "DimmableLight",
+        "offset": 0,
+        "size": 6,
+        "elementSize": 6,
+        "count": 1,
+        "layout": "L_T_DimmableLight",
+        "elements": [
+          "House.chodba"
+        ],
+        "addresses": []
+      },
+      {
+        "instance": "House.pracovna",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.pracovna.self",
+        "type": "DimmableLight",
+        "offset": 6,
+        "size": 6,
+        "elementSize": 6,
+        "count": 1,
+        "layout": "L_T_DimmableLight",
+        "elements": [
+          "House.pracovna"
+        ],
+        "addresses": []
+      },
+      {
+        "instance": "House.pokoje",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.pokoje.self",
+        "type": "DimmableLight",
+        "offset": 12,
+        "size": 12,
+        "elementSize": 6,
+        "count": 2,
+        "layout": "L_T_DimmableLight",
+        "elements": [
+          "House.pokoje[0]",
+          "House.pokoje[1]"
+        ],
+        "addresses": []
+      },
+      {
+        "instance": "House.pub",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.pub.self",
+        "type": "PubLight",
+        "offset": 24,
+        "size": 4,
+        "elementSize": 4,
+        "count": 1,
+        "layout": "L_T_PubLight",
+        "elements": [
+          "House.pub"
+        ],
+        "addresses": [
+          0
+        ]
+      },
+      {
+        "instance": "House.zaluzie",
+        "segment": "slow",
+        "cell": "TaktExport.slow.House.zaluzie.self",
+        "type": "Blind",
+        "offset": 0,
+        "size": 10,
+        "elementSize": 10,
+        "count": 1,
+        "layout": "L_T_Blind",
+        "elements": [
+          "House.zaluzie"
+        ],
+        "addresses": [
+          0
+        ]
+      },
+      {
+        "instance": "House.mistnosti[0].svetlo",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.mistnosti[0].svetlo.self",
+        "type": "DimmableLight",
+        "offset": 30,
+        "size": 6,
+        "elementSize": 6,
+        "count": 1,
+        "layout": "L_T_DimmableLight",
+        "elements": [
+          "House.mistnosti[0].svetlo"
+        ],
+        "addresses": []
+      },
+      {
+        "instance": "House.mistnosti[1].svetlo",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.mistnosti[1].svetlo.self",
+        "type": "DimmableLight",
+        "offset": 36,
+        "size": 6,
+        "elementSize": 6,
+        "count": 1,
+        "layout": "L_T_DimmableLight",
+        "elements": [
+          "House.mistnosti[1].svetlo"
+        ],
+        "addresses": []
+      }
+    ]
+  },
+  "commands": {
+    "root": "TaktCommand",
+    "size": 180,
+    "mailboxSize": 60,
+    "arguments": 1,
+    "results": {
+      "none": 0,
+      "ok": 1,
+      "revision": 2,
+      "unknown": 3,
+      "argument": 4,
+      "range": 5,
+      "value": 6
+    },
+    "mailboxes": [
+      {
+        "client": "ha",
+        "offset": 0,
+        "members": {
+          "ack": 0,
+          "result": 2,
+          "boot": 4,
+          "ticket": 8,
+          "owner": 12,
+          "since": 16,
+          "ackTicket": 20,
+          "ackToken": 24,
+          "claim": 28,
+          "epoch": 32,
+          "grant": 36,
+          "token": 40,
+          "rev": 44,
+          "cmd": 48,
+          "arg1": 50,
+          "seq": 58
+        }
+      },
+      {
+        "client": "web",
+        "offset": 60,
+        "members": {
+          "ack": 0,
+          "result": 2,
+          "boot": 4,
+          "ticket": 8,
+          "owner": 12,
+          "since": 16,
+          "ackTicket": 20,
+          "ackToken": 24,
+          "claim": 28,
+          "epoch": 32,
+          "grant": 36,
+          "token": 40,
+          "rev": 44,
+          "cmd": 48,
+          "arg1": 50,
+          "seq": 58
+        }
+      },
+      {
+        "client": "web2",
+        "offset": 120,
+        "members": {
+          "ack": 0,
+          "result": 2,
+          "boot": 4,
+          "ticket": 8,
+          "owner": 12,
+          "since": 16,
+          "ackTicket": 20,
+          "ackToken": 24,
+          "claim": 28,
+          "epoch": 32,
+          "grant": 36,
+          "token": 40,
+          "rev": 44,
+          "cmd": 48,
+          "arg1": 50,
+          "seq": 58
+        }
+      }
+    ],
+    "table": [
+      {
+        "id": 1,
+        "instance": "House.chodba",
+        "name": "on",
+        "kind": "control",
+        "member": "On",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "BOOL",
+            "kind": "bool",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "instance": "House.chodba",
+        "name": "brightness",
+        "kind": "control",
+        "member": "Brightness",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "USINT",
+            "kind": "integer",
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "instance": "House.pracovna",
+        "name": "on",
+        "kind": "control",
+        "member": "On",
+        "targets": [
+          "ha"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "BOOL",
+            "kind": "bool",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "instance": "House.pracovna",
+        "name": "brightness",
+        "kind": "control",
+        "member": "Brightness",
+        "targets": [
+          "ha"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "USINT",
+            "kind": "integer",
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "instance": "House.pokoje[0]",
+        "name": "on",
+        "kind": "control",
+        "member": "On",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "BOOL",
+            "kind": "bool",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "instance": "House.pokoje[0]",
+        "name": "brightness",
+        "kind": "control",
+        "member": "Brightness",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "USINT",
+            "kind": "integer",
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "instance": "House.pokoje[1]",
+        "name": "on",
+        "kind": "control",
+        "member": "On",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "BOOL",
+            "kind": "bool",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "instance": "House.pokoje[1]",
+        "name": "brightness",
+        "kind": "control",
+        "member": "Brightness",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "USINT",
+            "kind": "integer",
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "instance": "House.pub",
+        "name": "on",
+        "kind": "control",
+        "member": "On",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "BOOL",
+            "kind": "bool",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "instance": "House.zaluzie",
+        "name": "open",
+        "kind": "command",
+        "member": "Open",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "parameters": []
+      },
+      {
+        "id": 11,
+        "instance": "House.zaluzie",
+        "name": "close",
+        "kind": "command",
+        "member": "Close",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "parameters": []
+      },
+      {
+        "id": 12,
+        "instance": "House.zaluzie",
+        "name": "stop",
+        "kind": "command",
+        "member": "Stop",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "parameters": []
+      },
+      {
+        "id": 13,
+        "instance": "House.zaluzie",
+        "name": "set_position",
+        "kind": "command",
+        "member": "SetPosition",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "parameters": [
+          {
+            "name": "position",
+            "type": "INT",
+            "kind": "integer",
+            "min": 0,
+            "max": 1000
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "instance": "House.split",
+        "name": "on",
+        "kind": "control",
+        "member": "On",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "BOOL",
+            "kind": "bool",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "instance": "House.mistnosti[0].svetlo",
+        "name": "on",
+        "kind": "control",
+        "member": "On",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "BOOL",
+            "kind": "bool",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "instance": "House.mistnosti[0].svetlo",
+        "name": "brightness",
+        "kind": "control",
+        "member": "Brightness",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "USINT",
+            "kind": "integer",
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "instance": "House.mistnosti[1].svetlo",
+        "name": "on",
+        "kind": "control",
+        "member": "On",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "BOOL",
+            "kind": "bool",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "instance": "House.mistnosti[1].svetlo",
+        "name": "brightness",
+        "kind": "control",
+        "member": "Brightness",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "USINT",
+            "kind": "integer",
+            "min": 0,
+            "max": 100
+          }
+        ]
+      }
+    ]
+  }
+}

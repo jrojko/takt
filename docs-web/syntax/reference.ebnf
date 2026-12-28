@@ -1,0 +1,9 @@
+(* Readers' subset of variableStmt and portDecl. See reference chapter for scope/semantic restrictions. *)
+localReference = "ref", typeName, Identifier, "=", referenceTarget, ";" ;
+referenceTarget = [ "&" ], addressableExpression ;
+referencePort = "ref", referenceElementType, [ referenceArrayShape ], Identifier, [ "=", ( referenceTarget | referenceList ) ], ";" ;
+referenceElementType = qualifiedName | builtinType | referenceStringElement ;
+referenceStringElement = "string", "[", bound, [ "tracked" | "," ], "]" ;
+referenceArrayShape = "[", [ bound, [ "," ] ], "]" ;
+referenceList = "[", [ referenceListItem, { ",", referenceListItem }, [ "," ] ], "]" ;
+referenceListItem = "&", addressableExpression ;

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "revision": "2",
+  "controller_id": "test_house",
+  "name": "Test house",
+  "entities": [
+    {
+      "id": "davis_outdoor_temperature",
+      "name": "Davis – venkovní teplota",
+      "platform": "sensor",
+      "symbol": "davis_data.Temperature",
+      "unit": "°C",
+      "device_class": "temperature",
+      "state_class": "measurement"
+    },
+    {
+      "id": "davis_outdoor_humidity",
+      "name": "Davis – venkovní vlhkost",
+      "platform": "sensor",
+      "symbol": "davis_data.Humidity",
+      "unit": "%",
+      "device_class": "humidity",
+      "state_class": "measurement"
+    },
+    {
+      "id": "light_living_state",
+      "name": "Obývák, světlo",
+      "platform": "binary_sensor",
+      "symbol": "HA_Living_State",
+      "device_class": "light"
+    }
+  ]
+}

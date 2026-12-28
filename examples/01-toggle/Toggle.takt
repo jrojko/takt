@@ -1,0 +1,49 @@
+// Example 01 – a toggle switch: the smallest complete Takt program.
+//
+// A button toggles a lamp on a rising edge and counts the presses. Global variables stand in for physical I/O here,
+// so the program can be compiled and run in a simulator without an I/O configuration (`button` can be written over EPSNET
+// or in the Mosaic debugger). The same program is verified on the Foxtrot 2 and CP-1000 simulators (TaktCompiler/tests/verify/Toggle.takt).
+
+global bool button;   // input: button
+global bool lamp;     // output: lamp
+global int  presses;  // number of presses (for checking)
+
+// A component: data members (state) + ports (bindings) + methods.
+type Toggle
+{
+    in bool input;     // a port for reading – bound to a bool that belongs to someone else
+    out bool output;   // a port for reading and writing
+    bool state;        // state of the instance (kept between cycles)
+    bool previous;     // value of the input in the previous cycle (for the edge)
+    int count;
+
+    void Takt()
+    {
+        if (input && !previous)      // rising edge
+        {
+            state = !state;
+            count = count + 1;
+        }
+        previous = input;
+        output = state;              // a write through the port to the bound variable
+    }
+}
+
+// The root program: the PLC calls Main.Takt() once per cycle.
+program Main
+{
+    // An instance of the component with declarative port bindings (done once before the first cycle).
+    Toggle toggle = {
+        input = button,
+        output = lamp
+    };
+
+    int cycles;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        toggle.Takt();               // nested instances are always called explicitly
+        presses = toggle.count;
+    }
+}

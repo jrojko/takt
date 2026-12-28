@@ -1,0 +1,141 @@
+module Bits
+root Main entry Main.Takt init Main.<init>
+
+global dword dIn
+global word wIn
+global byte bIn
+global uint uIn
+global int iIn
+global uint nIn
+global uint nBig
+global bool p
+global bool q
+global word gMask = 240
+
+struct Main
+  word andW
+  word orW
+  word xorW
+  word notW
+  word shlW
+  dword shlD
+  dword shrD
+  dword shlMod
+  bool bitTest
+  dword dSet
+  bool eqW
+  word maskCopy
+  word clearLow
+  byte notB
+  byte shlB
+  byte shrB
+  int iAnd
+  int iNot
+  int iXor
+  uint uOr
+  bool pqAnd
+  bool pqOr
+  bool pqXor
+  word wFromInt
+  dword dFromInt
+  uint uFromD
+  int iFromW
+  word wFromD
+  dword dFromW
+  word wFromB
+  dword dFromU
+  dword hexC
+  int hexFold
+  word[3] wa
+  dword acc
+  word swapped
+
+init Main.<init>() : void
+  this.hexC = 3735928559:dword
+  this.wa[0:int] = 1:word
+  this.wa[1:int] = 2:word
+  this.wa[2:int] = 32768:word
+
+method Main.Takt() : void
+  local int __i0
+  # 67: andW = wIn & 0x00FF;
+  this.andW = (and.word wIn 255:word)
+  # 68: orW = wIn | 0x8000;
+  this.orW = (or.word wIn 32768:word)
+  # 69: xorW = wIn ^ 0xFFFF;
+  this.xorW = (xor.word wIn 65535:word)
+  # 70: notW = ~wIn;
+  this.notW = (bitnot wIn)
+  # 71: shlW = wIn << 8;
+  this.shlW = (shl.word wIn 8:int)
+  # 72: shlD = dIn << nIn;
+  this.shlD = (shl.dword dIn nIn)
+  # 73: shrD = dIn >> 4;
+  this.shrD = (shr.dword dIn 4:int)
+  # 74: shlMod = dIn << nBig;
+  this.shlMod = (shl.dword dIn nBig)
+  # 75: bitTest = (dIn & (1 << nIn)) != 0;
+  this.bitTest = (ne.bool (and.dword dIn (dword)((shl.uint 1:uint nIn))) 0:dword)
+  # 76: dSet = dIn | 1 << 31;
+  this.dSet = (or.dword dIn 2147483648:dword)
+  # 77: eqW = wIn == 0x1234;
+  this.eqW = (eq.bool wIn 4660:word)
+  # 78: maskCopy = gMask;
+  this.maskCopy = gMask
+  # 79: clearLow = wIn & ~0x00FF;
+  this.clearLow = (and.word wIn 65280:word)
+  # 81: notB = ~bIn;
+  this.notB = (bitnot bIn)
+  # 82: shlB = bIn << 4;
+  this.shlB = (shl.byte bIn 4:int)
+  # 83: shrB = bIn >> nIn;
+  this.shrB = (shr.byte bIn nIn)
+  # 84: iAnd = iIn & 0xFF;
+  this.iAnd = (and.int iIn 255:int)
+  # 85: iNot = ~iIn;
+  this.iNot = (bitnot iIn)
+  # 86: iXor = iIn ^ -1;
+  this.iXor = (xor.int iIn -1:int)
+  # 87: uOr = uIn | 0x80000000;
+  this.uOr = (or.uint uIn 2147483648:uint)
+  # 89: pqAnd = p & q;
+  this.pqAnd = (and.bool p q)
+  # 90: pqOr = p | q;
+  this.pqOr = (or.bool p q)
+  # 91: pqXor = p ^ q;
+  this.pqXor = (xor.bool p q)
+  # 93: wFromInt = (word)iIn;
+  this.wFromInt = word(iIn)
+  # 94: dFromInt = (dword)iIn;
+  this.dFromInt = dword(iIn)
+  # 95: uFromD = (uint)dIn;
+  this.uFromD = uint(dIn)
+  # 96: iFromW = (int)wIn;
+  this.iFromW = int(wIn)
+  # 97: wFromD = (word)dIn;
+  this.wFromD = word(dIn)
+  # 98: dFromW = wIn;
+  this.dFromW = (dword)(wIn)
+  # 99: wFromB = bIn;
+  this.wFromB = (word)(bIn)
+  # 100: dFromU = uIn;
+  this.dFromU = (dword)(uIn)
+  # 102: hexFold = ~0x0F & 0xFF;
+  this.hexFold = 240:int
+  # 104: acc = 0;
+  this.acc = 0:dword
+  # 105: foreach (word w in wa) acc = acc | w;
+  %__i0 = 0:int
+ L0:
+  ifnot (lt.bool %__i0 3:int) goto L2
+  this.acc = (or.dword this.acc (dword)(this.wa[%__i0]))
+ L1:
+  %__i0 = (add.int %__i0 1:int)
+  goto L0
+ L2:
+  # 106: swapped = Swap(wIn);
+  this.swapped = call Main.Swap(this; wIn)
+
+method Main.Swap(word w) : word
+  # 109: word Swap(word w) { return w << 8 | w >> 8; }
+  return (or.word (shl.word param:w 8:int) (shr.word param:w 8:int))

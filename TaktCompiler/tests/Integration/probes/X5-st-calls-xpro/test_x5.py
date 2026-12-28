@@ -1,0 +1,31 @@
+"""X5: ST calls the xPRO-implemented Takt type (adapter FB); Takt uses the same type internally."""
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+from mosaic_sim import Plc, find_map, settle
+
+p = Plc(sys.argv[1], find_map(sys.argv[2]))
+p.set("GBTN", False); p.set("G_BTN2", False)
+settle(0.3)
+p.check("ST side idle: fb1.relay off, fb2 (NOT gBtn -> rising edge at start) on", (p.get("GRELAY"), p.get("GRELAY2")) == (False, True), (p.get("GRELAY"), p.get("GRELAY2")))
+p.set("GBTN", True); settle()
+p.check("ST calls LightFB: press -> fb1 relay on (input slot -> reference -> Takt body -> output slot)", p.get("GRELAY"))
+p.check("fb2 independent: its input fell, relay stays on", p.get("GRELAY2"))
+p.set("GBTN", False); settle()
+p.check("release: fb1 keeps state between calls", p.get("GRELAY"))
+p.check("fb2: rising edge of NOT gBtn -> toggles off", not p.get("GRELAY2"))
+p.set("GBTN", True); settle()
+p.check("second press: fb1 relay off", not p.get("GRELAY"))
+p.check("instance state visible: MAIN~FB1~STATE = false, MAIN~FB2~STATE = false", (p.get("MAIN~FB1~STATE"), p.get("MAIN~FB2~STATE")) == (False, False))
+lamp0 = p.get("G_LAMP2")
+p.check("Takt side untouched by ST instances (no input edge -> no change)", not lamp0, lamp0)
+p.set("G_BTN2", True); settle()
+p.check("Takt internal instance of the exported type (entry in the adapter {ASM} block): press -> lamp on", p.get("G_LAMP2"))
+p.set("G_BTN2", False); settle()
+p.check("internal instance keeps its state", p.get("G_LAMP2"))
+p.set("G_BTN2", True); settle()
+p.check("internal instance: second press -> lamp off", not p.get("G_LAMP2"))
+ref = p.get("__ROOT~OFFICE~REF_BUTTON")
+p.check("internal instance is bound to the global G_btn2 (bit address of R0.3), not to its own slot",
+        ref != 0xFFFFFFFF and ref % 8 == 3, hex(ref))
+p.set("GBTN", False); p.set("G_BTN2", False)
+p.finish()

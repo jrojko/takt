@@ -1,0 +1,11 @@
+{
+  "name": "web_demo",
+  "command": "web_cmd",
+  "groups": [
+    {
+      "name": "status",
+      "kind": "bits",
+      "items": [{ "symbol": "indicator" }]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Keep bytes exactly as on disk: Mosaic needs CRLF, and some files are CP1250.
+* -text

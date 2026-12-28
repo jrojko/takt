@@ -1,0 +1,100 @@
+module InstanceArrays
+root Ia entry Ia.Takt
+
+global int idx
+global int cmd
+global bool run
+
+struct Lamp
+  bool state
+  int presses
+
+struct Ia
+  Lamp[4] lamps
+  iec TON[3] timers
+  int lastCmd
+  int cycles
+  bool stateRead
+  int pressesRead
+  int stateMask
+  int presses0
+  int presses3
+  int qCount
+  int qForeach
+  time et1
+
+method Ia.Takt() : void
+  local int t
+  local ref iec TON __t0
+  local int __i1
+  # 31: cycles = cycles + 1;
+  this.cycles = (add.int this.cycles 1:int)
+  # 32: if (cmd != lastCmd)
+  ifnot (ne.bool cmd this.lastCmd) goto L0
+  # 34: lastCmd = cmd;
+  this.lastCmd = cmd
+  # 35: lamps[idx].state = !lamps[idx].state;               // bool member: bit address
+  this.lamps[idx].state = (not this.lamps[idx].state)
+  # 36: lamps[idx].presses = lamps[idx].presses + 1;        // int member
+  this.lamps[idx].presses = (add.int this.lamps[idx].presses 1:int)
+ L0:
+  # 39: stateRead = lamps[idx].state;
+  this.stateRead = this.lamps[idx].state
+  # 40: pressesRead = lamps[idx].presses;
+  this.pressesRead = this.lamps[idx].presses
+  # 41: stateMask = 0;
+  this.stateMask = 0:int
+  # 42: if (lamps[0].state) stateMask = stateMask + 1;
+  ifnot this.lamps[0:int].state goto L1
+  this.stateMask = (add.int this.stateMask 1:int)
+ L1:
+  # 43: if (lamps[1].state) stateMask = stateMask + 2;
+  ifnot this.lamps[1:int].state goto L2
+  this.stateMask = (add.int this.stateMask 2:int)
+ L2:
+  # 44: if (lamps[2].state) stateMask = stateMask + 4;
+  ifnot this.lamps[2:int].state goto L3
+  this.stateMask = (add.int this.stateMask 4:int)
+ L3:
+  # 45: if (lamps[3].state) stateMask = stateMask + 8;
+  ifnot this.lamps[3:int].state goto L4
+  this.stateMask = (add.int this.stateMask 8:int)
+ L4:
+  # 46: presses0 = lamps[0].presses;
+  this.presses0 = this.lamps[0:int].presses
+  # 47: presses3 = lamps[3].presses;
+  this.presses3 = this.lamps[3:int].presses
+  # 49: qCount = 0;
+  this.qCount = 0:int
+  # 50: for (int t = 0; t < 3; t = t + 1)
+  %t = 0:int
+ L5:
+  ifnot (lt.bool %t 3:int) goto L7
+  # 52: timers[t](IN: run, PT: 200ms + 200ms * t);          // FB call on an element with a run-time index
+  %__t0 = &this.timers[%t]
+  iec TON this.timers[%t] at %__t0(IN: run, PT: (add.time 200:time (mul.time 200:time %t)))
+  # 53: if (timers[t].Q) qCount = qCount + 1;
+  ifnot this.timers[%t].Q goto L8
+  this.qCount = (add.int this.qCount 1:int)
+ L8:
+ L6:
+  # 50: for (int t = 0; t < 3; t = t + 1)
+  %t = (add.int %t 1:int)
+  goto L5
+ L7:
+  # 56: qForeach = 0;
+  this.qForeach = 0:int
+  # 57: foreach (TON timer in timers)
+  %__i1 = 0:int
+ L9:
+  ifnot (lt.bool %__i1 3:int) goto L11
+  # 59: if (timer.Q) qForeach = qForeach + 1;
+  ifnot this.timers[%__i1].Q goto L12
+  this.qForeach = (add.int this.qForeach 1:int)
+ L12:
+ L10:
+  %__i1 = (add.int %__i1 1:int)
+  goto L9
+ L11:
+  # 62: et1 = timers[1].ET;
+  this.et1 = this.timers[1:int].ET

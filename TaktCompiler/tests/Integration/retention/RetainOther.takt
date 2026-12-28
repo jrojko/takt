@@ -1,0 +1,22 @@
+// N8, variant of tests/verify/Retain.takt for Run-Retention.ps1: another program (project 'Other') with another layout of the retained zone
+// What a warm upload of this program does with the retained values is not known beforehand; the run only records it.
+
+global retain int[8] keepOther;
+global retain time keepTime;            // the same name and type as in Retain
+global retain string[40] keepNote;
+global retain float keepInt;            // the same name, another type
+global retain int keepNew;
+
+global int plainInt;            // control: an ordinary global
+global int retainVariant;       // proves that this program runs
+
+program Main
+{
+    int cycles;
+
+    void Takt()
+    {
+        retainVariant = 5;
+        cycles = cycles + 1;
+    }
+}

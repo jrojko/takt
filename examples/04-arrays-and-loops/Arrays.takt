@@ -1,0 +1,87 @@
+// Example 04 – arrays, loops and functions.
+//
+// Shows: arrays of values and of instances, an array of TON timers, constant and dynamic indexes, foreach,
+// for/while/break/continue, a local array with an initializer, a free function, ref parameters and the types short/float/byte.
+// The constructs match the verified programs TaktCompiler/tests/verify/Types, LocalArrays and InstanceArrays (F2).
+
+global int  zone;            // the selected zone 0..3 (written from outside)
+global bool toggleZone;      // a rising edge toggles the selected zone
+global bool motion;          // motion: starts the timers of all zones
+global int  zonesOn;         // result: how many zones are on
+global float avgLevel;       // result: the average level
+
+// A free function: no state, parameters by value.
+int Clamp(int v, int lo, int hi)
+{
+    if (v < lo) return lo;
+    if (v > hi) return hi;
+    return v;
+}
+
+// ref parameters: the function changes the variables of the caller.
+void Swap(ref int a, ref int b)
+{
+    int t = a;
+    a = b;
+    b = t;
+}
+
+type Zone
+{
+    bool on;
+    short level = 50;            // short = IEC INT (16 bits)
+    byte presses;                // byte = BYTE (8 bits)
+}
+
+program Zones
+{
+    Zone[4] zones;               // an array of instances
+    TON[4] timers;               // an array of IEC FB instances
+    int[4] limits = [10, 20, 30, 40];
+    bool previous;
+    int first = 1;
+    int second = 2;
+
+    void Takt()
+    {
+        if (toggleZone && !previous)
+        {
+            int z = Clamp(zone, 0, 3);
+            zones[z].on = !zones[z].on;                        // a member of an element with a dynamic index
+            zones[z].presses = zones[z].presses + 1;
+            Swap(ref first, ref second);
+        }
+        previous = toggleZone;
+
+        for (int t = 0; t < 4; t = t + 1)
+        {
+            timers[t](IN: motion, PT: 1s + 500ms * t);         // an FB call on an array element
+            if (!zones[t].on) continue;
+            if (timers[t].Q) zones[t].level = 100;
+        }
+
+        int count = 0;
+        foreach (Zone zn in zones)                             // the element is an alias, not a copy
+        {
+            if (zn.on) count = count + 1;
+        }
+        zonesOn = count;
+
+        float sum = 0.0;
+        int i = 0;
+        while (i < 4)
+        {
+            sum = sum + zones[i].level;                        // short -> float implicitly (without loss)
+            i = i + 1;
+        }
+        avgLevel = sum / 4.0;
+
+        int[3] weights = [1, 2, 3];                            // a local array with an initializer
+        int w = 0;
+        foreach (int x in weights)
+        {
+            if (x > 2) break;
+            w = w + x * limits[x];
+        }
+    }
+}

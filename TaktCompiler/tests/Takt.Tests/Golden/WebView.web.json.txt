@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "revision": "12345678",
+  "revision_symbol": "TaktRevision",
+  "name": "web_test",
+  "command": "web_cmd",
+  "ui": {
+    "title": "Test page"
+  },
+  "fields": [
+    {
+      "symbol": "web_test.svetla",
+      "type": "UDINT"
+    },
+    {
+      "symbol": "web_test.okna",
+      "type": "UDINT"
+    },
+    {
+      "symbol": "web_test.okna2",
+      "type": "UDINT"
+    },
+    {
+      "symbol": "web_test.poplach",
+      "type": "UDINT"
+    },
+    {
+      "symbol": "web_test.z101",
+      "type": "DINT"
+    },
+    {
+      "symbol": "web_test.zaluzie2",
+      "type": "DINT"
+    },
+    {
+      "symbol": "web_test.cykly",
+      "type": "DINT"
+    }
+  ],
+  "groups": [
+    {
+      "name": "svetla",
+      "kind": "lights",
+      "command_base": 4096,
+      "items": [
+        {
+          "symbol": "WebView.hall",
+          "field": "web_test.svetla",
+          "bit": 0,
+          "command_on": 4113,
+          "command_off": 4114,
+          "ui": {
+            "room": "hall"
+          }
+        },
+        {
+          "symbol": "WebView.kitchen",
+          "field": "web_test.svetla",
+          "bit": 1,
+          "command_on": 4129,
+          "command_off": 4130
+        },
+        {
+          "symbol": "WebView.porch",
+          "field": "web_test.svetla",
+          "bit": 2,
+          "command_on": 4145,
+          "command_off": 4146
+        }
+      ]
+    },
+    {
+      "name": "okna",
+      "kind": "bits",
+      "items": [
+        {
+          "symbol": "WebView.windows[0]",
+          "field": "web_test.okna",
+          "bit": 0,
+          "ui": {
+            "x": 0
+          }
+        },
+        {
+          "symbol": "WebView.windows[1]",
+          "field": "web_test.okna",
+          "bit": 1,
+          "ui": {
+            "x": 10
+          }
+        },
+        {
+          "symbol": "WebView.windows[2]",
+          "field": "web_test.okna",
+          "bit": 2,
+          "ui": {
+            "x": 20
+          }
+        },
+        {
+          "symbol": "WebView.windows[3]",
+          "field": "web_test.okna",
+          "bit": 3,
+          "ui": {
+            "x": 30
+          }
+        },
+        {
+          "symbol": "WebView.windows[4]",
+          "field": "web_test.okna",
+          "bit": 4,
+          "ui": {
+            "x": 40
+          }
+        },
+        {
+          "symbol": "WebView.windows[5]",
+          "field": "web_test.okna",
+          "bit": 5,
+          "ui": {
+            "x": 50
+          }
+        },
+        {
+          "symbol": "WebView.windows[6]",
+          "field": "web_test.okna",
+          "bit": 6,
+          "ui": {
+            "x": 60
+          }
+        },
+        {
+          "symbol": "WebView.windows[7]",
+          "field": "web_test.okna",
+          "bit": 7,
+          "ui": {
+            "x": 70
+          }
+        },
+        {
+          "symbol": "WebView.windows[8]",
+          "field": "web_test.okna",
+          "bit": 8,
+          "ui": {
+            "x": 80
+          }
+        },
+        {
+          "symbol": "WebView.windows[9]",
+          "field": "web_test.okna",
+          "bit": 9,
+          "ui": {
+            "x": 90
+          }
+        },
+        {
+          "symbol": "WebView.windows[10]",
+          "field": "web_test.okna",
+          "bit": 10,
+          "ui": {
+            "x": 100
+          }
+        },
+        {
+          "symbol": "WebView.windows[11]",
+          "field": "web_test.okna",
+          "bit": 11,
+          "ui": {
+            "x": 110
+          }
+        },
+        {
+          "symbol": "WebView.windows[12]",
+          "field": "web_test.okna",
+          "bit": 12,
+          "ui": {
+            "x": 120
+          }
+        },
+        {
+          "symbol": "WebView.windows[13]",
+          "field": "web_test.okna",
+          "bit": 13,
+          "ui": {
+            "x": 130
+          }
+        },
+        {
+          "symbol": "WebView.windows[14]",
+          "field": "web_test.okna",
+          "bit": 14,
+          "ui": {
+            "x": 140
+          }
+        },
+        {
+          "symbol": "WebView.windows[15]",
+          "field": "web_test.okna",
+          "bit": 15,
+          "ui": {
+            "x": 150
+          }
+        },
+        {
+          "symbol": "WebView.windows[16]",
+          "field": "web_test.okna",
+          "bit": 16,
+          "ui": {
+            "x": 160
+          }
+        },
+        {
+          "symbol": "WebView.windows[17]",
+          "field": "web_test.okna",
+          "bit": 17,
+          "ui": {
+            "x": 170
+          }
+        },
+        {
+          "symbol": "WebView.windows[18]",
+          "field": "web_test.okna",
+          "bit": 18,
+          "ui": {
+            "x": 180
+          }
+        },
+        {
+          "symbol": "WebView.windows[19]",
+          "field": "web_test.okna",
+          "bit": 19,
+          "ui": {
+            "x": 190
+          }
+        },
+        {
+          "symbol": "WebView.windows[20]",
+          "field": "web_test.okna",
+          "bit": 20,
+          "ui": {
+            "x": 200
+          }
+        },
+        {
+          "symbol": "WebView.windows[21]",
+          "field": "web_test.okna",
+          "bit": 21,
+          "ui": {
+            "x": 210
+          }
+        },
+        {
+          "symbol": "WebView.windows[22]",
+          "field": "web_test.okna",
+          "bit": 22,
+          "ui": {
+            "x": 220
+          }
+        },
+        {
+          "symbol": "WebView.windows[23]",
+          "field": "web_test.okna",
+          "bit": 23,
+          "ui": {
+            "x": 230
+          }
+        },
+        {
+          "symbol": "WebView.windows[24]",
+          "field": "web_test.okna",
+          "bit": 24,
+          "ui": {
+            "x": 240
+          }
+        },
+        {
+          "symbol": "WebView.windows[25]",
+          "field": "web_test.okna",
+          "bit": 25,
+          "ui": {
+            "x": 250
+          }
+        },
+        {
+          "symbol": "WebView.windows[26]",
+          "field": "web_test.okna",
+          "bit": 26,
+          "ui": {
+            "x": 260
+          }
+        },
+        {
+          "symbol": "WebView.windows[27]",
+          "field": "web_test.okna",
+          "bit": 27,
+          "ui": {
+            "x": 270
+          }
+        },
+        {
+          "symbol": "WebView.windows[28]",
+          "field": "web_test.okna",
+          "bit": 28,
+          "ui": {
+            "x": 280
+          }
+        },
+        {
+          "symbol": "WebView.windows[29]",
+          "field": "web_test.okna",
+          "bit": 29,
+          "ui": {
+            "x": 290
+          }
+        },
+        {
+          "symbol": "WebView.windows[30]",
+          "field": "web_test.okna",
+          "bit": 30,
+          "ui": {
+            "x": 300
+          }
+        },
+        {
+          "symbol": "WebView.windows[31]",
+          "field": "web_test.okna",
+          "bit": 31,
+          "ui": {
+            "x": 310
+          }
+        },
+        {
+          "symbol": "WebView.windows[32]",
+          "field": "web_test.okna2",
+          "bit": 0,
+          "ui": {
+            "x": 320
+          }
+        },
+        {
+          "symbol": "WebView.windows[33]",
+          "field": "web_test.okna2",
+          "bit": 1,
+          "ui": {
+            "x": 330
+          }
+        },
+        {
+          "symbol": "WebView.windows[34]",
+          "field": "web_test.okna2",
+          "bit": 2,
+          "ui": {
+            "x": 340
+          }
+        },
+        {
+          "symbol": "WebView.windows[35]",
+          "field": "web_test.okna2",
+          "bit": 3,
+          "ui": {
+            "x": 350
+          }
+        },
+        {
+          "symbol": "WebView.windows[36]",
+          "field": "web_test.okna2",
+          "bit": 4,
+          "ui": {
+            "x": 360
+          }
+        },
+        {
+          "symbol": "WebView.windows[37]",
+          "field": "web_test.okna2",
+          "bit": 5,
+          "ui": {
+            "x": 370
+          }
+        },
+        {
+          "symbol": "WebView.windows[38]",
+          "field": "web_test.okna2",
+          "bit": 6,
+          "ui": {
+            "x": 380
+          }
+        },
+        {
+          "symbol": "WebView.windows[39]",
+          "field": "web_test.okna2",
+          "bit": 7,
+          "ui": {
+            "x": 390
+          }
+        }
+      ]
+    },
+    {
+      "name": "poplach",
+      "kind": "bits",
+      "items": [
+        {
+          "symbol": "alarm",
+          "field": "web_test.poplach",
+          "bit": 0
+        }
+      ]
+    },
+    {
+      "name": "zaluzie",
+      "kind": "commands",
+      "command_base": 0,
+      "items": [
+        {
+          "symbol": "WebView.z101",
+          "field": "web_test.z101",
+          "command_first": 16
+        },
+        {
+          "symbol": "WebView.z102",
+          "field": "web_test.zaluzie2",
+          "command_first": 32
+        }
+      ]
+    },
+    {
+      "name": "cykly",
+      "kind": "field",
+      "items": [
+        {
+          "symbol": "WebView.cycles",
+          "field": "web_test.cykly"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+// Computed input-port bindings are expressions evaluated in the owning instance context.
+// The integration test checks repeated reads, live updates, getters, and nested forwarding.
+global int source;
+global int changing;
+global int bias;
+global int result;
+global int grouped;
+global int repeated;
+global int getterResult;
+global int getterCalls;
+global int reactiveEdges;
+global int fallingEdges;
+global int afterHits;
+global int secondInstance;
+global string[12] messageResult;
+global int selector;
+global bool step;
+
+int ReadSource()
+{
+    getterCalls = getterCalls + 1;
+    return source;
+}
+
+interface IComputed
+{
+    [Aggregate(sum)]
+    int Current();
+}
+
+type Reader : IComputed
+{
+    in int value;
+    int first;
+    int second;
+
+    int Current() { return value; }
+
+    void Takt()
+    {
+        first = value;
+        changing = changing + 1;
+        second = value;
+    }
+}
+
+type Relay
+{
+    in int value;
+    Reader child = { value = value };
+
+    void Takt()
+    {
+        child.Takt();
+    }
+}
+
+type Room
+{
+    int offset;
+    Relay relay = { value = source + offset };
+}
+
+type Monitor
+{
+    in bool signal;
+    void Takt()
+    {
+        on rising(signal) reactiveEdges = reactiveEdges + 1;
+        on falling(signal) fallingEdges = fallingEdges + 1;
+        on after(signal, 40ms) afterHits = afterHits + 1;
+    }
+}
+
+type Message
+{
+    in string[12][] entries;
+    string[12] Read(int index) { return entries[index]; }
+}
+
+program Main
+{
+    Reader repeatedReader = { value = changing };
+    int Current => ReadSource() + bias;
+    Reader getterReader = { value = Current };
+    Room low = { offset = 3 };
+    Room high = { offset = 9 };
+    Monitor monitor = { signal = source > 0 };
+    string[12] fallback = "reference";
+    Message message = { entries = [source > 20 ? "high" : "low", fallback] };
+    ref IComputed[] readers = [&repeatedReader, &getterReader];
+    ref IComputed group = &readers;
+    Reader groupReader = { value = group.Current() };
+
+    void Takt()
+    {
+        monitor.Takt();
+        if (step)
+        {
+            repeatedReader.Takt();
+            repeated = repeatedReader.first * 100 + repeatedReader.second;
+            getterReader.Takt();
+            getterResult = getterReader.first;
+            grouped = groupReader.Current();
+            low.relay.Takt();
+            high.relay.Takt();
+            result = low.relay.child.first;
+            secondInstance = high.relay.child.first;
+            messageResult = message.Read(selector);
+            step = false;
+        }
+    }
+}

@@ -1,0 +1,54 @@
+// Runtime test (tests/Integration/test_stringarrays.py): arrays of strings string[N][M] (D-051) - M strings of at most
+// N characters, stored like ARRAY[0..M-1] OF STRING[N] of the Mosaic ST compiler: one block of M × (N + 1) bytes (X14).
+
+global string[12][3] gDays = ["Po", "Ut", "St"];     // global array of strings with initial values
+global int           idx;                           // test input: index
+global string        gIn;                           // test input
+
+struct Contact
+{
+    string[16]    name;
+    string[8][2]  phones = ["111", "222"];          // array of strings in a struct, with defaults
+}
+
+program Main
+{
+    string[20][5] names = ["Alice", "Bob", "", "Dora", "Eve"];
+    string[20]    picked;                            // names[idx]
+    string[20]    constPick;                         // names[3]
+    int           totalLen;                          // foreach over the array
+    string[40]    joined;
+    bool          found;
+    Contact       contact = { name = "Jana" };
+    string[8]     phone2;
+    string[4][3]  shortOnes;                         // element assignment truncates to 4
+    string[10]    fromLocal;
+    int           lenOfDay;
+    Contact[2]    contacts;                          // array of structs with arrays of strings
+
+    void Takt()
+    {
+        names[2] = "Cyril";
+        names[4] = gIn;
+        picked = names[idx];
+        constPick = names[3];
+        totalLen = 0;
+        foreach (string[20] n in names) totalLen = totalLen + n.Length;
+        joined = names[0] + "," + names[1];
+        found = names[1] == "Bob";
+        phone2 = contact.phones[1];
+        contact.phones[0] = "999";
+        shortOnes[1] = "abcdef";
+        shortOnes[2] = names[idx];
+        fromLocal = Local(idx);
+        lenOfDay = gDays[2].Length;
+        contacts[1].phones[idx % 2] = names[0];
+    }
+
+    string[10] Local(int i)
+    {
+        string[6][3] tmp = ["x", "yy", "zzz"];        // local array of strings: start values on every call
+        tmp[1] = tmp[1] + "Y";
+        return tmp[i % 3] + tmp[1];
+    }
+}

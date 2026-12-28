@@ -1,0 +1,168 @@
+// Runtime test (tests/Integration/test_timers.py): duration (R04), after (R05) and every (R06).
+// The PLC records the moments itself with a second 'duration', so the checks use the clock of the PLC. 'Clock' runs
+// from the first cycle. The test only switches the conditions and the gates.
+global bool Hold;           // duration
+global bool Press;          // after
+global bool LateGate;       global bool LateCond;       // after in a skipped place
+global bool GapGate;        global bool GapCond;        // duration in a skipped place
+global bool EveryGate;      // every in a skipped place
+global bool Left;           global bool Right;          // two instances
+
+global time Clock;
+global time MaxStep;        // the longest distance of two cycles
+
+// R04
+global time Held;           global time FirstHeld;      global int HeldStarts;
+global int NotZero;         global int Backwards;
+global time GapHeld;
+// R05
+global time PressTime;      global int AfterHits;       global time AfterAt;
+global int ExpressionHits;  global time ExpressionAt;
+global int LateHits;        global int LateResumeHits;
+// R06
+global int Ticks;           global time FirstTickAt;    global int MaxPhase;     // ms past a multiple of 200
+global time SnapClock;      global int SnapTicks;
+global int GateTicks;       global time GateFirstAt;    global int GatePhase;
+global int Resumes;         global int ResumeTicks;     global int NextTicks;
+// instances
+global time LeftTime;       global time RightTime;
+global int LeftLate;        global int RightLate;       global time LeftLateAt;    global time RightLateAt;
+global int LeftTicks;       global int RightTicks;
+
+type Channel
+{
+    time On(bool condition) { return duration(condition); }
+    bool Late(bool condition) { return after(condition, 500ms); }
+    bool Tick() { return every(300ms); }
+}
+
+program Timers
+{
+    Channel[2] channels;
+    time last;
+    bool wasHold;
+    bool followsResume;
+    int  resumePeriod;              // the 200 ms period of gateClock in which the gate opened again
+
+    void Durations()
+    {
+        Held = duration(Hold);
+        if (Hold && !wasHold)
+        {
+            FirstHeld = Held;
+            HeldStarts = HeldStarts + 1;
+        }
+
+        if (!Hold && Held != 0ms) NotZero = NotZero + 1;
+        if (Hold && wasHold && Held < last) Backwards = Backwards + 1;
+        last = Held;
+        wasHold = Hold;
+
+        if (GapGate) GapHeld = duration(GapCond);
+    }
+
+    void Afters()
+    {
+        PressTime = duration(Press);
+        on after(Press, 800ms)
+        {
+            AfterHits = AfterHits + 1;
+            AfterAt = PressTime;
+        }
+
+        if (after(Press, 300ms))
+        {
+            ExpressionHits = ExpressionHits + 1;
+            ExpressionAt = PressTime;
+        }
+
+        bool resumed = rising(LateGate);
+        if (LateGate)
+        {
+            if (after(LateCond, 300ms))
+            {
+                LateHits = LateHits + 1;
+                if (resumed) LateResumeHits = LateResumeHits + 1;
+            }
+        }
+    }
+
+    void Periods()
+    {
+        on every(200ms)
+        {
+            Ticks = Ticks + 1;
+            if (Ticks == 1) FirstTickAt = Clock;
+            int phase = (int)Clock % 200;
+            if (phase > MaxPhase) MaxPhase = phase;
+        }
+
+        SnapClock = Clock;
+        SnapTicks = Ticks;
+
+        bool back = rising(EveryGate);      // every opening of the gate; the first one is excluded below by GateTicks
+        if (EveryGate)
+        {
+            time gateClock = duration(true);    // starts in the same cycle as the period below
+            bool tick = every(200ms);
+            if (tick)
+            {
+                GateTicks = GateTicks + 1;
+                if (GateTicks == 1) GateFirstAt = gateClock;
+            }
+
+            if (followsResume)
+            {
+                // an impulse is wrong only within the same period; the next cycle may already belong to a new one
+                NextTicks = tick && (int)gateClock / 200 == resumePeriod ? NextTicks + 1 : NextTicks;
+                followsResume = false;
+            }
+
+            if (back && GateTicks > 1)
+            {
+                Resumes = Resumes + 1;
+                if (tick) ResumeTicks = ResumeTicks + 1;
+                followsResume = true;
+                resumePeriod = (int)gateClock / 200;
+            }
+            else if (tick && Resumes > 0 && (int)gateClock % 200 > GatePhase)
+            {
+                GatePhase = (int)gateClock % 200;  // the largest distance from the original phase after the pause
+            }
+        }
+    }
+
+    void Instances()
+    {
+        LeftTime = channels[0].On(Left);
+        RightTime = channels[1].On(Right);
+        if (channels[0].Late(Left))
+        {
+            LeftLate = LeftLate + 1;
+            LeftLateAt = LeftTime;
+        }
+
+        if (channels[1].Late(Right))
+        {
+            RightLate = RightLate + 1;
+            RightLateAt = RightTime;
+        }
+
+        if (channels[0].Tick()) LeftTicks = LeftTicks + 1;
+        if (Right)
+        {
+            if (channels[1].Tick()) RightTicks = RightTicks + 1;
+        }
+    }
+
+    void Takt()
+    {
+        Clock = duration(true);
+        time step = Clock - prev(Clock);
+        if (step > MaxStep) MaxStep = step;
+        Durations();
+        Afters();
+        Periods();
+        Instances();
+    }
+}

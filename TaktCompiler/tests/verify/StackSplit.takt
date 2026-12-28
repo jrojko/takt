@@ -1,0 +1,44 @@
+// D-056: expressions deeper than the 8-level PLC operand stack are split into temporaries of the Y frame.
+// Runtime check on F2 and K (tests/Integration/test_stacksplit.py); review case 23 is the call in Takt().
+program StackSplit
+{
+    int value = 1;
+    byte narrow = 200;
+    float half = 0.5;
+    int observed;            // review case 23: Set(<10 reads>)
+    int deep30;              // 30 reads
+    int twice;               // argument of a function
+    byte small;              // narrow parts keep their 32-bit intermediate
+    float sumf;              // REAL parts
+    int[3] values;
+    int fromIndex;           // run-time index of a load
+    bool condition;          // condition of an if
+    bool timerQ;             // input of an IEC function block
+    string[20] text = "abcdefghij";
+    string[20] part;         // operand of a string function
+    string[20] numText;      // string conversion
+    int cycles;
+    TON timer;
+
+    void Set(int total) { observed = total; }
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        Set(value + (value + (value + (value + (value + (value + (value + (value + (value + (value))))))))));
+        deep30 = value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value + (value)))))))))))))))))))))))))))));
+        twice = Twice(value + (value + (value + (value + (value + (value + (value + (value + (value)))))))));
+        small = (byte)(narrow + (narrow + (narrow + (narrow + (narrow + (narrow + (narrow + (narrow + (narrow + (narrow))))))))) - 1990);
+        sumf = half + (half + (half + (half + (half + (half + (half + (half + (half))))))));
+        values[value + (value + (value + (value + (value + (value + (value + (value + (value)))))))) - 9 * value] = 7;
+        fromIndex = values[value + (value + (value + (value + (value + (value + (value + (value + (value)))))))) - 9 * value];
+        condition = false;
+        if (value + (value + (value + (value + (value + (value + (value + (value + (value)))))))) == 9 * value) condition = true;
+        timer(IN: value + (value + (value + (value + (value + (value + (value + (value + (value)))))))) > 0, PT: 100ms);
+        timerQ = timer.Q;
+        part = text.Substring(value + (value + (value + (value + (value + (value + (value + (value + (value)))))))) - 6 * value - 1, 2);
+        numText = (string)(value + (value + (value + (value + (value + (value + (value + (value + (value)))))))));
+    }
+}
+
+int Twice(int v) { return v * 2; }

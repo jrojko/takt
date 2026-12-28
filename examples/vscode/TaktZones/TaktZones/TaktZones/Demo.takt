@@ -1,0 +1,67 @@
+using Lighting;
+
+global bool HallOn;
+global bool StoreOn;
+global bool GuideOn;
+global uint DemoCycles;
+global uint LastStep;
+global uint LightMask;
+global uint ExpectedMask;
+global uint CompletedRuns;
+global uint Mismatches;
+
+struct DemoStep
+{
+    Scene scene;
+    bool presence;
+    uint lux;
+    uint expected;
+}
+
+program Main
+{
+    ZoneConfig hallConfig = { darkBelow = 100, holdSteps = 2 };
+    ZoneConfig storeConfig = { darkBelow = 60, holdSteps = 1 };
+    OccupancyLight hall = { config = hallConfig, lamp = HallOn };
+    OccupancyLight store = { config = storeConfig, lamp = StoreOn };
+    GuideLight guide = { darkBelow = 20, lamp = GuideOn };
+    LightingGroup lights = { zones = [&hall, &store, &guide] };
+
+    // Lamp mask: hall = 1, store = 2, guide = 4.
+    DemoStep[8] scenario = [
+        { scene = Scene.Off,       presence = false, lux = 10,  expected = 0 },
+        { scene = Scene.Automatic, presence = true,  lux = 10,  expected = 7 },
+        { scene = Scene.Automatic, presence = false, lux = 10,  expected = 7 },
+        { scene = Scene.Automatic, presence = false, lux = 10,  expected = 5 },
+        { scene = Scene.Automatic, presence = false, lux = 10,  expected = 4 },
+        { scene = Scene.Automatic, presence = true,  lux = 70,  expected = 1 },
+        { scene = Scene.Service,   presence = false, lux = 250, expected = 7 },
+        { scene = Scene.Automatic, presence = false, lux = 250, expected = 0 }
+    ];
+    uint stepIndex;
+    uint waitCycles;
+
+    void Takt()
+    {
+        DemoCycles = DemoCycles + 1;
+        if (waitCycles > 0)
+        {
+            waitCycles = waitCycles - 1;
+            return;
+        }
+        // Hold each step for 250 PLC cycles so it can be inspected.
+        waitCycles = 249;
+        DemoStep step = scenario[stepIndex];
+        LightMask = lights.Apply(step.scene, step.presence, step.lux);
+        ExpectedMask = step.expected;
+        if (LightMask != ExpectedMask) Mismatches = Mismatches + 1;
+        LastStep = stepIndex + 1;
+
+        stepIndex = stepIndex + 1;
+        if (stepIndex == 8)
+        {
+            stepIndex = 0;
+            CompletedRuns = CompletedRuns + 1;
+        }
+    }
+}

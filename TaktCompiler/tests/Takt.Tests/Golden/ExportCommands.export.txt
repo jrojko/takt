@@ -1,0 +1,45 @@
+Takt export ExportCommands, revision 5510b2c3, target F2, project strategy split
+Bytes by the layout rule (D-075). '~' = estimate of the strategy that was not chosen. Web sizes are the binary DATA
+before Base64; XML, HTTP and EPSNET framing are not counted.
+
+Segments
+  segment  period  header  data  read  devices  properties  Base64  per second
+  fast     100 ms       8    12    20        4           8      28     200 B/s
+  total                 8    12    20                    8      28
+  web: one DATA element per segment (1 of 128 variables); all segments in one page 20 of 8192 B
+  EPSNET: the whole export root in 1 read frame(s) of at most 246 B, 1 UDP exchange(s)
+  'per second': bytes a client reads when it reads the segment once per marker period
+
+Types
+  type   profile  strategy  from     instances  instance  references  transferred  ~other
+  Blind  cover    split     project          1        13           8            6     ~11
+  Light  light    split     project          3         8           8            6      ~6
+  instance: stored data of one instance; references: its pointer bytes (in split the pointers to the exported cells stay
+  outside the read range, in full they are read with the block); transferred and ~other: all instances of the type
+
+Devices
+  device          type   strategy  segment  transferred  values  helper  references  copies  ~other
+  House.chodba    Light  split     fast               2       2       0           0       0      ~2
+  House.pracovna  Light  split     fast               2       2       0           0       0      ~2
+  House.obyvak    Light  split     fast               2       2       0           0       0      ~2
+  House.zaluzie   Blind  split     fast               6       6       0           0       0     ~11
+  values: bytes of the property values; helper: other fields read with a full block; copies: properties materialized at the end of the
+  cycle (computed getter, port, a field stored elsewhere) - cost in the PLC once per cycle, not saved bytes
+
+Commands: 11 id(s) of this revision, mailboxes ha, web, web2 of 68 B (2 argument(s) each)
+  Home Assistant: 0 written directly, 9 through the dispatcher
+  web: 0 written directly, 9 through the dispatcher
+      11  device profile
+
+  id  command                     clients  path
+  1   House.chodba on             web      dispatcher: device profile
+  2   House.chodba brightness     web      dispatcher: device profile
+  3   House.pracovna on           ha       dispatcher: device profile
+  4   House.pracovna brightness   ha       dispatcher: device profile
+  5   House.obyvak on             web,ha   dispatcher: device profile
+  6   House.obyvak brightness     web,ha   dispatcher: device profile
+  7   House.zaluzie tilt          web,ha   dispatcher: device profile
+  8   House.zaluzie open          web,ha   dispatcher: device profile
+  9   House.zaluzie close         web,ha   dispatcher: device profile
+  10  House.zaluzie stop          web,ha   dispatcher: device profile
+  11  House.zaluzie set_position  web,ha   dispatcher: device profile

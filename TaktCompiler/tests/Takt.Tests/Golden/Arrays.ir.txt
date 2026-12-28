@@ -1,0 +1,228 @@
+module Arrays
+root Main entry Main.Takt init Main.<init>
+
+global int[5] gScores
+global int idx
+global int row
+global int col
+
+data struct Cell
+  short[3] d
+
+struct Main
+  int[5] scores
+  short[5] offs
+  int[12] m
+  int[12] m1
+  string[8][3] names
+  float[4] grid
+  struct Cell[2] cells
+  int first
+  int last
+  int dyn
+  int mConst
+  int mDyn
+  int total
+  int fromGlobal
+  string[8] picked
+  int fromStruct
+  int iecRead
+  int tern
+  int larger
+  string[8] labelText
+  double dsel
+  int halfOrZero
+  int calls
+  time delay
+  int[5] order
+  int[5] pure
+  int slotIdx
+
+init Main.<init>() : void
+  gScores[0:int] = 10:int
+  gScores[1:int] = 20:int
+  gScores[2:int] = 30:int
+  gScores[3:int] = 40:int
+  gScores[4:int] = 50:int
+  this.scores[0:int] = 1:int
+  this.scores[1:int] = 2:int
+  this.scores[2:int] = 3:int
+  this.scores[3:int] = 4:int
+  this.scores[4:int] = 5:int
+  this.m[0:int] = 1:int
+  this.m[1:int] = 2:int
+  this.m[2:int] = 3:int
+  this.m[3:int] = 4:int
+  this.m[4:int] = 5:int
+  this.m[5:int] = 6:int
+  this.m[6:int] = 7:int
+  this.m[7:int] = 8:int
+  this.m[8:int] = 9:int
+  this.m[9:int] = 10:int
+  this.m[10:int] = 11:int
+  this.m[11:int] = 12:int
+  this.names[0:int] = "a":string[1]
+  this.names[1:int] = "bb":string[2]
+  this.names[2:int] = "ccc":string[3]
+  this.cells[0:int].d[0:int] = -5:short
+  this.cells[0:int].d[1:int] = 0:short
+  this.cells[0:int].d[2:int] = 5:short
+  this.cells[1:int].d[0:int] = -5:short
+  this.cells[1:int].d[1:int] = 0:short
+  this.cells[1:int].d[2:int] = 5:short
+
+method Main.Takt() : void
+  local int __i0
+  local int __t1
+  local int __t2
+  local string[5] __s0
+  local string[5] __s1
+  local double unit
+  local double __t3
+  local int __t4
+  local time __t5
+  local ref int __t6
+  # 49: if (idx < 1 || idx > 5) return;
+  ifnot (or.bool (lt.bool idx 1:int) (gt.bool idx 5:int)) goto L0
+  return
+ L0:
+  # 50: first = scores[1];
+  this.first = this.scores[0:int]
+  # 51: last = scores[5];
+  this.last = this.scores[4:int]
+  # 52: dyn = scores[idx];
+  this.dyn = this.scores[(sub.int idx 1:int)]
+  # 53: scores[idx] = 100 + idx;
+  this.scores[(sub.int idx 1:int)] = (add.int 100:int idx)
+  # 54: offs[-2] = -20;
+  this.offs[0:int] = -20:short
+  # 55: offs[2] = 20;
+  this.offs[4:int] = 20:short
+  # 56: offs[idx - 3] = 7;
+  this.offs[(sub.int (sub.int idx 3:int) -2:int)] = 7:short
+  # 57: mConst = m[2, 3];
+  this.mConst = this.m[11:int]
+  # 58: mDyn = m[row, col];
+  this.mDyn = this.m[(add.int (mul.int check(row < 3) 4:int) check(col < 4))]
+  # 59: m1[1, 1] = 11;
+  this.m1[0:int] = 11:int
+  # 60: m1[3, 4] = 34;
+  this.m1[11:int] = 34:int
+  # 61: m1[row + 1, col + 1] = 77;
+  this.m1[(add.int (mul.int check((sub.int (add.int row 1:int) 1:int) < 3) 4:int) check((sub.int (add.int col 1:int) 1:int) < 4))] = 77:int
+  # 62: total = 0;
+  this.total = 0:int
+  # 63: foreach (int x in m) total = total + x;
+  %__i0 = 0:int
+ L1:
+  ifnot (lt.bool %__i0 12:int) goto L3
+  this.total = (add.int this.total this.m[%__i0])
+ L2:
+  %__i0 = (add.int %__i0 1:int)
+  goto L1
+ L3:
+  # 64: fromGlobal = gScores[idx];
+  this.fromGlobal = gScores[(sub.int idx 1:int)]
+  # 65: picked = names[idx % 3 + 1];
+  this.picked = this.names[(sub.int (add.int (rem.int idx 3:int) 1:int) 1:int)]
+  # 66: grid[1, 0] = 2.5;
+  this.grid[2:int] = 2.5:float
+  # 67: cells[2].d[-1] = -50;
+  this.cells[1:int].d[0:int] = -50:short
+  # 68: fromStruct = cells[2].d[-1] + cells[1].d[1];
+  this.fromStruct = (int)((add.short this.cells[1:int].d[0:int] this.cells[0:int].d[2:int]))
+  # 70: iecShift[1] = 11;
+  extern:iecShift[0:int] = 11:short
+  # 71: iecShift[5] = 55;
+  extern:iecShift[4:int] = 55:short
+  # 72: iecNeg[-2] = -2;
+  extern:iecNeg[0:int] = -2:int
+  # 73: iecNeg[2] = 2;
+  extern:iecNeg[4:int] = 2:int
+  # 74: iecM[1, 2] = 12;
+  extern:iecM[6:int] = 12:short
+  # 75: iecM[row, col] = 77;
+  extern:iecM[(add.int (mul.int check(row < 3) 4:int) check(col < 4))] = 77:short
+  # 76: iecM1[3, 4] = 34;
+  extern:iecM1[11:int] = 34:short
+  # 77: iecRec.v[3] = 3.5;
+  extern:iecRec.v[2:int] = 3.5:float
+  # 78: iecRec.g[1, 0] = true;
+  extern:iecRec.g[2:int] = true:bool
+  # 79: iecRead = iecShift[idx] + iecNeg[-2];
+  this.iecRead = (add.int (int)(extern:iecShift[(sub.int idx 1:int)]) extern:iecNeg[0:int])
+  # 81: tern = idx > 2 ? idx * 10 : -idx;
+  ifnot (gt.bool idx 2:int) goto L4
+  %__t1 = (mul.int idx 10:int)
+  goto L5
+ L4:
+  %__t1 = (negate idx)
+ L5:
+  this.tern = %__t1
+  # 82: larger = scores[1] > scores[2] ? scores[1] : scores[2];
+  ifnot (gt.bool this.scores[0:int] this.scores[1:int]) goto L6
+  %__t2 = this.scores[0:int]
+  goto L7
+ L6:
+  %__t2 = this.scores[1:int]
+ L7:
+  this.larger = %__t2
+  # 83: labelText = idx == 1 ? "jedna" : idx == 2 ? "dva" : "hodně";
+  ifnot (eq.bool idx 1:int) goto L8
+  %__s0 = "jedna":string[5]
+  goto L9
+ L8:
+  ifnot (eq.bool idx 2:int) goto L10
+  %__s1 = "dva":string[3]
+  goto L11
+ L10:
+  %__s1 = "hodně":string[5]
+ L11:
+  %__s0 = %__s1
+ L9:
+  this.labelText = %__s0
+  # 84: double unit = 0.125;
+  %unit = 0.125:double
+  # 85: dsel = idx > 2 ? unit : 0.25;
+  ifnot (gt.bool idx 2:int) goto L12
+  %__t3 = %unit
+  goto L13
+ L12:
+  %__t3 = 0.25:double
+ L13:
+  this.dsel = %__t3
+  # 86: halfOrZero = idx > 2 ? Half(idx) : 0;
+  ifnot (gt.bool idx 2:int) goto L14
+  %__t4 = call Main.Half(this; idx)
+  goto L15
+ L14:
+  %__t4 = 0:int
+ L15:
+  this.halfOrZero = %__t4
+  # 87: delay = idx > 2 ? 2s : 500ms;
+  ifnot (gt.bool idx 2:int) goto L16
+  %__t5 = 2000:time
+  goto L17
+ L16:
+  %__t5 = 500:time
+ L17:
+  this.delay = %__t5
+  # 89: slotIdx = idx;
+  this.slotIdx = idx
+  # 90: order[slotIdx] = Bump();
+  %__t6 = &this.order[(sub.int this.slotIdx 1:int)]
+  *%__t6 = call Main.Bump(this)
+  # 91: pure[idx] = scores[idx] + 1;
+  this.pure[(sub.int idx 1:int)] = (add.int this.scores[(sub.int idx 1:int)] 1:int)
+
+method Main.Bump() : int
+  # 96: slotIdx = slotIdx + 1;
+  this.slotIdx = (add.int this.slotIdx 1:int)
+  # 97: return 70;
+  return 70:int
+
+method Main.Half(int v) : int
+  # 102: calls = calls + 1;
+  this.calls = (add.int this.calls 1:int)
+  # 103: return v / 2;
+  return (div.int param:v 2:int)

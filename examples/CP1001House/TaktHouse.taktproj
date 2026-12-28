@@ -1,0 +1,8 @@
+{
+  "name": "TaktHouse",
+  "target": "L",
+  "sources": ["TaktHouse.takt"],
+  "homeAssistant": { "controllerId": "takt_house", "name": "Takt house (CP-1001)" },
+  "web": "web",
+  "output": "out"
+}

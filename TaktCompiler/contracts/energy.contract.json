@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.energy",
+  "attribute": "Energy",
+  "haDomain": "sensor",
+  "name": "Energie",
+  "deviceClass": "energy",
+  "properties": {
+    "Value": {
+      "type": "number",
+      "unit": "kWh"
+    }
+  }
+}

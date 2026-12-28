@@ -1,0 +1,21 @@
+// Compile probe of block 5 (uncalled code): a library (no program) whose free functions nobody calls, so that no
+// function is left in the output. Only compiled.
+namespace Probe
+{
+    int Twice(int value) { return value * 2; }
+    int Limit(int value, int high) { if (value > high) return high; return value; }
+}
+
+[IecExport]
+type PulseCounter
+{
+    in bool pulse;
+    out int count;
+    bool last;
+
+    void Takt()
+    {
+        if (pulse && !last) { count = count + 1; }
+        last = pulse;
+    }
+}

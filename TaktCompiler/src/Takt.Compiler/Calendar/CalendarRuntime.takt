@@ -1,0 +1,31 @@
+// Calendar values composed from numbers (D-081): date(y, m, d), tod(h, m, s[, ms]) and dt(y, m, d, h, m, s[, ms]) with
+// arguments known only at run time. The compiler adds this file to a program which writes such a call. A part out of its
+// range gives the zero value (1970-01-01, 00:00), never a run-time error. Valid dates are 0001-01-01 .. 9999-12-31.
+
+date taktCalendarDate(int year, int month, int day)
+{
+    if ((uint)(year - 1) > 9998 || (uint)(month - 1) > 11) return @1970-01-01;
+    // 31 and 30 days alternate and the pattern restarts in August.
+    int length = 30 + (month + month / 8) % 2;
+    if (month == 2) length = (year & 3) == 0 && (year % 100 != 0 || year % 400 == 0) ? 29 : 28;
+    if ((uint)(day - 1) >= (uint)length) return @1970-01-01;
+    int fromMarch = (month + 9) % 12;          // 0 = March, 11 = February of the following year
+    int years = year - fromMarch / 10;
+    int days = years * 365 + years / 4 - years / 100 + years / 400 + (153 * fromMarch + 2) / 5 + day - 719469;
+    return (date)((double)days * 86400.0);      // compiler-private cast of LREAL seconds already at midnight
+}
+
+tod taktCalendarTod(int hour, int minute, int second, int millisecond)
+{
+    if ((uint)hour > 23 || (uint)minute > 59 || (uint)second > 59 || (uint)millisecond > 999) return @00:00;
+    return (tod)(((hour * 60 + minute) * 60 + second) * 1000 + millisecond);
+}
+
+dt taktCalendarDt(int year, int month, int day, int hour, int minute, int second, int millisecond)
+{
+    if ((uint)hour > 23 || (uint)minute > 59 || (uint)second > 59 || (uint)millisecond > 999) return @1970-01-01T00:00;
+    date at = taktCalendarDate(year, month, day);
+    // the zero date is also a valid one: only its own parts may keep the time of day
+    if (at == @1970-01-01 && (year != 1970 || month != 1 || day != 1)) return @1970-01-01T00:00;
+    return at + (time)(((hour * 60 + minute) * 60 + second) * 1000 + millisecond);
+}

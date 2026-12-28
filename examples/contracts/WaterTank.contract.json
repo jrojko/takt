@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "house.water_tank",
+  "attribute": "WaterTank",
+  "name": "Tank",
+  "properties": {
+    "Level": { "type": "number", "unit": "%", "min": 0, "max": 100 },
+    "Volume": { "type": "number", "unit": "l", "min": 0, "required": false }
+  },
+  "commands": {
+    "StartFilling": { "required": false },
+    "StopFilling": { "required": false }
+  }
+}

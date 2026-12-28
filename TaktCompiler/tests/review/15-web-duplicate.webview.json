@@ -1,0 +1,20 @@
+{
+  "name": "web",
+  "command": "web_cmd",
+  "groups": [
+    {
+      "name": "devices",
+      "kind": "commands",
+      "commandBase": 4096,
+      "commandMember": "command",
+      "items": [{ "symbol": "Audit.alpha" }]
+    },
+    {
+      "name": "devices",
+      "kind": "commands",
+      "commandBase": 4096,
+      "commandMember": "command",
+      "items": [{ "symbol": "Audit.beta" }]
+    }
+  ]
+}

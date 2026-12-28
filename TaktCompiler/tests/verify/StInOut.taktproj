@@ -1,0 +1,6 @@
+{
+  "name": "StInOut",
+  "target": "F2",
+  "sources": ["StInOut.takt"],
+  "iecSources": ["StInOut_user.st"]
+}

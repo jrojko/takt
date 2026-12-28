@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "revision": "1",
+  "controller_id": "example_house",
+  "name": "Ukázkový dům",
+  "entities": [
+    {
+      "id": "outdoor_temperature",
+      "name": "Venkovní teplota",
+      "platform": "sensor",
+      "symbol": "outdoorTemperature",
+      "unit": "°C",
+      "device_class": "temperature",
+      "state_class": "measurement"
+    },
+    {
+      "id": "door_open",
+      "name": "Vchodové dveře",
+      "platform": "binary_sensor",
+      "symbol": "doorOpen",
+      "device_class": "door"
+    },
+    {
+      "id": "light_living",
+      "name": "Obývací pokoj",
+      "platform": "light",
+      "symbol": "lightLiving",
+      "command_symbol": "lightLiving"
+    },
+    {
+      "id": "irrigation_enabled",
+      "name": "Závlaha povolena",
+      "platform": "switch",
+      "symbol": "irrigationEnabled",
+      "command_symbol": "irrigationEnabled"
+    },
+    {
+      "id": "all_off",
+      "name": "Zhasnout vše",
+      "platform": "button",
+      "symbol": "allOff",
+      "command_symbol": "allOff"
+    }
+  ]
+}

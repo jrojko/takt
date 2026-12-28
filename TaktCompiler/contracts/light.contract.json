@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.light",
+  "attribute": "Light",
+  "haDomain": "light",
+  "name": "Světlo",
+  "properties": {
+    "IsOn": {
+      "type": "bool"
+    },
+    "Brightness": {
+      "type": "integer",
+      "min": 1,
+      "max": 255,
+      "required": false
+    },
+    "ColorTempKelvin": {
+      "type": "integer",
+      "unit": "K",
+      "min": 1,
+      "required": false
+    },
+    "MinColorTempKelvin": {
+      "type": "integer",
+      "unit": "K",
+      "min": 1,
+      "required": false
+    },
+    "MaxColorTempKelvin": {
+      "type": "integer",
+      "unit": "K",
+      "min": 1,
+      "required": false
+    },
+    "Red": {
+      "type": "integer",
+      "min": 0,
+      "max": 255,
+      "required": false
+    },
+    "Green": {
+      "type": "integer",
+      "min": 0,
+      "max": 255,
+      "required": false
+    },
+    "Blue": {
+      "type": "integer",
+      "min": 0,
+      "max": 255,
+      "required": false
+    },
+    "ColorMode": {
+      "type": "enum",
+      "required": false,
+      "options": {
+        "Rgb": "rgb",
+        "ColorTemp": "color_temp"
+      }
+    }
+  },
+  "commands": {
+    "TurnOn": {
+      "write": {
+        "property": "IsOn",
+        "value": true
+      }
+    },
+    "TurnOff": {
+      "write": {
+        "property": "IsOn",
+        "value": false
+      }
+    },
+    "SetBrightness": {
+      "required": false,
+      "parameters": [
+        {
+          "name": "level",
+          "type": "integer",
+          "min": 1,
+          "max": 255
+        }
+      ],
+      "write": {
+        "property": "Brightness",
+        "parameter": "level"
+      }
+    },
+    "SetColorTempKelvin": {
+      "required": false,
+      "parameters": [
+        {
+          "name": "kelvin",
+          "type": "integer",
+          "unit": "K",
+          "min": 1
+        }
+      ],
+      "write": {
+        "property": "ColorTempKelvin",
+        "parameter": "kelvin"
+      }
+    },
+    "SetRgb": {
+      "required": false,
+      "parameters": [
+        {
+          "name": "red",
+          "type": "integer",
+          "min": 0,
+          "max": 255
+        },
+        {
+          "name": "green",
+          "type": "integer",
+          "min": 0,
+          "max": 255
+        },
+        {
+          "name": "blue",
+          "type": "integer",
+          "min": 0,
+          "max": 255
+        }
+      ]
+    }
+  },
+  "features": {
+    "brightness": {
+      "members": [
+        "Brightness",
+        "SetBrightness"
+      ]
+    },
+    "colorTemperature": {
+      "members": [
+        "ColorTempKelvin",
+        "SetColorTempKelvin"
+      ],
+      "requires": [
+        "Brightness",
+        "SetBrightness"
+      ]
+    },
+    "rgb": {
+      "members": [
+        "Red",
+        "Green",
+        "Blue",
+        "SetRgb"
+      ],
+      "requires": [
+        "Brightness",
+        "SetBrightness"
+      ]
+    }
+  }
+}

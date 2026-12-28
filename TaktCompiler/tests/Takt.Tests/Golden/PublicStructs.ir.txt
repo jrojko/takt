@@ -1,0 +1,263 @@
+module PublicStructs
+root Main entry Main.Takt init Main.<init>
+
+global int mode
+global int idx
+global byte padOdd
+global struct Panelled mirror2
+global int sumByValue
+global struct Blind[3] keep
+global int sumUp
+global int cmdSeen
+global int copyCheck
+global int firstSecret
+global byte posRead
+global ref byte[3] <pub_blind_a_cmd>
+global ref byte[3] <pub_blind_a_sp>
+global ref bool[4] <pub_lamps>
+
+public bool status.ok [Public]
+public int status.counter [Public]
+public byte status.first.cmd [Public]
+public byte status.first.sp [Public]
+public byte status.first.pos [PublicOut]
+public bool status.first.up [PublicOut]
+public int status.first.secret
+public string[8] status.first.label [Public]
+public int status.history[0] [Public]
+public int status.history[1] [Public]
+public int status.history[2] [Public]
+public byte blind_a.cmd [Public]
+public byte blind_a.sp [Public]
+public byte blind_a.pos [PublicOut]
+public bool blind_a.up [PublicOut]
+public int blind_a.secret
+public string[8] blind_a.label [Public]
+public byte blind_b.cmd [Public]
+public byte blind_b.sp [Public]
+public byte blind_b.pos [PublicOut]
+public bool blind_b.up [PublicOut]
+public int blind_b.secret
+public string[8] blind_b.label [Public]
+public byte blind_c.cmd [Public]
+public byte blind_c.sp [Public]
+public byte blind_c.pos [PublicOut]
+public bool blind_c.up [PublicOut]
+public int blind_c.secret
+public string[8] blind_c.label [Public]
+public bool lamps[0] [Public]
+public bool lamps[1] [Public]
+public bool lamps[2] [Public]
+public bool lamps[3] [Public]
+public float temperature [PublicOut]
+public float gauge.level [PublicOut]
+public int gauge.count [PublicOut]
+public bool zones.None [Public]
+public bool zones.Hall [Public]
+public bool zones.Kitchen [Public]
+public bool zones.Garden [Public]
+public byte pan.cmd [Public]
+public byte pan.outv [Public]
+public bool pan.flag [Public]
+public int pan.n [Public]
+public string[6] pan.txt [Public]
+public short pan.s16 [Public]
+public bool pan.flag2 [Public]
+public byte q0.cmd [Public]
+public byte q0.outv [Public]
+public bool q0.flag [Public]
+public int q0.n [Public]
+public string[6] q0.txt [Public]
+public short q0.s16 [Public]
+public bool q0.flag2 [Public]
+public byte q1.cmd [Public]
+public byte q1.outv [Public]
+public bool q1.flag [Public]
+public int q1.n [Public]
+public string[6] q1.txt [Public]
+public short q1.s16 [Public]
+public bool q1.flag2 [Public]
+public byte qa[0].cmd [Public]
+public byte qa[0].outv [Public]
+public bool qa[0].flag [Public]
+public int qa[0].n [Public]
+public string[6] qa[0].txt [Public]
+public short qa[0].s16 [Public]
+public bool qa[0].flag2 [Public]
+public byte qa[1].cmd [Public]
+public byte qa[1].outv [Public]
+public bool qa[1].flag [Public]
+public int qa[1].n [Public]
+public string[6] qa[1].txt [Public]
+public short qa[1].s16 [Public]
+public bool qa[1].flag2 [Public]
+
+data struct Blind
+  byte cmd
+  byte sp
+  byte pos
+  bool up
+  int secret
+  string[8] label
+
+data struct Status
+  bool ok
+  int counter
+  struct Blind first
+  int[3] history
+
+data struct Gauge
+  float level
+  int count
+
+data struct Panelled
+  byte cmd
+  byte outv
+  bool flag
+  int n
+  string[6] txt
+  short s16
+  bool flag2
+
+struct PanelWork
+  ref struct Panelled p
+  int ticks
+
+struct Main
+  int cycles
+  PanelWork w0
+  PanelWork w1
+  PanelWork w2
+
+method PanelWork.Takt() : void
+  # 64: p.outv = (byte)(p.cmd + 1);
+  *this.p.outv = byte((add.byte *this.p.cmd 1:byte))
+  # 65: p.flag = p.cmd > 3;
+  *this.p.flag = (gt.bool *this.p.cmd 3:byte)
+  # 66: p.flag2 = !p.flag;
+  *this.p.flag2 = (not *this.p.flag)
+  # 67: p.txt = "ref";
+  *this.p.txt = "ref":string[3]
+  # 68: p.s16 = (short)(-(int)p.cmd);
+  *this.p.s16 = short((negate int(*this.p.cmd)))
+  # 69: ticks = ticks + 1;
+  this.ticks = (add.int this.ticks 1:int)
+
+function Bump(ref struct Panelled x) : void
+  # 73: void Bump(ref Panelled x) { x.n = x.n + 1000; }
+  *param:x.n = (add.int *param:x.n 1000:int)
+
+function SumOf(struct Panelled x) : int
+  # 79: int SumOf(Panelled x) { return x.n + (int)x.cmd + (int)x.s16; }
+  return (add.int (add.int param:x.n int(param:x.cmd)) int(param:x.s16))
+
+init Main.<init>() : void
+  public:temperature = 21.5:float
+  <pub_blind_a_cmd>[0:int] = &public:blind_a.cmd
+  <pub_blind_a_cmd>[1:int] = &public:blind_b.cmd
+  <pub_blind_a_cmd>[2:int] = &public:blind_c.cmd
+  <pub_blind_a_sp>[0:int] = &public:blind_a.sp
+  <pub_blind_a_sp>[1:int] = &public:blind_b.sp
+  <pub_blind_a_sp>[2:int] = &public:blind_c.sp
+  <pub_lamps>[0:int] = &public:lamps[0]
+  <pub_lamps>[1:int] = &public:lamps[1]
+  <pub_lamps>[2:int] = &public:lamps[2]
+  <pub_lamps>[3:int] = &public:lamps[3]
+  public:status.first.label = "none":string[4]
+  public:blind_a.label = "none":string[4]
+  public:blind_b.label = "none":string[4]
+  public:blind_c.label = "none":string[4]
+  keep[0:int].label = "none":string[4]
+  keep[1:int].label = "none":string[4]
+  keep[2:int].label = "none":string[4]
+  this.w0.p = &public:pan
+  this.w1.p = &public:q1
+  this.w2.p = &public:qa[1]
+
+method Main.Takt() : void
+  local int __t0
+  local int i
+  # 97: cycles = cycles + 1;
+  this.cycles = (add.int this.cycles 1:int)
+  # 98: status.counter = status.counter + 1;
+  public:status.counter = (add.int public:status.counter 1:int)
+  # 99: status.ok = mode != 9;
+  public:status.ok = (ne.bool mode 9:int)
+  # 100: status.history[1] = cycles;
+  public:status.history[1] = this.cycles
+  # 103: blinds[0].pos = 10;
+  public:blind_a.pos = 10:byte
+  # 104: blinds[1].pos = (byte)(blinds[1].cmd + 1);
+  public:blind_b.pos = byte((add.byte public:blind_b.cmd 1:byte))
+  # 105: blinds[2].up = blinds[2].cmd == 1;
+  public:blind_c.up = (eq.bool public:blind_c.cmd 1:byte)
+  # 106: blinds[2].secret = 77;
+  public:blind_c.secret = 77:int
+  # 109: cmdSeen = blinds[idx].cmd;
+  cmdSeen = (int)(*<pub_blind_a_cmd>[idx])
+  # 110: blinds[idx].sp = (byte)(cmdSeen + 100);
+  *<pub_blind_a_sp>[idx] = byte((add.int cmdSeen 100:int))
+  # 111: lamps[idx] = mode == 1;
+  *<pub_lamps>[idx] = (eq.bool mode 1:int)
+  # 114: keep[0] = blinds[2];
+  keep[0:int] = public:blind_c
+  # 115: keep[1].cmd = 5;
+  keep[1:int].cmd = 5:byte
+  # 116: blinds[1].secret = keep[0].secret > 0 ? 1 : 0;
+  ifnot (gt.bool keep[0:int].secret 0:int) goto L0
+  %__t0 = 1:int
+  goto L1
+ L0:
+  %__t0 = 0:int
+ L1:
+  public:blind_b.secret = %__t0
+  # 117: status.first = keep[1];
+  public:status.first = keep[1:int]
+  # 118: firstSecret = status.first.secret;
+  firstSecret = public:status.first.secret
+  # 119: copyCheck = keep[0].secret;
+  copyCheck = keep[0:int].secret
+  # 120: posRead = status.first.pos;
+  posRead = public:status.first.pos
+  # 122: w0.Takt();
+  call PanelWork.Takt(this.w0)
+  # 123: w1.Takt();
+  call PanelWork.Takt(this.w1)
+  # 124: w2.Takt();
+  call PanelWork.Takt(this.w2)
+  # 125: mirror2 = pan;                          // block copy from a published struct to a global
+  mirror2 = public:pan
+  # 126: qs[0] = mirror2;                        // and back into a published one
+  public:q0 = mirror2
+  # 127: sumByValue = SumOf(pan);                // by value: block copy into the parameter block
+  sumByValue = call SumOf(public:pan)
+  # 128: if (mode == 3) { Bump(ref pan); Bump(ref qs[1]); Bump(ref qa[1]); mode = 4; }
+  ifnot (eq.bool mode 3:int) goto L2
+  call Bump(&public:pan)
+  call Bump(&public:q1)
+  call Bump(&public:qa[1])
+  mode = 4:int
+ L2:
+  # 130: temperature = temperature + 0.5;
+  public:temperature = (add.float public:temperature 0.5:float)
+  # 131: gauge.level = temperature;
+  public:gauge.level = public:temperature
+  # 132: gauge.count = cycles;
+  public:gauge.count = this.cycles
+  # 133: zoneLit[(int)Zone.Kitchen] = mode == 2;
+  public:zones.Kitchen = (eq.bool mode 2:int)
+  # 134: zoneLit[(int)Zone.Garden] = zoneLit[(int)Zone.Kitchen];
+  public:zones.Garden = public:zones.Kitchen
+  # 135: sumUp = 0;
+  sumUp = 0:int
+  # 136: for (int i = 0; i < 4; i = i + 1) { if (lamps[i]) sumUp = sumUp + 1; }
+  %i = 0:int
+ L3:
+  ifnot (lt.bool %i 4:int) goto L5
+  ifnot *<pub_lamps>[%i] goto L6
+  sumUp = (add.int sumUp 1:int)
+ L6:
+ L4:
+  %i = (add.int %i 1:int)
+  goto L3
+ L5:

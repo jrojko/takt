@@ -1,0 +1,293 @@
+module CalendarParts
+root Cp entry Cp.Takt
+
+global int year
+global int month
+global int day
+global int hour
+global int minute
+global int second
+global int milli
+global bool sweep
+
+struct Cp
+  date dateSec
+  int todMs
+  int tod3Ms
+  dateandtime dtSec
+  date msDate
+  dateandtime msStamp
+  int msClock
+  bool msIsLiteral
+  bool stormValid
+  date nestedSec
+  bool ordered
+  bool constOk
+  int sweepDay
+  int sweepErrors
+  int cycles
+
+method Cp.Sweep() : void
+  local int i
+  local date at
+  local int y
+  local int __t0
+  local int __t1
+  local int __t2
+  local int __t3
+  local int __t4
+  local int __t5
+  local int m
+  local int __t6
+  local int __t7
+  local int __t8
+  local int __t9
+  local int __t10
+  local int __t11
+  local int d
+  local int __t12
+  local int __t13
+  local int __t14
+  local int __t15
+  local int __t16
+  local int __t17
+  local date __t18
+  local bool __t19
+  local int __t20
+  local int __t21
+  local int __t22
+  local int __t23
+  local int __t24
+  local int __t25
+  local date __t26
+  # 33: for (int i = 0; i < 100 && sweepDay <= 49709; i = i + 1)
+  %i = 0:int
+ L0:
+  ifnot (and.bool (lt.bool %i 100:int) (le.bool this.sweepDay 49709:int)) goto L2
+  # 35: date at = (date)((uint)sweepDay * 86400);
+  %at = date((mul.uint uint(this.sweepDay) 86400:uint))
+  # 36: int y = at.Year;
+  %__t0 = (add.int int((floordouble (div.double (double)(%at) 86400:double))) 719468:int)
+  %__t1 = (div.int %__t0 146097:int)
+  %__t2 = (sub.int %__t0 (mul.int %__t1 146097:int))
+  %__t3 = (div.int (sub.int (add.int (sub.int %__t2 (div.int %__t2 1460:int)) (div.int %__t2 36524:int)) (div.int %__t2 146096:int)) 365:int)
+  %__t4 = (sub.int %__t2 (sub.int (add.int (mul.int %__t3 365:int) (div.int %__t3 4:int)) (div.int %__t3 100:int)))
+  %__t5 = (div.int (add.int (mul.int %__t4 5:int) 2:int) 153:int)
+  %y = (add.int (add.int %__t3 (mul.int %__t1 400:int)) (div.int %__t5 10:int))
+  # 37: int m = at.Month;
+  %__t6 = (add.int int((floordouble (div.double (double)(%at) 86400:double))) 719468:int)
+  %__t7 = (div.int %__t6 146097:int)
+  %__t8 = (sub.int %__t6 (mul.int %__t7 146097:int))
+  %__t9 = (div.int (sub.int (add.int (sub.int %__t8 (div.int %__t8 1460:int)) (div.int %__t8 36524:int)) (div.int %__t8 146096:int)) 365:int)
+  %__t10 = (sub.int %__t8 (sub.int (add.int (mul.int %__t9 365:int) (div.int %__t9 4:int)) (div.int %__t9 100:int)))
+  %__t11 = (div.int (add.int (mul.int %__t10 5:int) 2:int) 153:int)
+  %m = (add.int (rem.int (add.int %__t11 2:int) 12:int) 1:int)
+  # 38: int d = at.Day;
+  %__t12 = (add.int int((floordouble (div.double (double)(%at) 86400:double))) 719468:int)
+  %__t13 = (div.int %__t12 146097:int)
+  %__t14 = (sub.int %__t12 (mul.int %__t13 146097:int))
+  %__t15 = (div.int (sub.int (add.int (sub.int %__t14 (div.int %__t14 1460:int)) (div.int %__t14 36524:int)) (div.int %__t14 146096:int)) 365:int)
+  %__t16 = (sub.int %__t14 (sub.int (add.int (mul.int %__t15 365:int) (div.int %__t15 4:int)) (div.int %__t15 100:int)))
+  %__t17 = (div.int (add.int (mul.int %__t16 5:int) 2:int) 153:int)
+  %d = (add.int (sub.int %__t16 (div.int (add.int (mul.int %__t17 153:int) 2:int) 5:int)) 1:int)
+  # 39: if (date(y, m, d) != at) sweepErrors = sweepErrors + 1;
+  %__t18 = call taktCalendarDate(%y, %m, %d)
+  ifnot (ne.bool %__t18 %at) goto L3
+  this.sweepErrors = (add.int this.sweepErrors 1:int)
+ L3:
+  # 41: if (((date)((uint)(sweepDay + 1) * 86400)).Day == 1 && date(y, m, d + 1) != @1970-01-01) sweepErrors = sweepErrors + 1;
+  %__t20 = (add.int int((floordouble (div.double (double)(date((mul.uint uint((add.int this.sweepDay 1:int)) 86400:uint))) 86400:double))) 719468:int)
+  %__t21 = (div.int %__t20 146097:int)
+  %__t22 = (sub.int %__t20 (mul.int %__t21 146097:int))
+  %__t23 = (div.int (sub.int (add.int (sub.int %__t22 (div.int %__t22 1460:int)) (div.int %__t22 36524:int)) (div.int %__t22 146096:int)) 365:int)
+  %__t24 = (sub.int %__t22 (sub.int (add.int (mul.int %__t23 365:int) (div.int %__t23 4:int)) (div.int %__t23 100:int)))
+  %__t25 = (div.int (add.int (mul.int %__t24 5:int) 2:int) 153:int)
+  %__t19 = (eq.bool (add.int (sub.int %__t24 (div.int (add.int (mul.int %__t25 153:int) 2:int) 5:int)) 1:int) 1:int)
+  ifnot %__t19 goto L5
+  %__t26 = call taktCalendarDate(%y, %m, (add.int %d 1:int))
+  %__t19 = (ne.bool %__t26 0:date)
+ L5:
+  ifnot %__t19 goto L4
+  this.sweepErrors = (add.int this.sweepErrors 1:int)
+ L4:
+  # 42: sweepDay = sweepDay + 1;
+  this.sweepDay = (add.int this.sweepDay 1:int)
+ L1:
+  # 33: for (int i = 0; i < 100 && sweepDay <= 49709; i = i + 1)
+  %i = (add.int %i 1:int)
+  goto L0
+ L2:
+
+method Cp.Takt() : void
+  local timeofday __t0
+  local timeofday __t1
+  local dateandtime precise
+  local date __t2
+  local date __t3
+  local int __t4
+  local int __t5
+  local int __t6
+  local int __t7
+  local int __t8
+  local int __t9
+  local date __t10
+  local int __t11
+  local int __t12
+  local int __t13
+  local int __t14
+  local int __t15
+  local int __t16
+  local int __t17
+  local date __t18
+  local int __t19
+  local int __t20
+  local int __t21
+  local int __t22
+  local int __t23
+  local int __t24
+  local int __t25
+  local date __t26
+  local date __t27
+  # 48: cycles = cycles + 1;
+  this.cycles = (add.int this.cycles 1:int)
+  # 49: dateSec = date(year, month, day);
+  this.dateSec = call taktCalendarDate(year, month, day)
+  # 50: todMs = (int)(tod(hour, minute, second, milli));
+  %__t0 = call taktCalendarTod(hour, minute, second, milli)
+  this.todMs = int(%__t0)
+  # 51: tod3Ms = (int)(tod(hour, minute, second));
+  %__t1 = call taktCalendarTod(hour, minute, second, 0:int)
+  this.tod3Ms = int(%__t1)
+  # 52: dtSec = dt(year, month, day, hour, minute, second);
+  this.dtSec = call taktCalendarDt(year, month, day, hour, minute, second, 0:int)
+  # 53: dt precise = dt(year, month, day, hour, minute, second, milli);
+  %precise = call taktCalendarDt(year, month, day, hour, minute, second, milli)
+  # 54: msDate = precise.Date;
+  this.msDate = date(%precise)
+  # 55: msStamp = precise;
+  this.msStamp = %precise
+  # 56: msClock = (int)precise.TimeOfDay;
+  this.msClock = int((timeofday)((rem.int (add.int (int)(timeofday(%precise)) 86400000:int) 86400000:int)))
+  # 57: msIsLiteral = precise == @2024-02-29T12:34:56.789;
+  this.msIsLiteral = (eq.bool %precise 1709210096.789:dateandtime)
+  # 58: stormValid = date(year, month, day) > @1992-02-24;
+  %__t2 = call taktCalendarDate(year, month, day)
+  this.stormValid = (gt.bool %__t2 698889600:date)
+  # 59: nestedSec = date(date(year, 1, 1).Year, date(2000, month, 1).Month, date(year, month, day).Day);
+  %__t3 = call taktCalendarDate(year, 1:int, 1:int)
+  %__t4 = (add.int int((floordouble (div.double (double)(%__t3) 86400:double))) 719468:int)
+  %__t5 = (div.int %__t4 146097:int)
+  %__t6 = (sub.int %__t4 (mul.int %__t5 146097:int))
+  %__t7 = (div.int (sub.int (add.int (sub.int %__t6 (div.int %__t6 1460:int)) (div.int %__t6 36524:int)) (div.int %__t6 146096:int)) 365:int)
+  %__t8 = (sub.int %__t6 (sub.int (add.int (mul.int %__t7 365:int) (div.int %__t7 4:int)) (div.int %__t7 100:int)))
+  %__t9 = (div.int (add.int (mul.int %__t8 5:int) 2:int) 153:int)
+  %__t17 = (add.int (add.int %__t7 (mul.int %__t5 400:int)) (div.int %__t9 10:int))
+  %__t10 = call taktCalendarDate(2000:int, month, 1:int)
+  %__t11 = (add.int int((floordouble (div.double (double)(%__t10) 86400:double))) 719468:int)
+  %__t12 = (div.int %__t11 146097:int)
+  %__t13 = (sub.int %__t11 (mul.int %__t12 146097:int))
+  %__t14 = (div.int (sub.int (add.int (sub.int %__t13 (div.int %__t13 1460:int)) (div.int %__t13 36524:int)) (div.int %__t13 146096:int)) 365:int)
+  %__t15 = (sub.int %__t13 (sub.int (add.int (mul.int %__t14 365:int) (div.int %__t14 4:int)) (div.int %__t14 100:int)))
+  %__t16 = (div.int (add.int (mul.int %__t15 5:int) 2:int) 153:int)
+  %__t25 = (add.int (rem.int (add.int %__t16 2:int) 12:int) 1:int)
+  %__t18 = call taktCalendarDate(year, month, day)
+  %__t19 = (add.int int((floordouble (div.double (double)(%__t18) 86400:double))) 719468:int)
+  %__t20 = (div.int %__t19 146097:int)
+  %__t21 = (sub.int %__t19 (mul.int %__t20 146097:int))
+  %__t22 = (div.int (sub.int (add.int (sub.int %__t21 (div.int %__t21 1460:int)) (div.int %__t21 36524:int)) (div.int %__t21 146096:int)) 365:int)
+  %__t23 = (sub.int %__t21 (sub.int (add.int (mul.int %__t22 365:int) (div.int %__t22 4:int)) (div.int %__t22 100:int)))
+  %__t24 = (div.int (add.int (mul.int %__t23 5:int) 2:int) 153:int)
+  this.nestedSec = call taktCalendarDate(%__t17, %__t25, (add.int (sub.int %__t23 (div.int (add.int (mul.int %__t24 153:int) 2:int) 5:int)) 1:int))
+  # 60: ordered = date(year, month, day) >= date(year, month, 1);
+  %__t26 = call taktCalendarDate(year, month, day)
+  %__t27 = call taktCalendarDate(year, month, 1:int)
+  this.ordered = (ge.bool %__t26 %__t27)
+  # 61: constOk = date(2024, 2, 29) == @2024-02-29 && date(2106, 2, 6) == @2106-02-06 && tod(23, 59, 59, 999) == @23:59:59.999
+  this.constOk = true:bool
+  # 63: if (year == 1) constOk = constOk && dateSec == @0001-01-01 && precise == @0001-01-01T12:34:56.789;
+  ifnot (eq.bool year 1:int) goto L0
+  this.constOk = (and.bool (and.bool this.constOk (eq.bool this.dateSec -62135596800:date)) (eq.bool %precise -62135551503.211:dateandtime))
+ L0:
+  # 64: if (year == 9999) constOk = constOk && dateSec == @9999-12-31 && precise == @9999-12-31T23:59:59.999;
+  ifnot (eq.bool year 9999:int) goto L1
+  this.constOk = (and.bool (and.bool this.constOk (eq.bool this.dateSec 253402214400:date)) (eq.bool %precise 253402300799.999:dateandtime))
+ L1:
+  # 65: if (sweep)
+  ifnot sweep goto L2
+  # 67: Sweep();
+  call Cp.Sweep(this)
+  goto L3
+ L2:
+  # 71: sweepDay = 0;
+  this.sweepDay = 0:int
+  # 72: sweepErrors = 0;
+  this.sweepErrors = 0:int
+ L3:
+
+function taktCalendarDate(int year, int month, int day) : date
+  local int length
+  local int __t0
+  local bool __t1
+  local bool __t2
+  local int fromMarch
+  local int years
+  local int days
+  # 7: if ((uint)(year - 1) > 9998 || (uint)(month - 1) > 11) return @1970-01-01;
+  ifnot (or.bool (gt.bool uint((sub.int param:year 1:int)) 9998:uint) (gt.bool uint((sub.int param:month 1:int)) 11:uint)) goto L0
+  return 0:date
+ L0:
+  # 9: int length = 30 + (month + month / 8) % 2;
+  %length = (add.int 30:int (rem.int (add.int param:month (div.int param:month 8:int)) 2:int))
+  # 10: if (month == 2) length = (year & 3) == 0 && (year % 100 != 0 || year % 400 == 0) ? 29 : 28;
+  ifnot (eq.bool param:month 2:int) goto L1
+  %__t1 = (eq.bool (and.int param:year 3:int) 0:int)
+  ifnot %__t1 goto L4
+  %__t2 = (ne.bool (rem.int param:year 100:int) 0:int)
+  ifnot (not %__t2) goto L5
+  %__t2 = (eq.bool (rem.int param:year 400:int) 0:int)
+ L5:
+  %__t1 = %__t2
+ L4:
+  ifnot %__t1 goto L2
+  %__t0 = 29:int
+  goto L3
+ L2:
+  %__t0 = 28:int
+ L3:
+  %length = %__t0
+ L1:
+  # 11: if ((uint)(day - 1) >= (uint)length) return @1970-01-01;
+  ifnot (ge.bool uint((sub.int param:day 1:int)) uint(%length)) goto L6
+  return 0:date
+ L6:
+  # 12: int fromMarch = (month + 9) % 12;          // 0 = March, 11 = February of the following year
+  %fromMarch = (rem.int (add.int param:month 9:int) 12:int)
+  # 13: int years = year - fromMarch / 10;
+  %years = (sub.int param:year (div.int %fromMarch 10:int))
+  # 14: int days = years * 365 + years / 4 - years / 100 + years / 400 + (153 * fromMarch + 2) / 5 + day - 719469;
+  %days = (sub.int (add.int (add.int (add.int (sub.int (add.int (mul.int %years 365:int) (div.int %years 4:int)) (div.int %years 100:int)) (div.int %years 400:int)) (div.int (add.int (mul.int 153:int %fromMarch) 2:int) 5:int)) param:day) 719469:int)
+  # 15: return (date)((double)days * 86400.0);      // compiler-private cast of LREAL seconds already at midnight
+  return (date)((mul.double double(%days) 86400:double))
+
+function taktCalendarTod(int hour, int minute, int second, int millisecond) : timeofday
+  # 20: if ((uint)hour > 23 || (uint)minute > 59 || (uint)second > 59 || (uint)millisecond > 999) return @00:00;
+  ifnot (or.bool (or.bool (or.bool (gt.bool uint(param:hour) 23:uint) (gt.bool uint(param:minute) 59:uint)) (gt.bool uint(param:second) 59:uint)) (gt.bool uint(param:millisecond) 999:uint)) goto L0
+  return 0:timeofday
+ L0:
+  # 21: return (tod)(((hour * 60 + minute) * 60 + second) * 1000 + millisecond);
+  return timeofday((add.int (mul.int (add.int (mul.int (add.int (mul.int param:hour 60:int) param:minute) 60:int) param:second) 1000:int) param:millisecond))
+
+function taktCalendarDt(int year, int month, int day, int hour, int minute, int second, int millisecond) : dateandtime
+  local date at
+  # 26: if ((uint)hour > 23 || (uint)minute > 59 || (uint)second > 59 || (uint)millisecond > 999) return @1970-01-01T00:00;
+  ifnot (or.bool (or.bool (or.bool (gt.bool uint(param:hour) 23:uint) (gt.bool uint(param:minute) 59:uint)) (gt.bool uint(param:second) 59:uint)) (gt.bool uint(param:millisecond) 999:uint)) goto L0
+  return 0:dateandtime
+ L0:
+  # 27: date at = taktCalendarDate(year, month, day);
+  %at = call taktCalendarDate(param:year, param:month, param:day)
+  # 29: if (at == @1970-01-01 && (year != 1970 || month != 1 || day != 1)) return @1970-01-01T00:00;
+  ifnot (and.bool (eq.bool %at 0:date) (or.bool (or.bool (ne.bool param:year 1970:int) (ne.bool param:month 1:int)) (ne.bool param:day 1:int))) goto L1
+  return 0:dateandtime
+ L1:
+  # 30: return at + (time)(((hour * 60 + minute) * 60 + second) * 1000 + millisecond);
+  return (dateandtime)((div.double (add.double (rounddouble (mul.double (double)(%at) 1000:double)) (double)(time((add.int (mul.int (add.int (mul.int (add.int (mul.int param:hour 60:int) param:minute) 60:int) param:second) 1000:int) param:millisecond)))) 1000:double))

@@ -1,0 +1,7 @@
+{
+  "name": "ProbeSharedFrame",
+  "target": "F2",
+  "sources": ["ProbeSharedFrame.takt"],
+  "iecSources": ["ProbeSharedFrame_user.st"],
+  "iecPrograms": ["prgUser"]
+}

@@ -1,0 +1,36 @@
+global string[48] src;
+global string[16] needle;
+program Probe
+{
+    string[12] literalBytes;
+    int taktLen;
+    int taktFind;
+    string[48] taktLeft;
+    string[48] taktRight;
+    string[48] taktMid;
+    string[48] taktInsert;
+    string[48] taktDelete;
+    string[48] taktReplace;
+    string[2] cut;
+    string upper;
+    string lower;
+    uint upperLen;
+    uint lowerLen;
+    void Takt()
+    {
+        literalBytes = utf8"AČ😀Z";
+        taktLen = src.Length;
+        taktFind = src.IndexOf(needle);
+        taktLeft = src.Left(2);
+        taktRight = src.Right(2);
+        taktMid = src.Substring(1, 2);
+        taktInsert = src.Insert(2, needle);
+        taktDelete = src.Remove(2, 1);
+        taktReplace = src.Replace(2, 1, needle);
+        cut = src;
+        upper = src;
+        lower = src;
+        upperLen = STRING_TO_UPPER(ref upper);
+        lowerLen = STRING_TO_LOWER(ref lower);
+    }
+}

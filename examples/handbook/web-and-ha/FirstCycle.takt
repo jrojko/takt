@@ -1,0 +1,14 @@
+global bool button;
+
+[Expose("lamp", Name = "Kitchen lamp"), Switch]
+global bool lamp;
+
+program
+{
+    [Cycle]
+    void Takt()
+    {
+        if (rising(button))
+            lamp = !lamp;
+    }
+}

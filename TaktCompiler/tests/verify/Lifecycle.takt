@@ -1,0 +1,109 @@
+// Runtime test (tests/Integration/test_lifecycle.py): program life cycle (R08), cycle phases (R09), firstCycle() (R10)
+// and the startup handler (R11). Here 'on startup', a [CycleStart] method and 'on cycleEnd'; the other forms are in
+// LifecycleAttributes. Order digits: 1 startup, 2 cycle start, 3 Takt(), 4 cycle end.
+global int Initial = 7;
+global bool Leave;                  // Takt() returns early
+
+global int Startups;        global int SawInitial;      global int SawField;        global int SawNested;
+global int SawReference;    global bool StartupBefore;  global bool StartupFirst;   global bool StartupFree;
+global bool StartupMethod;
+global int Order;           // the phases up to the end of the first cycle
+global int Starts;          global int Takts;           global int Ends;
+global int Violations;      // a phase out of order
+global int FirstInStart;    global int FirstInTakt;     global int FirstInEnd;
+global int FirstCalls;      global int FirstFree;       global int FirstInstances;
+global int FirstLater;      // firstCycle() true in a later cycle
+global int Returns;         global int Completed;
+global int SnapStarts;      global int SnapTakts;       global int SnapEnds;
+
+bool AtFirst() { return firstCycle(); }
+
+interface IBox
+{
+    int Add(int amount);
+}
+
+type Part : IBox
+{
+    int level = 21;
+
+    int Add(int amount) { level = level + amount; return level; }
+
+    bool First() { return firstCycle(); }
+}
+
+program Lifecycle
+{
+    int value = 3;
+    Part[2] parts;
+    ref IBox box = &parts[1];
+    int phase;
+
+    void Log(int digit) { if (Ends == 0) Order = Order * 10 + digit; }
+
+    on startup
+    {
+        Startups = Startups + 1;
+        SawInitial = Initial;
+        SawField = value;
+        SawNested = parts[1].level;
+        SawReference = box.Add(1);      // the reference is bound before the handler runs
+        StartupBefore = Starts == 0 && Takts == 0 && Ends == 0;
+        StartupFirst = firstCycle();
+        StartupFree = AtFirst();
+        StartupMethod = parts[0].First();
+        Log(1);
+    }
+
+    [CycleStart]
+    void Begin()
+    {
+        if (phase != 0 && phase != 4) Violations = Violations + 1;
+        phase = 2;
+        Starts = Starts + 1;
+        if (firstCycle()) FirstInStart = FirstInStart + 1;
+        Log(2);
+    }
+
+    void Work()
+    {
+        if (firstCycle()) FirstInTakt = FirstInTakt + 1;
+        if (firstCycle()) FirstCalls = FirstCalls + 1;
+        if (firstCycle()) FirstCalls = FirstCalls + 1;
+        if (AtFirst()) FirstFree = FirstFree + 1;
+        for (int i = 0; i < 2; i = i + 1)
+        {
+            if (parts[i].First()) FirstInstances = FirstInstances + 1;
+        }
+
+        if (firstCycle() && Takts != 1) FirstLater = FirstLater + 1;
+    }
+
+    void Takt()
+    {
+        if (phase != 2) Violations = Violations + 1;
+        phase = 3;
+        Takts = Takts + 1;
+        Log(3);
+        Work();
+        if (Leave)
+        {
+            Returns = Returns + 1;
+            return;
+        }
+
+        Completed = Completed + 1;
+    }
+
+    on cycleEnd
+    {
+        if (phase != 3) Violations = Violations + 1;
+        phase = 4;
+        if (firstCycle()) FirstInEnd = FirstInEnd + 1;
+        Log(4);
+        Ends = Ends + 1;
+        SnapStarts = Starts;
+        SnapTakts = Takts;
+        SnapEnds = Ends;
+    }
+}

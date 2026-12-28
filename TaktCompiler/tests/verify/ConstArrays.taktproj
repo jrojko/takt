@@ -1,0 +1,5 @@
+{
+  "name": "ConstArrays",
+  "target": "F2",
+  "sources": ["ConstArrays.takt"]
+}

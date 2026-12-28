@@ -1,0 +1,37 @@
+// I/O symbols from the IOConfigurator (tests/Integration/test_ioimport.py, D-037): the project reads
+// tests/Takt.Tests/TestData/ioconfig/IOConfigurator/config.xml; IoImport_config.st declares the same images and aliases
+// as the generated CONFIG.ST would. Inputs and outputs are used directly and through references (ports).
+
+type Light
+{
+    in bool button;
+    out bool relay;
+    bool state;
+    bool previous;
+
+    void Takt()
+    {
+        if (button && !previous) state = !state;
+        previous = button;
+        relay = state;
+    }
+}
+
+program IoImport
+{
+    Light office = { button = IO.Tlacitko, relay = IO.Svetlo };   // references into the input / output images
+    int cycles;
+    float temp;
+    byte stav;
+    short count;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        office.Takt();
+        IO.Rele = IO.Tlacitko;                  // direct: input -> output
+        temp = IO.Teplota;
+        stav = IO.SvetloStav;
+        count = IO.Ch1Count;
+    }
+}

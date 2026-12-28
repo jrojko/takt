@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.sensor.string",
+  "attribute": "Sensor",
+  "haDomain": "sensor",
+  "name": "Textový senzor",
+  "properties": {
+    "Value": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "PublicStrings",
+  "target": "F2",
+  "sources": ["PublicStrings.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"],
+  "homeAssistant": { "controllerId": "takt_publicstrings_test", "name": "Takt PublicStrings test" }
+}

@@ -1,0 +1,2 @@
+arrayEventSubscription = "on", arraySourcePath, [ groupIndex ], ".", Identifier, [ "(", [ eventParameters ], ")" ], statement ;
+groupIndex = "[", "int", Identifier, "]" ;

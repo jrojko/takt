@@ -1,0 +1,126 @@
+// Runtime test (tests/Integration/test_json.py): reading and serialization of JSON (J01-J10). The test writes a
+// document into gS, selects an operation with gKind and compares every result with a reference model. Every cycle the
+// targets first get sentinel values, so a read which fails must leave them. Runs on the Foxtrot 2 and Foxtrot 1
+// simulators and on a PLC.
+
+global string[255] gS;        // the document
+global int         gKind;     // 0–3 legacy; 4–6 UTF-8 parse, tryGet, deserialize
+
+enum Mode : byte { Off = 0, Auto = 2, Manual = 5 }
+[Flags] enum Bits : byte { A = 1, B = 2, C = 8 }
+
+struct Wind
+{
+    [JsonName("spd")] [JsonFormat("F2")] float speed;
+    string[12] direction;
+}
+
+struct Weather
+{
+    [JsonName("temp")] [JsonFormat("F1")] float temperature;
+    int humidity;
+    bool raining;
+    Mode mode;
+    Wind wind;
+    short[3] history;
+    [JsonIgnore] int sequence;
+}
+
+struct Utf8Message
+{
+    [JsonName("😀")] string[10] text;
+}
+
+program Main
+{
+    float temperature; int speed; double gust; bool raining; sbyte small; uint big;
+    string[10] name; short[4] values; int count; Mode mode; Bits bits;
+    double reading;
+    Weather weather;
+    Utf8Message unicode;
+    string[255] serialized;
+    string[255 tracked] source;
+
+    bool ok;
+    JsonError error;
+    int position;
+    int checked;               // gKind of the results
+
+    void Takt()
+    {
+        temperature = -1.0;
+        speed = -1;
+        gust = -1.0;
+        raining = false;
+        small = -1;
+        big = 1;
+        name = "old";
+        values[0] = -1;
+        values[1] = -1;
+        values[2] = -1;
+        values[3] = -1;
+        count = -1;
+        mode = Mode.Manual;
+        bits = Bits.A;
+        reading = -1.0;
+        weather.temperature = -1.0;
+        weather.humidity = -1;
+        weather.raining = false;
+        weather.mode = Mode.Manual;
+        weather.wind.speed = -1.0;
+        weather.wind.direction = "old";
+        weather.history[0] = -1;
+        weather.history[1] = -1;
+        weather.history[2] = -1;
+        weather.sequence = 77;
+        serialized = "";
+        ok = false;
+
+        if (gKind == 0)
+        {
+            ok = json.parse(gS, {
+                "temperature": out temperature,
+                "wind": { "speed": out speed, "gust"?: out gust = 1.5 },
+                "raining"?: out raining = true,
+                "small"?: out small,
+                "big"?: out big,
+                "name"?: out name = "none",
+                "values"?: out values, count: out count,
+                "mode"?: out mode = Mode.Auto,
+                "bits"?: out bits,
+            });
+        }
+        else if (gKind == 1)
+        {
+            ok = json.tryGet(gS, "sensors[2].temperature", out reading);
+        }
+        else if (gKind == 2)
+        {
+            ok = json.deserialize(gS, out weather);
+            if (ok) serialized = json.serialize(weather);
+        }
+        else if (gKind == 4)
+        {
+            ok = json.parse(gS, { "název": out name, "číslo": out speed }, encoding: "utf-8");
+        }
+        else if (gKind == 5)
+        {
+            ok = json.tryGet(gS, "název[0]", out name, encoding: "utf-8");
+        }
+        else if (gKind == 6)
+        {
+            unicode.text = "old";
+            ok = json.deserialize(gS, out unicode, encoding: "utf-8");
+            if (ok) name = unicode.text;
+        }
+        else
+        {
+            source = $"[{gS}]";
+            ok = json.tryGet(source, "[0]", out name);
+        }
+
+        error = json.error;
+        position = json.errorPosition;
+        checked = gKind;
+    }
+}

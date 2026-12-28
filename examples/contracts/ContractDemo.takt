@@ -1,0 +1,145 @@
+﻿// #region tank
+[Device, WaterTank]
+type Tank
+{
+    [Fast]
+    float Level => level;
+
+    [Sensor(Unit = "l", DeviceClass = "volume"), Bind("Volume"), Slow]
+    float VolumeLitres => litres;
+
+    float level;
+    float litres;
+}
+// #endregion tank
+
+interface ILighting
+{
+    void Reset();
+}
+
+[Light]
+type RelayLight : ILighting
+{
+    [Bind("IsOn")]
+    bool relay;
+
+    void Reset() { relay = false; }
+}
+
+[Device, Cover(DeviceClass = "blind")]
+type Blind
+{
+    bool IsClosed => position == 0;
+    [Fast]
+    byte Position => position;
+
+    [Sensor(DeviceClass = "safety"), Slow]
+    bool WindLock => windLock;
+
+    void Open() { SetTarget(100); }
+    void Close() { SetTarget(0); }
+
+    [Bind("SetPosition")]
+    void SetTarget(byte target) { requested = target; }
+
+    byte position;
+    byte requested;
+    bool windLock;
+}
+
+[Device]
+type Room
+{
+    [Entity(Name = "Ceiling light")]
+    RelayLight ceiling;
+
+    [Temperature, Slow]
+    float temperature;
+}
+
+[Expose("outside", Name = "Outdoor temperature"), Temperature, Slow]
+global float outsideTemperature;
+
+[Expose("limit"), Number(Min = 5, Max = 100, Step = 5)]
+global byte fanLimit = 5;
+
+[Expose("start"), Time]
+global tod scheduleStart;
+
+[Expose("duration"), Duration]
+global time runTime;
+
+[Expose("date"), Date]
+global date nextDay;
+
+[Expose("when"), DateTime]
+global dt nextCheck;
+
+#if WIDE_SENSOR
+[Expose("message"), Message]
+global string[95] message;
+#else
+[Expose("message"), Message]
+global string[16] message;
+#endif
+
+enum ModeA { Off = 0, Heat = 1, Cool = 2 }
+enum ModeB : byte { Off = 10, Heat = 20 }
+interface IThermostat { void Reset(); }
+
+[Climate]
+type ThermostatA : IThermostat
+{
+    ModeA mode;
+    float lower;
+    float upper;
+    ModeA HvacMode => mode;
+    float TargetTemperatureLow => lower;
+    float TargetTemperatureHigh => upper;
+    void SetHvacMode(ModeA value) { mode = value; }
+    void SetTemperatureRange(float low, float high)
+    {
+        lower = low;
+        upper = high;
+    }
+    void Reset() { mode = ModeA.Off; }
+}
+
+[Climate]
+type ThermostatB : IThermostat
+{
+    ModeB mode = ModeB.Off;
+    ModeB HvacMode => mode;
+    void SetHvacMode(ModeB value) { mode = value; }
+    void Reset() { mode = ModeB.Off; }
+}
+
+// #region exposures
+program ContractDemo
+{
+    [Expose(Name = "Rainwater tank", Area = "Garden"), Split]
+    Tank rainwater;
+
+    [Expose("blind", Name = "Blind", Area = "Kitchen"), Full]
+    Blind kitchenBlind;
+
+    [Expose("livingRoom", Area = "Living room"), Split]
+    Room livingRoom;
+
+    [Expose, Split]
+    RelayLight kitchen;
+
+    [Expose, Split]
+    RelayLight garden;
+
+    [Expose(Name = "All lights")]
+    ref ILighting[] allLights = [&kitchen, &garden, &kitchen];
+
+    [Expose, Split] ThermostatA downstairs;
+    [Expose, Split] ThermostatB upstairs;
+    [Expose("heating")] ref IThermostat[] allHeating = [&downstairs, &upstairs];
+
+    void Takt() { }
+}
+// #endregion exposures

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "contract-demo",
+  "title": "Live Takt demo",
+  "language": "en",
+  "defaultPage": "limit",
+  "frame": {
+    "brand": "Takt",
+    "caption": "CP-1001",
+    "providerBadge": "Preview"
+  },
+  "pages": [
+    "limit.json"
+  ],
+  "navigation": [
+    {
+      "page": "limit",
+      "label": "Test limit",
+      "icon": "overview"
+    }
+  ],
+  "libraries": [],
+  "theme": {
+    "accent": "#21675e",
+    "canvas": "#edf4f2"
+  },
+  "assets": {},
+  "state": {}
+}

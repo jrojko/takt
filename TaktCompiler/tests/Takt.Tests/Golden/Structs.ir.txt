@@ -1,0 +1,194 @@
+module Structs
+root Main entry Main.Takt init Main.<init>
+
+global int tIn
+global int idx
+global bool alarmIn
+global struct Config gCfg
+
+data struct Pos
+  byte value
+  bool moving
+
+data struct Config
+  byte up
+  byte down
+  struct Pos[2] limits
+  bool enabled
+  float gain
+
+struct Blind
+  ref struct iec T_JAL web
+  ref struct Config cfg
+  struct Pos last
+  int steps
+
+struct Main
+  struct Config cfg
+  struct Config cfg2
+  Blind blind
+  struct iec T_JAL copy103
+  struct iec T_EZS ezsCopy
+  struct Pos[3] history
+  struct Config cfgCopy
+  struct Pos avg
+  int localUp
+  int localGainX10
+  int zeroCheck
+  bool copyIndependent
+  int loopSum
+  int globalDown
+  int cycles
+
+method Blind.Takt() : void
+  # 34: if (web.cmd == cfg.up && web.pos < cfg.limits[1].value) { web.pos = web.pos + 10; steps = steps + 1; }
+  ifnot (and.bool (eq.bool *this.web.cmd *this.cfg.up) (lt.bool *this.web.pos *this.cfg.limits[1:int].value)) goto L0
+  *this.web.pos = (add.byte *this.web.pos 10:byte)
+  this.steps = (add.int this.steps 1:int)
+ L0:
+  # 35: if (web.cmd == cfg.down && web.pos > cfg.limits[0].value) { web.pos = web.pos - 10; steps = steps + 1; }
+  ifnot (and.bool (eq.bool *this.web.cmd *this.cfg.down) (gt.bool *this.web.pos *this.cfg.limits[0:int].value)) goto L1
+  *this.web.pos = (sub.byte *this.web.pos 10:byte)
+  this.steps = (add.int this.steps 1:int)
+ L1:
+  # 36: web.nahoru = web.cmd == cfg.up;
+  *this.web.nahoru = (eq.bool *this.web.cmd *this.cfg.up)
+  # 37: web.dolu = web.cmd == cfg.down;
+  *this.web.dolu = (eq.bool *this.web.cmd *this.cfg.down)
+  # 38: last.value = web.pos;
+  this.last.value = *this.web.pos
+  # 39: last.moving = web.nahoru || web.dolu;
+  this.last.moving = (or.bool *this.web.nahoru *this.web.dolu)
+
+init Main.<init>() : void
+  gCfg.up = 1:byte
+  gCfg.down = 3:byte
+  gCfg.limits[0:int].value = 0:byte
+  gCfg.limits[1:int].value = 100:byte
+  gCfg.limits[1:int].moving = true:bool
+  gCfg.enabled = true:bool
+  gCfg.gain = 0.5:float
+  this.cfg.up = 1:byte
+  this.cfg.down = 2:byte
+  this.cfg.limits[0:int].value = 0:byte
+  this.cfg.limits[1:int].value = 100:byte
+  this.cfg.limits[1:int].moving = true:bool
+  this.cfg.enabled = true:bool
+  this.cfg.gain = 0.5:float
+  this.cfg2.up = 7:byte
+  this.cfg2.down = 2:byte
+  this.cfg2.limits[0:int].value = 5:byte
+  this.cfg2.limits[1:int].value = 6:byte
+  this.cfg2.limits[1:int].moving = true:bool
+  this.cfg2.enabled = true:bool
+  this.cfg2.gain = 0.5:float
+  this.blind.web = &extern:zal_101
+  this.blind.cfg = &this.cfg
+  this.cfgCopy.up = 1:byte
+  this.cfgCopy.down = 2:byte
+  this.cfgCopy.limits[0:int].value = 0:byte
+  this.cfgCopy.limits[1:int].value = 100:byte
+  this.cfgCopy.limits[1:int].moving = true:bool
+  this.cfgCopy.enabled = true:bool
+  this.cfgCopy.gain = 0.5:float
+
+method Main.Takt() : void
+  local ref struct Pos __t0
+  local int __i1
+  # 63: cycles = cycles + 1;
+  this.cycles = (add.int this.cycles 1:int)
+  # 66: zal_101.cmd = (byte)tIn;
+  extern:zal_101.cmd = byte(tIn)
+  # 67: blind.Takt();
+  call Blind.Takt(this.blind)
+  # 70: zal_103.sp = 42;
+  extern:zal_103.sp = 42:byte
+  # 71: zal_103.t3 = true;
+  extern:zal_103.t3 = true:bool
+  # 72: copy103 = zal_103;
+  this.copy103 = extern:zal_103
+  # 73: copy103.cmd = 9;                                     // the copy is independent
+  this.copy103.cmd = 9:byte
+  # 74: zal_103.rezim = copy103.cmd;
+  extern:zal_103.rezim = this.copy103.cmd
+  # 75: ezs.poplach = alarmIn;
+  extern:ezs.poplach = alarmIn
+  # 76: ezs.vlhkost = 55.5;
+  extern:ezs.vlhkost = 55.5:float
+  # 77: ezsCopy = ezs;
+  this.ezsCopy = extern:ezs
+  # 79: cfgCopy = cfg2;
+  this.cfgCopy = this.cfg2
+  # 80: cfgCopy.up = 99;
+  this.cfgCopy.up = 99:byte
+  # 81: copyIndependent = cfg2.up == 7 && cfgCopy.up == 99 && cfgCopy.limits[1].moving;
+  this.copyIndependent = (and.bool (and.bool (eq.bool this.cfg2.up 7:byte) (eq.bool this.cfgCopy.up 99:byte)) this.cfgCopy.limits[1:int].moving)
+  # 84: history[idx] = blind.last;
+  %__t0 = &this.history[idx]
+  *%__t0 = this.blind.last
+  # 85: history[0].moving = true;
+  this.history[0:int].moving = true:bool
+  # 88: Average(cfg2.limits[0], cfg2.limits[1], out avg);
+  call Main.Average(this; this.cfg2.limits[0:int], this.cfg2.limits[1:int], &this.avg)
+  # 89: Bump(ref history[2]);
+  call Main.Bump(this; &this.history[2:int])
+  # 92: localUp = LocalDefaults();
+  this.localUp = call Main.LocalDefaults(this)
+  # 93: zeroCheck = Cleared();
+  this.zeroCheck = call Main.Cleared(this)
+  # 95: loopSum = 0;
+  this.loopSum = 0:int
+  # 96: foreach (Pos p in cfg2.limits) loopSum = loopSum + p.value;
+  %__i1 = 0:int
+ L0:
+  ifnot (lt.bool %__i1 2:int) goto L2
+  this.loopSum = (add.int this.loopSum (int)(this.cfg2.limits[%__i1].value))
+ L1:
+  %__i1 = (add.int %__i1 1:int)
+  goto L0
+ L2:
+  # 98: globalDown = gCfg.down;
+  this.globalDown = (int)(gCfg.down)
+
+method Main.Average(struct Pos a, struct Pos b, ref struct Pos r) : void
+  # 103: r.value = (byte)((a.value + b.value) / 2);
+  *param:r.value = byte((div.byte (add.byte param:a.value param:b.value) 2:byte))
+  # 104: r.moving = a.moving || b.moving;
+  *param:r.moving = (or.bool param:a.moving param:b.moving)
+  # 105: a.value = 200;                                       // a is a copy: cfg2 stays unchanged
+  param:a.value = 200:byte
+
+method Main.Bump(ref struct Pos p) : void
+  # 108: void Bump(ref Pos p) { p.value = p.value + 1; }
+  *param:p.value = (add.byte *param:p.value 1:byte)
+
+method Main.LocalDefaults() : int
+  local struct Config c
+  # 112: Config c;
+  %c = zero:struct Config
+  %c.up = 1:byte
+  %c.down = 2:byte
+  %c.limits[0:int].value = 0:byte
+  %c.limits[1:int].value = 100:byte
+  %c.limits[1:int].moving = true:bool
+  %c.enabled = true:bool
+  %c.gain = 0.5:float
+  # 113: localGainX10 = (int)(c.gain * 10.0);
+  this.localGainX10 = int((mul.float %c.gain 10:float))
+  # 114: return c.up * 100 + c.limits[1].value;              // 1 * 100 + 100
+  return (int)((add.byte (mul.byte %c.up 100:byte) %c.limits[1:int].value))
+
+method Main.Cleared() : int
+  local struct Pos p
+  local int before
+  local struct Pos q
+  # 119: Pos p;
+  %p = zero:struct Pos
+  # 120: int before = p.value;
+  %before = (int)(%p.value)
+  # 121: p.value = 77;
+  %p.value = 77:byte
+  # 122: Pos q = p;
+  %q = %p
+  # 123: return before * 1000 + q.value;                      // 0 * 1000 + 77, also on the next cycle
+  return (add.int (mul.int %before 1000:int) (int)(%q.value))

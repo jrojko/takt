@@ -1,0 +1,6 @@
+{
+  "name": "Interpolation",
+  "target": "F2",
+  "sources": ["Interpolation.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

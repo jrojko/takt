@@ -1,0 +1,57 @@
+{
+  "$schema": "../runtime/schema.json#/$defs/site",
+  "schemaVersion": 1,
+  "id": "dum-demo",
+  "title": "Dům",
+  "defaultPage": "prehled",
+  "frame": {
+    "brand": "Takt",
+    "caption": "Web Designer",
+    "providerBadge": "Simulace"
+  },
+  "pages": [
+    "pages/prehled.json",
+    "pages/pudorys.json",
+    "pages/osvetleni.json",
+    "pages/zaluzie.json",
+    "pages/zavlaha.json"
+  ],
+  "navigation": [
+    {
+      "page": "prehled",
+      "label": "Přehled",
+      "icon": "overview"
+    },
+    {
+      "page": "pudorys",
+      "label": "Půdorys",
+      "icon": "plan"
+    },
+    {
+      "page": "osvetleni",
+      "label": "Osvětlení",
+      "icon": "light"
+    },
+    {
+      "page": "zaluzie",
+      "label": "Žaluzie",
+      "icon": "blind"
+    },
+    {
+      "page": "zavlaha",
+      "label": "Závlaha",
+      "icon": "drop"
+    }
+  ],
+  "libraries": [
+    "widgets/dum"
+  ],
+  "assets": {
+    "floor": "assets/prizemi.svg"
+  },
+  "theme": {
+    "accent": "#426656",
+    "canvas": "#f2f3ed"
+  },
+  "state": {}
+}

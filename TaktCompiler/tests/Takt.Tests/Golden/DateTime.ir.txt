@@ -1,0 +1,180 @@
+module DateTime
+root Main entry Main.Takt init Main.<init>
+
+global timeofday todIn
+global time tIn
+global date dIn
+global dateandtime dtIn
+global int iSecs
+global uint uSecs
+global int iIdx
+global dateandtime gStamp = 1795520332.35
+
+struct Window
+  ref timeofday opensAt
+  ref bool open
+  date lastOpened
+
+struct Main
+  timeofday tod1
+  date d1
+  dateandtime dt1
+  date[2] dates
+  dateandtime[2] dts
+  timeofday[3] tods
+  timeofday opening
+  bool windowOpen
+  Window window
+  bool beforeNoon
+  bool sameDay
+  bool laterDt
+  bool dateLeDt
+  bool notEqual
+  bool constLt
+  timeofday plus
+  timeofday minus
+  time diff
+  time constDiff
+  date dayOf
+  timeofday clock
+  dateandtime widened
+  uint secs
+  int dateSecs
+  date fromSecs
+  dateandtime dtFromSecs
+  int todMs
+  timeofday todFromTime
+  time timeFromTod
+  dateandtime now
+  date today
+  bool nowPlausible
+  dateandtime combined
+  time span
+  dateandtime later
+  date lastDate
+  dateandtime copyBack
+  int countLate
+  dateandtime stampCopy
+
+method Window.Check(timeofday now, date today) : void
+  # 22: open = now >= opensAt;
+  *this.open = (ge.bool param:now *this.opensAt)
+  # 23: if (open) lastOpened = today;
+  ifnot *this.open goto L0
+  this.lastOpened = param:today
+ L0:
+
+init Main.<init>() : void
+  this.tod1 = 23535080:timeofday
+  this.d1 = 1795478400:date
+  this.dt1 = 1795520332.35:dateandtime
+  this.dates[0:int] = 1767225600:date
+  this.dates[1:int] = 1798675200:date
+  this.tods[0:int] = 0:timeofday
+  this.tods[1:int] = 43200000:timeofday
+  this.tods[2:int] = 86399999:timeofday
+  this.opening = 28800000:timeofday
+  this.window.opensAt = &this.opening
+  this.window.open = &this.windowOpen
+
+method Main.Takt() : void
+  local double __t0
+  local time __t1
+  local int __i2
+  # 81: beforeNoon = todIn < @12:00;
+  this.beforeNoon = (lt.bool todIn 43200000:timeofday)
+  # 82: sameDay = dIn == d1;
+  this.sameDay = (eq.bool dIn this.d1)
+  # 83: laterDt = dtIn > dt1;
+  this.laterDt = (gt.bool dtIn this.dt1)
+  # 84: dateLeDt = dIn <= dtIn;
+  this.dateLeDt = (le.bool (dateandtime)(dIn) dtIn)
+  # 85: notEqual = dtIn != dt1;
+  this.notEqual = (ne.bool dtIn this.dt1)
+  # 86: constLt = @2026-01-01 < @2026-01-02;
+  this.constLt = true:bool
+  # 88: plus = todIn + tIn;
+  this.plus = (add.timeofday todIn tIn)
+  # 89: minus = todIn - tIn;
+  this.minus = (sub.timeofday todIn tIn)
+  # 90: diff = todIn - tod1;
+  this.diff = (sub.time todIn this.tod1)
+  # 91: constDiff = @12:00 - @06:00;
+  this.constDiff = 21600000:time
+  # 93: dayOf = (date)dtIn;
+  this.dayOf = date(dtIn)
+  # 94: clock = (tod)dtIn;
+  this.clock = (timeofday)((rem.int (add.int (int)(timeofday(dtIn)) 86400000:int) 86400000:int))
+  # 95: widened = dIn;
+  this.widened = (dateandtime)(dIn)
+  # 96: secs = (uint)dtIn;
+  this.secs = uint(dtIn)
+  # 97: dateSecs = (int)dIn;
+  this.dateSecs = int(dIn)
+  # 98: fromSecs = (date)iSecs;
+  this.fromSecs = date(iSecs)
+  # 99: dtFromSecs = (dt)uSecs;
+  this.dtFromSecs = dateandtime(uSecs)
+  # 100: todMs = (int)todIn;
+  this.todMs = int(todIn)
+  # 101: todFromTime = (tod)tIn;
+  this.todFromTime = timeofday(tIn)
+  # 102: timeFromTod = (time)todIn;
+  this.timeFromTod = time(todIn)
+  # 104: now = GetDateTime();
+  this.now = iec GetDateTime()
+  # 105: today = (date)now;
+  this.today = date(this.now)
+  # 106: nowPlausible = now > @2025-01-01T00:00 && now < @2100-01-01T00:00 && today <= now;
+  this.nowPlausible = (and.bool (and.bool (gt.bool this.now 1735689600:dateandtime) (lt.bool this.now 4102444800:dateandtime)) (le.bool (dateandtime)(this.today) this.now))
+  # 107: combined = dIn + (time)todIn;
+  this.combined = (dateandtime)((div.double (add.double (rounddouble (mul.double (double)(dIn) 1000:double)) (double)(time(todIn))) 1000:double))
+  # 108: span = dtIn - dt1;
+  %__t0 = (sub.double (rounddouble (mul.double (double)(dtIn) 1000:double)) (rounddouble (mul.double (double)(this.dt1) 1000:double)))
+  ifnot (lt.bool %__t0 -2147483648:double) goto L0
+  %__t1 = -2147483648:time
+  goto L2
+ L0:
+  ifnot (gt.bool %__t0 2147483647:double) goto L1
+  %__t1 = 2147483647:time
+  goto L2
+ L1:
+  %__t1 = time(%__t0)
+ L2:
+  this.span = %__t1
+  # 109: later = dt1 + tIn;
+  this.later = (dateandtime)((div.double (add.double (rounddouble (mul.double (double)(this.dt1) 1000:double)) (double)(tIn)) 1000:double))
+  # 111: lastDate = Later(dates[0], dates[1]);
+  this.lastDate = call Main.Later(this; this.dates[0:int], this.dates[1:int])
+  # 112: dts[iIdx] = dtIn;
+  this.dts[iIdx] = dtIn
+  # 113: copyBack = dts[iIdx];
+  this.copyBack = this.dts[iIdx]
+  # 114: countLate = 0;
+  this.countLate = 0:int
+  # 115: foreach (tod t in tods) { if (t > todIn) countLate = countLate + 1; }
+  %__i2 = 0:int
+ L3:
+  ifnot (lt.bool %__i2 3:int) goto L5
+  ifnot (gt.bool this.tods[%__i2] todIn) goto L6
+  this.countLate = (add.int this.countLate 1:int)
+ L6:
+ L4:
+  %__i2 = (add.int %__i2 1:int)
+  goto L3
+ L5:
+  # 116: stampCopy = gStamp;
+  this.stampCopy = gStamp
+  # 118: window.Check(todIn, dIn);
+  call Window.Check(this.window; todIn, dIn)
+
+method Main.Later(date a, date b) : date
+  local date first
+  # 123: date first = a;
+  %first = param:a
+  # 124: if (b > first) return b;
+  ifnot (gt.bool param:b %first) goto L0
+  return param:b
+ L0:
+  # 125: return first;
+  return %first

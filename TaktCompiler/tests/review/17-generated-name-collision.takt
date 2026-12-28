@@ -1,0 +1,6 @@
+program Audit
+{
+    int state = 7;
+    void __init() { }
+    void Takt() { __init(); }
+}

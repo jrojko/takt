@@ -1,0 +1,227 @@
+{
+  "id": "pudorys",
+  "title": "Půdorys přízemí",
+  "description": "Vyberte zařízení v plánu. Jeho stav a ovládání se zobrazí v detailu.",
+  "state": {
+    "selected": {
+      "type": "component",
+      "initial": "Dum.zaluzie[0]"
+    }
+  },
+  "body": {
+    "type": "grid",
+    "layout": "plan",
+    "children": [
+      {
+        "type": "panel",
+        "title": "Přízemí",
+        "children": [
+          {
+            "type": "canvas",
+            "asset": "floor",
+            "width": 800,
+            "height": 540,
+            "label": "Půdorys přízemí",
+            "children": [
+              {
+                "type": "marker",
+                "x": 206,
+                "y": 90,
+                "label": "Žaluzie · Obývací pokoj",
+                "kind": "blind",
+                "value": {
+                  "ref": "property",
+                  "device": "Dum.zaluzie[0]",
+                  "property": "position"
+                },
+                "action": {
+                  "kind": "select",
+                  "key": "selected",
+                  "value": "Dum.zaluzie[0]"
+                }
+              },
+              {
+                "type": "marker",
+                "x": 656,
+                "y": 89,
+                "label": "Žaluzie · Kuchyň",
+                "kind": "blind",
+                "value": {
+                  "ref": "property",
+                  "device": "Dum.zaluzie[1]",
+                  "property": "position"
+                },
+                "action": {
+                  "kind": "select",
+                  "key": "selected",
+                  "value": "Dum.zaluzie[1]"
+                }
+              },
+              {
+                "type": "marker",
+                "x": 705,
+                "y": 451,
+                "label": "Žaluzie · Pracovna",
+                "kind": "blind",
+                "value": {
+                  "ref": "property",
+                  "device": "Dum.zaluzie[2]",
+                  "property": "position"
+                },
+                "action": {
+                  "kind": "select",
+                  "key": "selected",
+                  "value": "Dum.zaluzie[2]"
+                }
+              },
+              {
+                "type": "marker",
+                "x": 170,
+                "y": 451,
+                "label": "Žaluzie · Ložnice",
+                "kind": "blind",
+                "value": {
+                  "ref": "property",
+                  "device": "Dum.zaluzie[3]",
+                  "property": "position"
+                },
+                "action": {
+                  "kind": "select",
+                  "key": "selected",
+                  "value": "Dum.zaluzie[3]"
+                }
+              },
+              {
+                "type": "marker",
+                "x": 205,
+                "y": 176,
+                "label": "Světlo · Obývací pokoj",
+                "kind": "light",
+                "value": {
+                  "ref": "property",
+                  "device": "Dum.svetla[0]",
+                  "property": "on"
+                },
+                "action": {
+                  "kind": "select",
+                  "key": "selected",
+                  "value": "Dum.svetla[0]"
+                }
+              },
+              {
+                "type": "marker",
+                "x": 588,
+                "y": 168,
+                "label": "Světlo · Kuchyň",
+                "kind": "light",
+                "value": {
+                  "ref": "property",
+                  "device": "Dum.svetla[1]",
+                  "property": "on"
+                },
+                "action": {
+                  "kind": "select",
+                  "key": "selected",
+                  "value": "Dum.svetla[1]"
+                }
+              },
+              {
+                "type": "marker",
+                "x": 177,
+                "y": 378,
+                "label": "Světlo · Ložnice",
+                "kind": "light",
+                "value": {
+                  "ref": "property",
+                  "device": "Dum.svetla[2]",
+                  "property": "on"
+                },
+                "action": {
+                  "kind": "select",
+                  "key": "selected",
+                  "value": "Dum.svetla[2]"
+                }
+              },
+              {
+                "type": "marker",
+                "x": 633,
+                "y": 359,
+                "label": "Světlo · Pracovna",
+                "kind": "light",
+                "value": {
+                  "ref": "property",
+                  "device": "Dum.svetla[3]",
+                  "property": "on"
+                },
+                "action": {
+                  "kind": "select",
+                  "key": "selected",
+                  "value": "Dum.svetla[3]"
+                }
+              },
+              {
+                "type": "marker",
+                "x": 410,
+                "y": 346,
+                "label": "Světlo · Chodba",
+                "kind": "light",
+                "value": {
+                  "ref": "property",
+                  "device": "Dum.svetla[4]",
+                  "property": "on"
+                },
+                "action": {
+                  "kind": "select",
+                  "key": "selected",
+                  "value": "Dum.svetla[4]"
+                }
+              },
+              {
+                "type": "marker",
+                "x": 411,
+                "y": 431,
+                "label": "Světlo · Vstup",
+                "kind": "light",
+                "value": {
+                  "ref": "property",
+                  "device": "Dum.svetla[5]",
+                  "property": "on"
+                },
+                "action": {
+                  "kind": "select",
+                  "key": "selected",
+                  "value": "Dum.svetla[5]"
+                }
+              }
+            ]
+          },
+          {
+            "type": "legend",
+            "items": [
+              {
+                "icon": "light",
+                "label": "Světlo"
+              },
+              {
+                "icon": "blind",
+                "label": "Žaluzie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "detail",
+        "selection": {
+          "ref": "state",
+          "key": "selected"
+        },
+        "empty": "Vyberte světlo nebo žaluzii v půdorysu.",
+        "variants": {
+          "light": "dum.lightDetail",
+          "cover": "dum.blindDetail"
+        }
+      }
+    ]
+  }
+}

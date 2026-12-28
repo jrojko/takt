@@ -1,0 +1,60 @@
+// Example 06 – a web view (D-041).
+//
+// The program itself knows nothing about the web. The page description web/ground-floor.webview.json refers to its symbols,
+// and takt build generates from it bit fields (32 states in one UDINT), the command channel web_cmd and the file
+// web_ground_floor.web.json for the page.
+// The same mechanism is verified on F2 (TaktCompiler/tests/verify/WebView, 23/23).
+
+global bool alarm;            // alarm (a bit item of the web)
+
+type Light
+{
+    bool button;              // button (a data member here, a port to IO.<alias> in a real project)
+    bool state;               // state of the light – a write from the web acts like a manual switch
+    bool previous;
+
+    void Takt()
+    {
+        if (button && !previous) state = !state;
+        previous = button;
+    }
+}
+
+type Blind
+{
+    ushort cmd;               // command from the web: 1 up, 2 down, 3 stop (the program clears it)
+    int position;             // 0..100 %
+    int moving;               // -1 up, 0 stopped, 1 down
+
+    void Takt()
+    {
+        if (cmd == 1) moving = -1;
+        if (cmd == 2) moving = 1;
+        if (cmd == 3) moving = 0;
+        cmd = 0;
+        position = position + moving * 10;
+        if (position <= 0) { position = 0; moving = 0; }
+        if (position >= 100) { position = 100; moving = 0; }
+    }
+}
+
+program GroundFloor
+{
+    Light hall;
+    Light kitchen;
+    Light porch;
+    Blind z101;
+    Blind z102;
+    bool[6] windows;          // window contacts
+    int cycles;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        hall.Takt();
+        kitchen.Takt();
+        porch.Takt();
+        z101.Takt();
+        z102.Takt();
+    }
+}

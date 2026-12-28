@@ -1,0 +1,6 @@
+{
+  "name": "LifecycleAttributes",
+  "target": "F2",
+  "sources": ["LifecycleAttributes.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

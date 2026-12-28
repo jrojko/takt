@@ -1,0 +1,97 @@
+// A06, A11, A13-A15, A17: arrays and groups used as one component, a static hierarchy and group subscriptions.
+// The adapters have no data of their own. Not run in a simulator or on a PLC yet.
+global int cmd;          // 1 hall on, 2 whole house off, 3 press key 2, 4 press key 0 (reset to 0 by the program)
+global bool anyOn;
+global int brightest;
+global float power;
+global int presses;
+global int lastKey;
+global int lastPosition;
+global float coldest;
+
+interface ILighting
+{
+    void SetOn(bool on);
+    [Aggregate(any)] bool IsOn();
+    [Aggregate(max)] byte Level();
+    [Aggregate(sum)] float Power();
+}
+
+type Lamp : ILighting
+{
+    bool on;
+    byte level = 50;
+    float watts = 10.0;
+
+    void SetOn(bool value) { on = value; }
+    bool IsOn() { return on; }
+    byte Level() { if (on) { return level; } return 0; }
+    float Power() { if (on) { return watts; } return 0.0; }
+}
+
+type Button
+{
+    event Pressed(bool state);
+
+    void Press() { emit Pressed(true); }
+}
+
+type Room
+{
+    ref ILighting[] items;
+}
+
+type Panel
+{
+    ref Button[] keys;
+}
+
+type Remote
+{
+    ref ILighting target;
+
+    void Apply(bool on) { target.SetOn(on); }
+}
+
+program Main
+{
+    Lamp[2] kitchenLamps;
+    Lamp[4] hallLamps;
+    Lamp single;
+    Button[3] keys;
+
+    Room room = { items = [&hallLamps[0], &single] };
+    Panel panel = { keys = [&keys[2], &keys[0]] };
+
+    ref ILighting kitchen = &kitchenLamps;
+    ref ILighting[] ground = [&kitchen, &room.items];
+    ref ILighting house = &ground;
+
+    Remote all = { target = &house };
+    Remote hall = { target = &hallLamps };
+
+    on keys[int i].Pressed(bool state)
+    {
+        presses = presses + 1;
+        lastKey = i;
+    }
+
+    on panel.keys[int position].Pressed(bool state)
+    {
+        lastPosition = position;
+    }
+
+    void Takt()
+    {
+        if (cmd == 1) { hall.Apply(true); }
+        if (cmd == 2) { all.Apply(false); }
+        if (cmd == 3) { keys[2].Press(); }
+        if (cmd == 4) { keys[0].Press(); }
+        cmd = 0;
+
+        anyOn = house.IsOn();
+        brightest = house.Level();
+        power = house.Power();
+        coldest = min(hallLamps.watts);
+    }
+}

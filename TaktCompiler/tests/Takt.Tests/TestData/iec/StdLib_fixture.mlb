@@ -1,0 +1,93 @@
+(*` {CSY}Testovací knihovna{ENU}Library : StdLib{} 2.3 *)
+(* Test data of Takt.Tests, written for this repository: only the interfaces the tests bind to, no implementation.
+   The names and signatures follow IEC 61131-3 and the public interface of the library with the same name. *)
+
+__DECL FUNCTION_BLOCK R_TRIG
+(*`{ENU} Detects a rising edge {CSY} Zjistí nábìžnou hranu*)
+  VAR_INPUT
+    CLK              : bool;
+  END_VAR
+  VAR_OUTPUT
+    Q                : bool;
+  END_VAR
+  VAR
+    previous         : bool;
+  END_VAR
+END_FUNCTION_BLOCK
+
+__DECL FUNCTION_BLOCK F_TRIG
+(*`{ENU} Detects a falling edge {CSY} Zjistí sestupnou hranu*)
+  VAR_INPUT
+    CLK              : bool;
+  END_VAR
+  VAR_OUTPUT
+    Q                : bool;
+  END_VAR
+  VAR
+    previous         : bool := TRUE;
+  END_VAR
+END_FUNCTION_BLOCK
+
+__DECL FUNCTION_BLOCK CTU
+(*`{ENU} Counts up {CSY} Poèítá nahoru*)
+  VAR_INPUT
+    CU               : bool R_EDGE;
+    R                : bool;
+    PV               : int;
+  END_VAR
+  VAR_OUTPUT
+    Q                : bool;
+    CV               : int;
+  END_VAR
+END_FUNCTION_BLOCK
+
+__DECL FUNCTION_BLOCK TON
+(*`{ENU} Delays switching on {CSY} Zpozdí zapnutí*)
+  VAR_INPUT
+    IN               : bool;
+    PT               : time;
+  END_VAR
+  VAR_OUTPUT
+    Q                : bool;
+    ET               : time;
+  END_VAR
+  VAR
+    edge             : R_TRIG;
+    started          : time;
+  END_VAR
+END_FUNCTION_BLOCK
+
+__DECL FUNCTION IS_INVALID_REAL : bool
+(*`{ENU} True for NaN and infinities {CSY} TRUE pro NaN a nekoneèna*)
+  VAR_INPUT
+    num              : real;
+  END_VAR
+END_FUNCTION
+
+__DECL FUNCTION ADD_TIME : time
+  VAR_INPUT
+    IN1              : time;
+    IN2              : time;
+  END_VAR
+END_FUNCTION
+
+__DECL FUNCTION ADD_DT_TIME : dt
+  VAR_INPUT
+    IN1              : dt;
+    IN2              : time;
+  END_VAR
+END_FUNCTION
+
+__DECL FUNCTION SUB_DT_DT : time
+  VAR_INPUT
+    IN1              : dt;
+    IN2              : dt;
+  END_VAR
+END_FUNCTION
+
+__DECL FUNCTION CONCAT_DATE_TOD : dt
+  VAR_INPUT
+    IN1              : date;
+    IN2              : tod;
+  END_VAR
+END_FUNCTION

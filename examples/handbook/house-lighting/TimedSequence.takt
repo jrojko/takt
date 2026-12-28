@@ -1,0 +1,16 @@
+global bool button;
+global bool stop;
+global bool light;
+
+program
+{
+    void Takt()
+    {
+        light = (pulse(60s)
+            then delay(1s)
+            then repeat(blink(2s, 1s), 2)
+            then delay(1s) then pulse(32s))
+            triggered rising(button)
+            until stop;
+    }
+}

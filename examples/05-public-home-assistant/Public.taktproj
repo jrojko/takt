@@ -1,0 +1,7 @@
+{
+  "name": "Public",
+  "target": "F2",
+  "sources": ["Public.takt"],
+  // Header of entities.json: controller_id (the stable identity of the device in HA) and the displayed name.
+  "homeAssistant": { "controllerId": "takt_demo_house", "name": "Takt – demo house" }
+}

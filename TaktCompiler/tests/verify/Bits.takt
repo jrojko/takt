@@ -1,0 +1,110 @@
+// Runtime test (tests/Integration/test_bits.py): word, dword, bitwise operators & | ^ ~ << >> and hex literals (D-048).
+// Inputs come from globals so that nothing is folded at compile time.
+
+global dword dIn;            // test input, e.g. 0x12345678
+global word  wIn;            // test input, e.g. 0x1234
+global byte  bIn;            // test input, e.g. 0xAB
+global uint  uIn;            // test input, e.g. 5
+global int   iIn;            // test input, e.g. -2
+global uint  nIn;            // shift count, e.g. 3
+global uint  nBig;           // shift count >= 32, e.g. 33
+global bool  p;
+global bool  q;
+global word  gMask = 0x00F0; // word global with a hex initial value
+
+program Main
+{
+    // word / dword
+    word  andW;              // wIn & 0x00FF
+    word  orW;               // wIn | 0x8000
+    word  xorW;              // wIn ^ 0xFFFF
+    word  notW;              // ~wIn (16 bits)
+    word  shlW;              // wIn << 8 (bits above 16 dropped)
+    dword shlD;              // dIn << nIn
+    dword shrD;              // dIn >> 4
+    dword shlMod;            // dIn << nBig (count modulo 32)
+    bool  bitTest;           // (dIn & (1 << nIn)) != 0
+    dword dSet;              // dIn | (1 << 31)
+    bool  eqW;               // wIn == 0x1234
+    word  maskCopy;          // gMask
+    word  clearLow;          // wIn & ~0x00FF: the int constant -256 taken as the bits 0xFF00
+
+    // byte and signed / unsigned integers
+    byte  notB;              // ~bIn (8 bits)
+    byte  shlB;              // bIn << 4 (8 bits)
+    byte  shrB;              // bIn >> nIn
+    int   iAnd;              // iIn & 0xFF
+    int   iNot;              // ~iIn
+    int   iXor;              // iIn ^ -1
+    uint  uOr;               // uIn | 0x80000000
+
+    // bool & | ^ (both operands evaluated)
+    bool  pqAnd;
+    bool  pqOr;
+    bool  pqXor;
+
+    // conversions
+    word  wFromInt;          // (word)iIn
+    dword dFromInt;          // (dword)iIn
+    uint  uFromD;            // (uint)dIn
+    int   iFromW;            // (int)wIn
+    word  wFromD;            // (word)dIn: low 16 bits
+    dword dFromW;            // wIn implicitly
+    word  wFromB;            // bIn implicitly
+    dword dFromU;            // uIn implicitly
+
+    // constants
+    dword hexC = 0xDEADBEEF;
+    int   hexFold;           // ~0x0F & 0xFF folded
+
+    // arrays, functions
+    word[3] wa = [0x0001, 0x0002, 0x8000];
+    dword acc;
+    word  swapped;           // Swap(wIn)
+
+    void Takt()
+    {
+        andW = wIn & 0x00FF;
+        orW = wIn | 0x8000;
+        xorW = wIn ^ 0xFFFF;
+        notW = ~wIn;
+        shlW = wIn << 8;
+        shlD = dIn << nIn;
+        shrD = dIn >> 4;
+        shlMod = dIn << nBig;
+        bitTest = (dIn & (1 << nIn)) != 0;
+        dSet = dIn | 1 << 31;
+        eqW = wIn == 0x1234;
+        maskCopy = gMask;
+        clearLow = wIn & ~0x00FF;
+
+        notB = ~bIn;
+        shlB = bIn << 4;
+        shrB = bIn >> nIn;
+        iAnd = iIn & 0xFF;
+        iNot = ~iIn;
+        iXor = iIn ^ -1;
+        uOr = uIn | 0x80000000;
+
+        pqAnd = p & q;
+        pqOr = p | q;
+        pqXor = p ^ q;
+
+        wFromInt = (word)iIn;
+        dFromInt = (dword)iIn;
+        uFromD = (uint)dIn;
+        iFromW = (int)wIn;
+        wFromD = (word)dIn;
+        dFromW = wIn;
+        wFromB = bIn;
+        dFromU = uIn;
+
+        hexFold = ~0x0F & 0xFF;
+
+        acc = 0;
+        foreach (word w in wa) acc = acc | w;
+        swapped = Swap(wIn);
+    }
+
+    word Swap(word w) { return w << 8 | w >> 8; }
+}

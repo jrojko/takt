@@ -1,0 +1,40 @@
+// Retention test of `global retain` (L12), tests/Integration/test_retain.py.
+// Every retained shape the compiler accepts has a plain twin: the twin shows what a restart does to ordinary globals.
+// Nothing here writes the retained or the plain values, only the test does.
+
+struct Sample
+{
+    int count;
+    bool flag;
+    time elapsed;
+}
+
+global retain int keepInt;
+global retain bool keepFlag;
+global retain float keepFloat;
+global retain time keepTime;
+global retain string[16] keepText;
+global retain int[4] keepArray;
+global retain bool[10] keepBits;
+global retain Sample keepSample;
+global retain Sample[2] keepSamples;
+
+global int plainInt;
+global bool plainFlag;
+global float plainFloat;
+global time plainTime;
+global string[16] plainText;
+global int[4] plainArray;
+global bool[10] plainBits;
+global Sample plainSample;
+global Sample[2] plainSamples;
+
+program Main
+{
+    int cycles;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+    }
+}

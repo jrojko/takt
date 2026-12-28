@@ -1,0 +1,127 @@
+// Runtime test (tests/Integration/test_datetime.py): date, tod and dt (D-047). DATE and DATE_AND_TIME are 64-bit
+// LREAL seconds since 1970-01-01, TIME_OF_DAY 32-bit milliseconds since midnight (experiment X13). Inputs come from
+// globals so that nothing is folded at compile time.
+
+global tod  todIn;            // test input, e.g. @10:00
+global time tIn;              // test input, e.g. 1h
+global date dIn;              // test input, e.g. @2026-11-24
+global dt   dtIn;             // test input, e.g. @2026-11-24T15:30:20.5
+global int  iSecs;            // test input: seconds since 1970
+global uint uSecs;            // test input: seconds since 1970
+global int  iIdx;             // test input: array index
+global dt   gStamp = @2026-11-24T11:38:52.35;   // global with an initial value
+
+type Window
+{
+    in tod opensAt;           // tod in-port
+    out bool open;
+    date lastOpened;
+
+    void Check(tod now, date today)
+    {
+        open = now >= opensAt;
+        if (open) lastOpened = today;
+    }
+}
+
+program Main
+{
+    tod  tod1 = @06:32:15.08;
+    date d1 = @2026-11-24;
+    dt   dt1 = @2026-11-24T11:38:52.35;
+    date[2] dates = [@2026-01-01, @2026-12-31];
+    dt[2] dts;
+    tod[3] tods = [@00:00, @12:00, @23:59:59.999];
+    tod opening = @08:00;
+    bool windowOpen;
+    Window window = { opensAt = opening, open = windowOpen };
+
+    // comparisons
+    bool beforeNoon;          // todIn < @12:00
+    bool sameDay;             // dIn == d1
+    bool laterDt;             // dtIn > dt1
+    bool dateLeDt;            // dIn <= dtIn (date widened to dt)
+    bool notEqual;            // dtIn != dt1
+    bool constLt;             // folded
+
+    // tod arithmetic
+    tod  plus;                // todIn + tIn
+    tod  minus;               // todIn - tIn
+    time diff;                // todIn - tod1
+    time constDiff;           // folded
+
+    // conversions
+    date dayOf;               // (date)dtIn: midnight
+    tod  clock;               // (tod)dtIn
+    dt   widened;             // dIn implicitly
+    uint secs;                // (uint)dtIn: rounded seconds
+    int  dateSecs;            // (int)dIn
+    date fromSecs;            // (date)iSecs
+    dt   dtFromSecs;          // (dt)uSecs
+    int  todMs;               // (int)todIn
+    tod  todFromTime;         // (tod)tIn
+    time timeFromTod;         // (time)todIn
+
+    // PLC clock (SysLib) and native calendar arithmetic
+    dt   now;                 // GetDateTime() (SysLib)
+    date today;
+    bool nowPlausible;
+    dt   combined;            // date + time -> dt
+    time span;                // dt - dt -> time
+    dt   later;               // dt + time -> dt
+
+    // arrays, functions, components
+    date lastDate;            // Later(dates[0], dates[1])
+    dt   copyBack;            // dts[iIdx]
+    int  countLate;           // foreach over tods
+    dt   stampCopy;           // global with an initial value
+
+    void Takt()
+    {
+        beforeNoon = todIn < @12:00;
+        sameDay = dIn == d1;
+        laterDt = dtIn > dt1;
+        dateLeDt = dIn <= dtIn;
+        notEqual = dtIn != dt1;
+        constLt = @2026-01-01 < @2026-01-02;
+
+        plus = todIn + tIn;
+        minus = todIn - tIn;
+        diff = todIn - tod1;
+        constDiff = @12:00 - @06:00;
+
+        dayOf = (date)dtIn;
+        clock = (tod)dtIn;
+        widened = dIn;
+        secs = (uint)dtIn;
+        dateSecs = (int)dIn;
+        fromSecs = (date)iSecs;
+        dtFromSecs = (dt)uSecs;
+        todMs = (int)todIn;
+        todFromTime = (tod)tIn;
+        timeFromTod = (time)todIn;
+
+        now = GetDateTime();
+        today = (date)now;
+        nowPlausible = now > @2025-01-01T00:00 && now < @2100-01-01T00:00 && today <= now;
+        combined = dIn + (time)todIn;
+        span = dtIn - dt1;
+        later = dt1 + tIn;
+
+        lastDate = Later(dates[0], dates[1]);
+        dts[iIdx] = dtIn;
+        copyBack = dts[iIdx];
+        countLate = 0;
+        foreach (tod t in tods) { if (t > todIn) countLate = countLate + 1; }
+        stampCopy = gStamp;
+
+        window.Check(todIn, dIn);
+    }
+
+    date Later(date a, date b)
+    {
+        date first = a;
+        if (b > first) return b;
+        return first;
+    }
+}

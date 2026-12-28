@@ -1,0 +1,308 @@
+{
+  "views": [
+    {
+      "type": "sections",
+      "title": "House overview",
+      "path": "overview",
+      "icon": "mdi:home-automation",
+      "max_columns": 2,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Living room",
+              "icon": "mdi:sofa-outline",
+              "heading_style": "title"
+            },
+            {
+              "type": "tile",
+              "entity": "light.living_room_living_room_living_room",
+              "name": "Ceiling light",
+              "features": [
+                {
+                  "type": "light-brightness"
+                }
+              ],
+              "features_position": "bottom",
+              "tap_action": {
+                "action": "toggle"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "cover.living_room_living_room_blind",
+              "name": "Blind",
+              "features": [
+                {
+                  "type": "cover-open-close"
+                },
+                {
+                  "type": "cover-position"
+                }
+              ],
+              "features_position": "bottom"
+            },
+            {
+              "type": "thermostat",
+              "entity": "climate.living_room_living_room_thermostat",
+              "name": "Thermostat",
+              "features": [
+                {
+                  "type": "climate-hvac-modes",
+                  "hvac_modes": [
+                    "heat",
+                    "off"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.living_room_living_room_heating_active",
+              "name": "Heating active"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Bedroom",
+              "icon": "mdi:bed-king-outline",
+              "heading_style": "title"
+            },
+            {
+              "type": "tile",
+              "entity": "light.bedroom_bedroom_bedroom",
+              "name": "Ceiling light",
+              "features": [
+                {
+                  "type": "light-brightness"
+                }
+              ],
+              "features_position": "bottom",
+              "tap_action": {
+                "action": "toggle"
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "cover.bedroom_bedroom_blind",
+              "name": "Blind",
+              "features": [
+                {
+                  "type": "cover-open-close"
+                },
+                {
+                  "type": "cover-position"
+                }
+              ],
+              "features_position": "bottom"
+            },
+            {
+              "type": "thermostat",
+              "entity": "climate.bedroom_bedroom_thermostat",
+              "name": "Thermostat",
+              "features": [
+                {
+                  "type": "climate-hvac-modes",
+                  "hvac_modes": [
+                    "heat",
+                    "off"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.bedroom_bedroom_heating_active",
+              "name": "Heating active"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Lighting and wind protection",
+              "icon": "mdi:home-lightbulb-outline",
+              "heading_style": "title"
+            },
+            {
+              "type": "shortcut",
+              "label": "Turn all on",
+              "icon": "mdi:lightbulb-group-outline",
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "light.turn_on",
+                "target": {
+                  "entity_id": [
+                    "light.living_room_living_room_living_room",
+                    "light.bedroom_bedroom_bedroom",
+                    "light.hall_hall_light_hall_light",
+                    "light.terrace_terrace_light_terrace_light"
+                  ]
+                }
+              },
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "shortcut",
+              "label": "Turn all off",
+              "icon": "mdi:lightbulb-group-off-outline",
+              "tap_action": {
+                "action": "perform-action",
+                "perform_action": "light.turn_off",
+                "target": {
+                  "entity_id": [
+                    "light.living_room_living_room_living_room",
+                    "light.bedroom_bedroom_bedroom",
+                    "light.hall_hall_light_hall_light",
+                    "light.terrace_terrace_light_terrace_light"
+                  ]
+                }
+              },
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "light.hall_hall_light_hall_light",
+              "name": "Hall",
+              "tap_action": {
+                "action": "toggle"
+              },
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "light.terrace_terrace_light_terrace_light",
+              "name": "Terrace",
+              "tap_action": {
+                "action": "toggle"
+              },
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "switch.terrace_weather_simulate_strong_wind",
+              "name": "Simulate strong wind",
+              "tap_action": {
+                "action": "toggle"
+              },
+              "icon": "mdi:weather-windy",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "binary_sensor.terrace_weather_wind_protection",
+              "name": "Wind protection",
+              "icon": "mdi:shield-check-outline",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "In strong wind, the PLC raises both blinds and blocks closing them. After the simulation is turned off, the blinds can be positioned again.",
+              "grid_options": {
+                "columns": 12,
+                "rows": "auto"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Weather and energy",
+              "icon": "mdi:chart-line",
+              "heading_style": "title"
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.terrace_weather_outdoor_temperature",
+              "name": "Outdoor temperature",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.terrace_weather_illuminance",
+              "name": "Illuminance",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.terrace_weather_wind",
+              "name": "Wind speed",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.electricity_meter_house_power",
+              "name": "House power",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "tile",
+              "entity": "sensor.electricity_meter_consumption_since_start",
+              "name": "Consumption since start",
+              "grid_options": {
+                "columns": 6,
+                "rows": 1
+              }
+            },
+            {
+              "type": "history-graph",
+              "title": "Power in the last hour",
+              "hours_to_show": 1,
+              "entities": [
+                {
+                  "entity": "sensor.electricity_meter_house_power",
+                  "name": "House power"
+                }
+              ],
+              "grid_options": {
+                "columns": "full",
+                "rows": 4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

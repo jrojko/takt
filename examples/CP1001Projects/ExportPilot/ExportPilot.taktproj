@@ -1,0 +1,19 @@
+{
+  // Pilot of the common export for the CP-1001 (L series); Mosaic builds it through TaktBridge (takt.automation.json).
+  "name": "ExportPilot",
+  "target": "L",
+  "sources": ["ExportPilot.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"],
+  "mosaicProject": ".",
+  "output": "out",
+  "homeAssistant": { "controllerId": "export_pilot", "name": "Export pilot" },
+  "export": {
+    "strategy": "full",
+    "segments": [
+      { "name": "fast", "period": 100 },
+      { "name": "slow", "period": 1000 }
+    ],
+    "webDirectory": "SendRoot/WWW",
+    "haDirectory": "SendRoot/TAKT"
+  }
+}

@@ -1,0 +1,143 @@
+(* Takt 0.2-draft r1: structural EBNF (unified with Takt.g4 r1). Takt.g4 states the semantics and precedence of expressions more precisely. *)
+(* The terminals and identifiers of Takt are case-sensitive; "type" != "Type", "Takt" != "takt". *)
+(* IEC imports use case-insensitive resolution and external IEC/PUBLIC collisions are *)
+(* validated only in the semantic phase; the EBNF does not express these rules. *)
+(* The input of this grammar is the text after the line directives P01–P03 are processed. *)
+(* [ "," ] at the end of a non-empty list means one optional trailing comma. *)
+compilationUnit = { usingDirective | namespaceDecl | declaration } ;
+usingDirective   = "using", qualifiedName, ";" ;
+namespaceDecl    = "namespace", qualifiedName, "{", { usingDirective | declaration }, "}" ;
+declaration      = { attributes }, (typeDecl | interfaceDecl | programDecl | functionDecl | globalDecl | externDecl | enumDecl | structDecl) | staticAssert | constantDecl | typeAliasDecl | nominalTypeDecl ;
+typeAliasDecl    = "alias", Identifier, "=", (typeName | conditional), ";" ;  (* L38: type, or a static value path *)
+nominalTypeDecl  = "typedef", typeName, Identifier, ";" ;
+structDecl      = "struct", Identifier, "{", { fieldDecl }, "}" ;   (* D-049: data members only *)
+attributes       = "[", attribute, { ",", attribute }, [ "," ], "]" ;
+attribute        = qualifiedName, [ "(", [ attributeArguments ], ")" ] ;
+attributeArguments = attributeArgument, { ",", attributeArgument }, [ "," ] ;
+attributeArgument = [ Identifier, "=" ], logicalOr ;   (* r1: without an assignment, otherwise ambiguous *)
+typeDecl        = "type", Identifier, [ ":", qualifiedName, { ",", qualifiedName }, [ "," ] ], "{", { typeMember }, "}" ;
+interfaceDecl   = "interface", Identifier, "{", { interfaceMember }, "}" ;
+programDecl     = "program", [ Identifier ], "{", { typeMember }, "}" ;
+enumDecl        = "enum", Identifier, [ ":", typeName ], "{", enumItem, { ",", enumItem }, [ "," ], "}" ;
+enumItem        = Identifier, [ "=", expression ] ;
+(* D-047: date and time literals, e.g. @2026-11-24, @06:30:15.08, @2026-11-24T06:30 *)
+dateLiteral     = "@", calendarDate ;
+todLiteral      = "@", clockTime ;
+dtLiteral       = "@", calendarDate, "T", clockTime ;
+calendarDate    = Digits, "-", Digits, "-", Digits ;
+clockTime       = Digits, ":", Digits, [ ":", Digits, [ ".", Digits ] ] ;
+typeMember      = { attributes }, (portDecl | fieldDecl | methodDecl | propertyDecl) | staticAssert | constantDecl | typeAliasDecl | lifecycleHandler
+                | { attributes }, (eventDecl | eventHandler) ;   (* P05: attributes on events only for TK5002 *)
+lifecycleHandler = "on", ( "startup" | "cycleStart" | "cycleEnd" ), block ;
+eventDecl       = "event", [ "void" | "bool" ], Identifier, [ "(", [ parameters ], ")" ], ";" ;
+eventHandler    = "on", eventSource, ".", Identifier, [ "(", [ parameters ], ")" ], statement ;
+(* A17: the last step may declare the index of a group subscription, on lights[int i].Changed *)
+eventSource     = Identifier, { ".", Identifier | "[", expression, { ",", expression }, [ "," ], "]" },
+                  [ "[", typeName, Identifier, "]" ] ;
+constantDecl    = "const", typeName, Identifier, "=", (expression | arrayInit), ";" ;
+(* A15: a declaration initializer is allowed only for "ref" interface members of the root program.
+   In component instance initializers, "in" ports also accept ordinary value expressions; "out"/"ref"
+   still require addressable targets. This uses the existing initializer grammar. *)
+portDecl        = ("in" | "out" | "ref"), typeName, Identifier, [ "=", initializer ], ";" ;
+fieldDecl       = [ "readonly" ], typeName, variableDeclarator, { ",", variableDeclarator }, ";" ;
+methodDecl      = resultType, Identifier, "(", [ parameters ], ")", block ;
+propertyDecl    = typeName, Identifier, ( "=>", expression, ";" | "{", propertyAccessor, { propertyAccessor }, "}" ) ;
+propertyAccessor = ( "get" | "set" ), ( "=>", expression, ";" | block ) ;
+(* E06: attributes of interface events are parsed only to be reported (P05) *)
+interfaceMember = { attributes }, eventDecl | interfaceMethod ;
+interfaceMethod = { attributes }, resultType, Identifier, "(", [ parameters ], ")", ";" ;
+functionDecl    = resultType, Identifier, "(", [ parameters ], ")", block ;
+globalDecl      = "global", [ "retain" ], typeName, variableDeclarator, { ",", variableDeclarator }, ";" ;
+externDecl      = "extern", typeName, Identifier, ";" ;
+parameters      = parameter, { ",", parameter }, [ "," ] ;
+parameter       = [ "in" | "out" | "ref" ], typeName, Identifier, [ "=", expression ] ;
+resultType      = "void" | typeName ;
+builtinType     = "bool" | "byte" | "sbyte" | "short" | "ushort" | "int" | "uint" | "float" | "double"
+                | "time" | "string" | "date" | "tod" | "dt" | "word" | "dword" ;
+typeName        = (qualifiedName | builtinType), [ "[", [ dimensions, [ "," | "tracked" ] ], "]", [ "[", [ dimensions, [ "," ] ], "]" ] ] ;
+                  (* tracked only after a string capacity; second pair: string[N][M], D-051 *)
+dimensions      = dimension, { ",", dimension } ;                     (* D-054: int[3, 4] *)
+dimension       = bound, [ "..", bound ] ;                            (* length, or bounds lo..hi: int[1..5] *)
+bound           = conditional ;   (* L37: constant integer expression, also a string capacity *)
+qualifiedName   = Identifier, { ".", Identifier } ;
+initializer     = expression | objectInit | arrayInit ;
+objectInit      = { attributes }, "{", [ memberInit, { ",", memberInit }, [ "," ] ], "}" ;   (* D-099: [Expose] on an instance *)
+memberInit      = Identifier, "=", initializer ;
+arrayInit       = "[", [ initializer, { ",", initializer }, [ "," ] ], "]" ;
+block           = "{", { statement | staticAssert | constantDecl | typeAliasDecl }, "}" ;
+staticAssert    = "static", "assert", "(", expression, [ ",", ( String | RawString ) ], [ "," ], ")", ";" ;
+statement       = block | variableStmt | expressionStmt | [ "static" ], ifStmt | switchStmt | "once", block | whileStmt | doWhileStmt | forStmt | foreachStmt | onTrigger | emitStmt | returnStmt | "break", ";" | "continue", ";" | "nobreak", ";" | multiAssignStmt ;
+multiAssignStmt = "(", expression, ",", expression, { ",", expression }, [ "," ], ")", "=",
+                  "(", expression, ",", expression, { ",", expression }, [ "," ], ")", ";" ;   (* L53 *)
+onTrigger       = "on", ( "rising" | "falling" | "changed" | "after" | "every" | "repeat" ), "(", [ arguments ], ")", statement ;
+emitStmt        = emitExpr, ";" ;
+emitExpr        = "emit", Identifier, "(", [ arguments ], ")" ;
+variableStmt    = variableInit, ";" ;
+expressionStmt  = expression, ";" ; (* D-009: only an unparenthesized standalone statement may chain simple "=". *)
+ifStmt          = "if", "(", expression, ")", statement, [ "else", statement ] ;
+switchStmt      = "switch", "(", expression, ")", "{", { switchLabel, { constantDecl | staticAssert | statement } }, "}" ;
+switchLabel     = ( "case", expression | "default" ), ":" ;
+whileStmt       = "while", "(", expression, ")", statement ;
+doWhileStmt     = "do", statement, "while", "(", expression, ")", ";" ;  (* "do" is a reserved word *)
+forStmt         = "for", "(", [ variableInit | expressionList ], ";", [ expression ], ";", [ expressionList ], ")", statement ;
+variableInit    = [ "ref" ], typeName, variableDeclarator, { ",", variableDeclarator } ;
+variableDeclarator = Identifier, [ "=", initializer ] ;
+expressionList  = expression, { ",", expression }, [ "," ] ;
+foreachStmt     = "foreach", "(", [ "ref" ], typeName, Identifier, "in", expression, ")", statement ;
+returnStmt      = "return", [ expression ], ";" ;
+(* Operators by precedence: =; ||; &&; |; ^; &; == !=; < <= > >=; << >>; + -; * / %; unary ! - + ~ & ++ --; postfix . [] () ++ -- *)
+expression      = assignmentExpression ;
+assignmentExpression = conditional, [ ("=" | "+=" | "-=" | "*=" | "/=" | "%=" | "<<=" | ">>=" | "|=" | "&=" | "^="), assignmentExpression
+                     | thenOperand, { thenOperand }, { reactiveModifier } | reactiveModifier, { reactiveModifier } ] ;
+thenOperand     = "then", conditional ;   (* R20; contextual *)
+reactiveModifier = ( "triggered" | "until" | "while" ), conditional ;   (* R17-R19; "triggered" and "until" are contextual *)
+conditional     = logicalOr, [ "?", conditional, ":", conditional ] ;  (* D-055 *)
+logicalOr       = logicalAnd, { "||", logicalAnd } ;
+logicalAnd      = bitwiseOr, { "&&", bitwiseOr } ;
+bitwiseOr       = bitwiseXor, { "|", bitwiseXor } ;
+bitwiseXor      = bitwiseAnd, { "^", bitwiseAnd } ;
+bitwiseAnd      = equality, { "&", equality } ;
+equality        = relation, { ("==" | "!="), relation } ;
+relation        = shift, { comparison, shift }, { "implements", qualifiedName, { comparison, shift } }, [ membership ] ;
+comparison      = "<" | "<=" | ">" | ">=" ;
+membership      = "in", (shift, [ "..", shift ] | "[", [ expression, { ",", expression }, [ "," ] ], "]") ;
+shift           = additive, { ("<<" | ">>"), additive } ;
+additive        = multiply, { ("+" | "-"), multiply } ;
+multiply        = switchExpr, { ("*" | "/" | "%"), switchExpr } ;
+switchExpr      = unary, { "switch", "{", [ switchArm, { ",", switchArm }, [ "," ] ], "}" } ;
+switchArm       = ( "_" | [ comparison ], expression ), "=>", expression ;
+(* With a qualified name, unary operand lookahead distinguishes casts from grouping; (a) - b is subtraction. *)
+unary           = "(", (builtinType | qualifiedName), ")", unary
+                | ("!" | "-" | "+" | "~" | "&" | "++" | "--"), unary | postfix ;
+postfix         = primary, { ".", Identifier | "[", expression, ( "..", expression | { ",", expression }, [ "," ] ), "]"
+                | "(", [ arguments ], ")" }, [ "++" | "--" ] ;
+arguments       = argument, { ",", argument }, [ "," ] ;
+argument        = Identifier, ":", expression | "out", (typeName, Identifier | expression) | "ref", expression
+                | jsonMapping | expression ;
+(* J01: only the second argument of json.parse; "count" gives the number of elements of the preceding array (J05) *)
+jsonMapping     = "{", [ jsonEntry, { ",", jsonEntry }, [ "," ] ], "}" ;
+jsonEntry       = StringLiteral, [ "?" ], ":", ( jsonMapping
+                | "out", postfixExpression, [ "=", conditionalExpression ], [ ",", "count", ":", "out", postfixExpression ] ) ;
+primary         = emitExpr | builtinType | Identifier | Integer | Hex | Binary | Octal | Real | stringLiteral | [ "compact" | "json" ], ( RawString | InterpolatedRawString ) | dateLiteral | todLiteral | dtLiteral | "true" | "false" | "(", expression, ")" ;
+
+(* Lexical rules: the ASCII subset of identifiers and literals. *)
+Identifier = (Letter | "_"), { Letter | Digit | "_" } ;
+Integer = Digit, { [ "_" ], Digit } ;
+Hex = "0", ("x" | "X"), HexDigit, { [ "_" ], HexDigit } ;
+Binary = "0", ("b" | "B"), BinaryDigit, { [ "_" ], BinaryDigit } ;
+Octal = "0", ("o" | "O"), OctalDigit, { [ "_" ], OctalDigit } ;
+BinaryDigit = "0" | "1" ;
+OctalDigit = "0".."7" ;   (* D-048 *)
+HexDigit = Digit | "A".."F" | "a".."f" ;
+Real = Integer, ".", Integer, [ exponent ] | Integer, exponent ;
+exponent = ( "e" | "E" ), [ "+" | "-" ], Integer ;
+Time = { Integer, TimeUnit, [ "_" ] }, Integer, [ ".", Integer ], TimeUnit ;
+TimeUnit = "d" | "h" | "min" | "m" | "s" | "ms" ;
+String = '"', { StringChar | Escape }, '"' ;
+(* The encoding prefix must stand immediately before the string token. *)
+stringLiteral = [ Identifier ], ( String | RawString | InterpolatedString | InterpolatedRawString ) ;
+RawString = '"""', { RawStringChar }, '"""' ;
+Letter = "A".."Z" | "a".."z" ;
+Digit = "0".."9" ;
+(* StringChar and Escape: all characters except an unescaped quotation mark, a backslash and a line end; \n, \r, \t, \\, \". *)
+(* RawStringChar: text including line ends up to the first triple quotation mark. The parser checks the rules of indentation and of time units. *)

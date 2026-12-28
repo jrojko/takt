@@ -1,0 +1,108 @@
+:root { color-scheme: light dark; }
+body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+header, footer { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .65rem .8rem; }
+header { border-bottom: 1px solid var(--vscode-panel-border); }
+footer { justify-content: space-between; border-top: 1px solid var(--vscode-panel-border); }
+label { display: inline-flex; align-items: center; gap: .3rem; }
+select, input, button {
+  font: inherit; max-width: 16rem; padding: .25rem .45rem; border: 1px solid var(--vscode-input-border, transparent);
+  background: var(--vscode-input-background); color: var(--vscode-input-foreground);
+}
+button { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); cursor: pointer; }
+button:hover:not(:disabled) { background: var(--vscode-button-secondaryHoverBackground); }
+button:disabled { opacity: .65; cursor: default; }
+:focus-visible { outline: 2px solid var(--vscode-focusBorder); outline-offset: 2px; }
+#levels { width: 3.5rem; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 25%); min-height: 0; }
+#viewport { overflow: hidden; }
+#graph { width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#graph:active { cursor: grabbing; }
+aside { border-left: 1px solid var(--vscode-panel-border); padding: .7rem; overflow: auto; overflow-wrap: anywhere; }
+aside h2 { font-size: 1rem; margin-top: .2rem; }
+aside button { margin: .15rem .3rem .15rem 0; text-align: left; }
+aside ul { padding-left: 1rem; }
+svg text { fill: var(--vscode-editor-foreground); font-size: 13px; }
+.node { cursor: pointer; }
+.node rect { fill: var(--vscode-editorWidget-background); stroke: var(--vscode-contrastBorder, var(--vscode-descriptionForeground)); }
+.node.event rect { stroke: var(--vscode-charts-blue, var(--vscode-focusBorder)); }
+.node.handler rect { stroke-width: 2; }
+.node.instance rect { stroke-width: 2; fill: var(--vscode-sideBar-background); }
+.node.selected rect, .node:focus-visible rect { stroke: var(--vscode-focusBorder); stroke-width: 3; }
+.node.marked rect { stroke: var(--vscode-editorError-foreground); stroke-width: 3; }
+.subtitle { fill: var(--vscode-descriptionForeground); font-size: 11px; }
+.link path { fill: none; stroke: var(--vscode-descriptionForeground); stroke-width: 1.6; }
+.link.emit path { stroke: var(--vscode-charts-blue, var(--vscode-focusBorder)); }
+.link.marked path { stroke: var(--vscode-editorError-foreground); stroke-width: 3.6; }
+.link.dashed path { stroke-dasharray: 5 4; }
+.link text { paint-order: stroke; stroke: var(--vscode-editor-background); stroke-width: 4px; font-size: 11px; }
+marker path { fill: var(--vscode-descriptionForeground); }
+@media (max-width: 640px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  aside { max-height: 27vh; border-left: 0; border-top: 1px solid var(--vscode-panel-border); }
+}
+/* Semantic component presentation, using VS Code theme tokens. */
+header { gap: .35rem .65rem; padding: .5rem .65rem; }
+select, input, button { border-radius: 4px; }
+#viewport { background-color: var(--vscode-editor-background); background-image: radial-gradient(var(--vscode-panel-border, #555) .65px, transparent .65px); background-size: 18px 18px; }
+main.inspector-hidden { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
+main.inspector-hidden aside { display:none; }
+.node { --accent: var(--vscode-charts-blue, #6794cf); }
+.node.instance { --accent: var(--vscode-charts-blue, #6794cf); }
+.node.storage { --accent: var(--vscode-charts-green, #59aa8c); }
+.node.event, .node.handler { --accent: var(--vscode-charts-purple, #ae8acb); }
+.node.method { --accent: var(--vscode-charts-orange, #c99c5c); }
+.node .node-body { stroke: var(--accent); stroke-width: 1.4; fill: var(--vscode-editorWidget-background); }
+.node.instance .node-body { fill: color-mix(in srgb, var(--accent) 10%, var(--vscode-editor-background)); }
+.node.container .node-body { fill: color-mix(in srgb, var(--accent) 4%, var(--vscode-editor-background)); stroke: color-mix(in srgb, var(--accent) 55%, var(--vscode-editor-background)); stroke-dasharray: 6 3; }
+.node .separator { stroke: var(--accent); opacity:.5; }
+.node .node-name { font-weight: 600; font-size: 14px; }
+.node .subtitle { fill: var(--vscode-descriptionForeground); font-size: 11px; }
+.node .port { fill: var(--vscode-charts-green, #59aa8c); stroke: var(--vscode-editor-background); stroke-width: 1; }
+.node .port-label { font-size: 11px; }
+.node.selected .node-body, .node:focus-visible .node-body { stroke: var(--vscode-focusBorder); stroke-width: 3; }
+.node.marked .node-body { stroke: var(--vscode-editorError-foreground); stroke-width: 3; }
+.link path { stroke-width: 1.6; stroke-linejoin: round; }
+.link.reference path { stroke: var(--vscode-charts-green, #59aa8c); }
+.link.indirectCall path, .link.computedInput path { stroke: var(--vscode-charts-orange, #c99c5c); }
+.link.taskEnable path { stroke: var(--vscode-charts-green, #59aa8c); stroke-dasharray: 4 3; }
+.link.taskDisable path { stroke: var(--vscode-charts-red, #d16969); stroke-dasharray: 4 3; }
+.link.related path { stroke-width: 3; }
+.link.marked path { stroke: var(--vscode-editorError-foreground); stroke-width: 3.6; }
+.link .port-edge { display:none; }
+.link .edge-label { opacity:0; }
+.link.related .edge-label:not(.port-edge), .link.marked .edge-label, .link:hover .edge-label:not(.port-edge) { opacity:1; }
+.overview .subtitle, .overview .port-label, .overview .edge-label { visibility:hidden; }
+.node.type { --accent: var(--vscode-charts-purple, #ae8acb); }
+header label[hidden] { display: none; }
+.sequence-frame rect { fill: var(--vscode-editorWidget-background); fill-opacity: .55; stroke: var(--vscode-panel-border); }
+.sequence-frame[data-frame-kind="loop"] rect { stroke: var(--vscode-charts-blue, var(--vscode-focusBorder)); }
+.sequence-frame[data-frame-kind="branch"] rect, .sequence-frame[data-frame-kind="optional"] rect { stroke-dasharray: 4 3; }
+.sequence-lifeline { stroke: var(--vscode-descriptionForeground); stroke-dasharray: 5 5; opacity: .6; }
+.sequence-message path { fill: none; stroke: var(--vscode-descriptionForeground); stroke-width: 1.5; }
+.sequence-message.dashed path { stroke-dasharray: 5 4; }
+.sequence-message[role="button"] { cursor: pointer; }
+.sequence-message:focus-visible path { stroke: var(--vscode-focusBorder); stroke-width: 3; }
+.sequence-message text, .sequence-note, .sequence-label { paint-order: stroke; stroke: var(--vscode-editor-background); stroke-width: 4px; }
+.sequence-note { fill: var(--vscode-descriptionForeground); }
+.sequence-label { font-weight: 600; }
+.sequence-exit rect { stroke: var(--vscode-editor-foreground); fill: var(--vscode-editorWidget-background); stroke-width: 2; }
+.sequence-transfer { fill: var(--vscode-editor-foreground); }
+.sequence-exit text { font-weight: 600; paint-order: stroke; stroke: var(--vscode-editor-background); stroke-width: 4px; }
+.sequence-dispatch { cursor: pointer; }
+.sequence-dispatch rect { fill: var(--vscode-editorWidget-background); stroke: var(--vscode-panel-border); }
+.sequence-dispatch:focus-visible rect, .sequence-dispatch:hover rect { stroke: var(--vscode-focusBorder); }
+
+/* Sequence-specific presentation; semantic graph views remain unchanged. */
+.sequence-activation { fill: var(--vscode-charts-blue, #5793ca); fill-opacity: .35; stroke: var(--vscode-charts-blue, #5793ca); stroke-width: 1; pointer-events: none; }
+.sequence-frame rect { fill-opacity: .13; }
+.sequence-frame[data-frame-kind="choice"] rect, .sequence-frame[data-frame-kind="elseIf"] rect { stroke: var(--vscode-charts-orange, #c99c5c); }
+.sequence-frame-tab { fill: var(--vscode-editorWidget-background); stroke: var(--vscode-panel-border); }
+.sequence-frame-tab[data-frame-kind="choice"], .sequence-frame-tab[data-frame-kind="elseIf"] { stroke: var(--vscode-charts-orange, #c99c5c); }
+.sequence-tag { font-size: 11px; font-weight: 700; }
+.sequence-label { font-size: 12px; font-weight: 500; }
+.sequence-recipient { font-size: 11px; fill: var(--vscode-descriptionForeground); }
+.sequence-message[data-message-kind="return"] path { opacity: .65; }
+.sequence-message[data-message-kind="return"] text { font-size: 11px; fill: var(--vscode-descriptionForeground); }
+.sequence-message[data-message-kind="emit"] path, .sequence-message[data-message-kind="handler"] path { stroke: var(--vscode-charts-purple, #ae8acb); }
+.sequence-message[data-message-kind="indirectCall"] path { stroke: var(--vscode-charts-orange, #c99c5c); }
+.sequence-exit rect { stroke: var(--vscode-charts-orange, #c99c5c); }

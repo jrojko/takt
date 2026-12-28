@@ -1,0 +1,9 @@
+program Audit
+{
+    time observed;
+    void Takt()
+    {
+        observed = ADD_TIME(IN1: 5s, in1: 2s, IN2: 1s);
+        observed = ADD_TIME(IN1: 5s);
+    }
+}

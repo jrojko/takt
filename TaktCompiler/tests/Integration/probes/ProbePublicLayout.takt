@@ -1,0 +1,58 @@
+// Layout probe for D-074 phase B (compile only): how Mosaic lays out the members of a published struct, of an array of
+// such structs and of separate roots in the R zone (.map). Read the .map of the F2 and K builds.
+struct In
+{
+    bool x;
+    int y;
+}
+
+struct S
+{
+    bool a;
+    byte b;
+    bool c;
+    bool d;
+    short e;
+    bool f;
+    int g;
+    float h;
+    string[8] t;
+    bool[3] fl;
+    In inner;
+    byte last;
+}
+
+struct P
+{
+    bool a;
+    bool b;
+}
+
+struct W
+{
+    bool a;
+    int b;
+}
+
+[Public] global S one;
+[Public] global S[3] arr;
+[Public("n0", "n1", "n2")] global S[3] named;
+[Public("p0", "p1", "p2", "p3")] global P[4] pair;
+[Public("w0", "w1", "w2")] global W[3] wide;
+[Public] global bool[10] bits;
+
+global int mode;
+
+program Main
+{
+    void Takt()
+    {
+        one.b = (byte)mode;
+        arr[1].b = one.b;
+        named[2].b = arr[1].b;
+        pair[3].a = named[2].c;
+        wide[2].b = mode;
+        bits[9] = pair[3].a;
+        one.fl[1] = bits[9];
+    }
+}

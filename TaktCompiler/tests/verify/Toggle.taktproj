@@ -1,0 +1,6 @@
+{
+  "name": "Toggle",
+  "target": "F2",
+  "sources": ["Toggle.takt"],
+  "output": "out"
+}

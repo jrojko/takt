@@ -1,0 +1,89 @@
+namespace Lighting
+{
+    enum Scene : byte { Off, Automatic, Service }
+    enum LightState : byte { Dark, Occupied, Holding, Service }
+
+    struct ZoneConfig
+    {
+        uint darkBelow;
+        uint holdSteps;
+    }
+
+    interface IZone
+    {
+        void Apply(Scene scene, bool presence, uint lux);
+        bool IsOn();
+    }
+
+    type OccupancyLight : IZone
+    {
+        in ZoneConfig config;
+        out bool lamp;
+        LightState state;
+        uint remaining;
+
+        void Apply(Scene scene, bool presence, uint lux)
+        {
+            if (scene == Scene.Service)
+            {
+                state = LightState.Service;
+                remaining = 0;
+            }
+            else if (scene == Scene.Off || lux >= config.darkBelow)
+            {
+                state = LightState.Dark;
+                remaining = 0;
+            }
+            else if (presence)
+            {
+                state = LightState.Occupied;
+                remaining = config.holdSteps;
+            }
+            else if (remaining > 0)
+            {
+                state = LightState.Holding;
+                remaining = remaining - 1;
+            }
+            else
+            {
+                state = LightState.Dark;
+            }
+
+            lamp = state != LightState.Dark;
+        }
+
+        bool IsOn() { return lamp; }
+    }
+
+    type GuideLight : IZone
+    {
+        out bool lamp;
+        uint darkBelow;
+
+        void Apply(Scene scene, bool presence, uint lux)
+        {
+            lamp = scene == Scene.Service || (scene == Scene.Automatic && lux < darkBelow);
+        }
+
+        bool IsOn() { return lamp; }
+    }
+
+    type LightingGroup
+    {
+        // One group can contain different zone types through interface references.
+        ref IZone[] zones;
+
+        uint Apply(Scene scene, bool presence, uint lux)
+        {
+            uint mask = 0;
+            uint bit = 1;
+            foreach (ref IZone zone in zones)
+            {
+                zone.Apply(scene, presence, lux);
+                if (zone.IsOn()) mask = mask | bit;
+                bit = bit << 1;
+            }
+            return mask;
+        }
+    }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Takt Web Designer</title>
+  <link rel="stylesheet" href="../runtime/style.css">
+  <style>
+    html, body { margin: 0; }
+    html.design, html.design body { overflow: hidden; }
+    html.measure .design-hidden { display: none !important; }
+    html.touch { scrollbar-width: none; }
+    html.design :is(.column, .row, .grid):empty { min-height: 64px; border: 1px dashed #aab4bd; border-radius: 8px; display: grid; place-items: center; }
+    html.design :is(.column, .row, .grid):empty::after { content: var(--empty-text); color: #7a858f; font: 12px "Segoe UI", sans-serif; }
+    .designer-error { padding: 8px 10px; border: 1px dashed #c42b1c; border-radius: 6px; background: #fde7e9; color: #8a1c12; font: 12px/1.4 "Segoe UI", sans-serif; }
+  </style>
+  <script type="module" src="surface.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+(* The simplest forms of operations. The complete grammar determines precedence and chaining. *)
+arithmeticPrefixDoc = ( "+" | "-" ), operand ;
+arithmeticBinaryDoc = leftOperand, ( "+" | "-" | "*" | "/" | "%" ), rightOperand ;
+logicPrefixDoc = "!", operand ;
+logicBinaryDoc = leftOperand, ( "&&" | "||" | "&" | "^" | "|" ), rightOperand ;
+bitOperationDoc = "~", operand | leftOperand, ( "&" | "^" | "|" | "<<" | ">>" ), rightOperand ;
+bitSelectionDoc = bitValue, "[", expression, [ "..", expression | "," ], "]" ;
+comparisonChainDoc = operand, comparison, operand, comparison, operand, { comparison, operand } ;

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-labelledby="title">
+  <title id="title">Schematický půdorys přízemí</title>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#dfE6da" stroke-width="1"/>
+    </pattern>
+    <pattern id="boards" width="24" height="12" patternUnits="userSpaceOnUse">
+      <rect width="24" height="12" fill="#efe9d8"/>
+      <path d="M0 11.5h24M12 0v6M4 6v6" stroke="#ded7c3" stroke-width=".7"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="540" fill="#edf0e7"/>
+  <rect x="14" y="14" width="772" height="512" rx="8" fill="url(#grid)" stroke="#d4dfd1"/>
+  <path d="M72 90H729V451H72Z" fill="#f3f0e2" stroke="#c7d1c6" stroke-width="20" opacity=".8"/>
+  <path d="M72 90h330v215H72zM72 305h261v146H72zM500 293h229v158H500z" fill="url(#boards)"/>
+  <path d="M402 90h327v203H402z" fill="#e1e9de"/>
+  <path d="M333 305h167v146H333z" fill="#e7ebdf"/>
+  <path d="M72 90H729V451H72ZM402 90v199M72 305h261v146M729 293H500v158" fill="none" stroke="#506358" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M381 305h42M457 293h43" fill="none" stroke="#506358" stroke-width="7"/>
+  <g stroke="#c1d9d3" stroke-width="10">
+    <path d="M125 90h164M568 90h106M729 121v62M72 143v85M105 451h110M653 451h68"/>
+  </g>
+  <g stroke="#76928b" stroke-width="1.5">
+    <path d="M125 90h164M568 90h106M729 121v62M72 143v85M105 451h110M653 451h68"/>
+  </g>
+  <path d="M308 305v-47m0 0a47 47 0 0 0-47 47M510 293v-44m0 0a44 44 0 0 1 44 44M333 371h-44m0 0a44 44 0 0 1 44-44M500 376h44m0 0a44 44 0 0 1-44 44M425 451v-47m0 0a47 47 0 0 1 47 47" fill="none" stroke="#9eaa98" stroke-width="1.4"/>
+  <g fill="#c6d1bc" stroke="#9da996" stroke-width="1.2">
+    <rect x="101" y="117" width="129" height="30" rx="6"/>
+    <rect x="101" y="117" width="25" height="70" rx="6"/>
+    <rect x="258" y="166" width="78" height="48" rx="13" fill="#d9cdb4"/>
+    <rect x="455" y="114" width="205" height="33" rx="3"/>
+    <rect x="676" y="114" width="29" height="105" rx="2"/>
+    <rect x="482" y="191" width="123" height="40" rx="5" fill="#d6ddcb"/>
+    <rect x="96" y="327" width="49" height="89" rx="4"/>
+    <rect x="210" y="328" width="76" height="77" rx="5" fill="#ddd5be"/>
+    <path d="M220 345h57M228 333v11M268 333v11" fill="none"/>
+    <rect x="552" y="315" width="115" height="31" rx="4" fill="#d9cdb4"/>
+    <rect x="677" y="316" width="30" height="44" rx="4"/>
+    <rect x="355" y="391" width="18" height="40" rx="2"/>
+    <path d="M149 127v10m36-10v10m282-15h36m55 0h46m85 31v32" fill="none"/>
+  </g>
+  <g fill="#3e5549" font-family="system-ui, sans-serif" font-size="17" font-weight="550" text-anchor="middle">
+    <text x="231" y="256">Obývací pokoj</text>
+    <text x="551" y="260">Kuchyň</text>
+    <text x="195" y="429">Ložnice</text>
+    <text x="633" y="407">Pracovna</text>
+    <text x="414" y="380">Chodba</text>
+    <text x="450" y="488">Vstup</text>
+  </g>
+  <g fill="none" stroke="#637b6d" stroke-width="2">
+    <path d="M746 61V32l-7 12m7-12 7 12M63 492h80m-80-4v8m80-8v8"/>
+  </g>
+  <text x="746" y="78" fill="#526658" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">S</text>
+</svg>

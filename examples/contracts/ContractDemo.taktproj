@@ -1,0 +1,9 @@
+{
+  "web": "web",
+  "name": "ContractDemo",
+  "target": "F2",
+  "sources": ["ContractDemo.takt"],
+  "contracts": ["WaterTank.contract.json", "Message.contract.json"],
+  "homeAssistant": { "plcTimeZone": "Europe/Prague" },
+  "output": "out"
+}

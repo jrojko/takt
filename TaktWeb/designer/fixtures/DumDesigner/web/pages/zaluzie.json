@@ -1,0 +1,77 @@
+{
+  "id": "zaluzie",
+  "title": "Žaluzie",
+  "description": "Přehled polohy žaluzií v domě a ovládání vybraného zařízení.",
+  "state": {
+    "selected": {
+      "type": "component",
+      "initial": "Dum.zaluzie[0]"
+    },
+    "filter": {
+      "type": "string",
+      "initial": ""
+    }
+  },
+  "body": {
+    "type": "grid",
+    "layout": "plan",
+    "children": [
+      {
+        "type": "panel",
+        "title": "Všechny žaluzie",
+        "children": [
+          {
+            "type": "search",
+            "label": "Hledat žaluzii nebo místnost",
+            "state": "filter"
+          },
+          {
+            "type": "repeat",
+            "query": {
+              "profile": "cover"
+            },
+            "template": {
+              "type": "widget",
+              "widget": "dum.blindRow",
+              "inputs": {
+                "device": {
+                  "ref": "item",
+                  "key": "id"
+                },
+                "name": {
+                  "ref": "item",
+                  "key": "name"
+                }
+              },
+              "on": {
+                "select": {
+                  "kind": "select",
+                  "key": "selected",
+                  "value": {
+                    "ref": "event"
+                  }
+                }
+              }
+            },
+            "groupBy": "group",
+            "filter": {
+              "ref": "state",
+              "key": "filter"
+            }
+          }
+        ]
+      },
+      {
+        "type": "detail",
+        "selection": {
+          "ref": "state",
+          "key": "selected"
+        },
+        "empty": "Vyberte žaluzii ze seznamu.",
+        "variants": {
+          "cover": "dum.blindDetail"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+program Audit
+{
+    int[2] slots;
+    int index;
+    int Change() { index = 1; return 73; }
+    void Takt() { index = 0; slots[index] = Change(); }
+}

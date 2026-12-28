@@ -1,0 +1,138 @@
+// Runtime test (tests/Integration/test_publicstructs.py): [Public] / [PublicOut] on a struct and an array (D-074).
+// A published struct or array lives in the PUBLIC mirror (<name>.public.st) as structures of cells; Mosaic lists every member in
+// .pub under the Takt path (ezs.ok, zal_103.cmd, lamps[2].on ...), and the program reaches the cells through their paths.
+
+global int  mode;                         // test input (written over EPSNET by the test)
+global int  idx;                          // test input: run-time index
+
+enum Zone : byte { None, Hall, Kitchen, Garden }
+
+struct Blind
+{
+    byte cmd;                             // command from the web (written from outside)
+    byte sp;
+    [PublicOut] byte pos;                 // state, written by the program only
+    [PublicOut] bool up;
+    [NotPublic] int secret;               // lives in the mirror without a directive
+    string[8] label = "none";
+}
+
+struct Status
+{
+    bool ok;
+    int  counter;
+    Blind first;                          // nested struct
+    int[3] history;                       // array member
+}
+
+[Public] global Status status;            // the whole struct is published: status.ok, status.first.cmd, status.history[2] ...
+
+[Public("blind_a", "blind_b", "blind_c")] global Blind[3] blinds;      // every element is a root of its own
+
+[Public] global bool[4] lamps;            // plain array: lamps[0] .. lamps[3]
+
+[PublicOut] global float temperature = 21.5;     // PUBLIC_OUT scalar
+
+struct Gauge { float level; int count; }
+[PublicOut] global Gauge gauge;           // an output as a whole: {PUBLIC_OUT} on the root, members are PUB_INOUT in .pub (direction in .pux)
+
+[Public("zones", Names = Zone)] global bool[4] zoneLit;                // one root, members named by the enumerators
+
+// D-074 phase B: a published struct is bound to a ref port or passed by ref; the Takt struct is laid out as the ST mirror structure
+struct Panelled
+{
+    byte cmd;
+    byte outv;
+    bool flag;
+    int n;
+    string[6] txt;
+    short s16;
+    bool flag2;
+}
+
+[Public] global Panelled pan;
+[Public("q0", "q1")] global Panelled[2] qs;
+[Public] global Panelled[2] qa;
+
+type PanelWork
+{
+    ref Panelled p;
+    int ticks;
+
+    void Takt()
+    {
+        p.outv = (byte)(p.cmd + 1);
+        p.flag = p.cmd > 3;
+        p.flag2 = !p.flag;
+        p.txt = "ref";
+        p.s16 = (short)(-(int)p.cmd);
+        ticks = ticks + 1;
+    }
+}
+
+void Bump(ref Panelled x) { x.n = x.n + 1000; }
+
+global byte padOdd;                        // puts the next global on an odd address (block copy of a struct at an odd byte)
+global Panelled mirror2;
+global int sumByValue;
+
+int SumOf(Panelled x) { return x.n + (int)x.cmd + (int)x.s16; }
+
+global Blind[3] keep;                        // a copy kept by the program
+global int sumUp;
+global int cmdSeen;
+global int copyCheck;
+global int firstSecret;
+global byte posRead;
+
+program Main
+{
+    int cycles;
+    PanelWork w0 = { p = pan };
+    PanelWork w1 = { p = qs[1] };
+    PanelWork w2 = { p = qa[1] };
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        status.counter = status.counter + 1;
+        status.ok = mode != 9;
+        status.history[1] = cycles;
+
+        // constant indexes: the cells themselves
+        blinds[0].pos = 10;
+        blinds[1].pos = (byte)(blinds[1].cmd + 1);
+        blinds[2].up = blinds[2].cmd == 1;
+        blinds[2].secret = 77;
+
+        // run-time index: through a table of pointers
+        cmdSeen = blinds[idx].cmd;
+        blinds[idx].sp = (byte)(cmdSeen + 100);
+        lamps[idx] = mode == 1;
+
+        // whole-struct copy to and from a published element, member by member
+        keep[0] = blinds[2];
+        keep[1].cmd = 5;
+        blinds[1].secret = keep[0].secret > 0 ? 1 : 0;
+        status.first = keep[1];
+        firstSecret = status.first.secret;
+        copyCheck = keep[0].secret;
+        posRead = status.first.pos;
+
+        w0.Takt();
+        w1.Takt();
+        w2.Takt();
+        mirror2 = pan;                          // block copy from a published struct to a global
+        qs[0] = mirror2;                        // and back into a published one
+        sumByValue = SumOf(pan);                // by value: block copy into the parameter block
+        if (mode == 3) { Bump(ref pan); Bump(ref qs[1]); Bump(ref qa[1]); mode = 4; }
+
+        temperature = temperature + 0.5;
+        gauge.level = temperature;
+        gauge.count = cycles;
+        zoneLit[(int)Zone.Kitchen] = mode == 2;
+        zoneLit[(int)Zone.Garden] = zoneLit[(int)Zone.Kitchen];
+        sumUp = 0;
+        for (int i = 0; i < 4; i = i + 1) { if (lamps[i]) sumUp = sumUp + 1; }
+    }
+}

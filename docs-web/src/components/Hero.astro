@@ -1,0 +1,41 @@
+---
+import { Code } from 'astro-expressive-code/components';
+import source from '../../../examples/handbook/Takt.takt?raw';
+import { chapterPath, webPath } from '../../scripts/deployment.mjs';
+const code = source.trimEnd();
+const lang = Astro.currentLocale === 'cs' ? 'cs' : 'en';
+const link = (id: string) => webPath(chapterPath(id, lang));
+const text = {
+  cs: {
+    kicker: 'JAZYK PRO PLC FOXTROT', deck: ['Čitelný kód pro\u00a0řízení.', 'Od první smyčky až\u00a0po\u00a0PLC.'],
+    summary: 'Komponenty, typované porty a nativní procesy v jazyce se syntaxí blízkou C#. Projekt přeložíš a spustíš v Mosaicu.',
+    start: 'První projekt', explore: 'Prozkoumat jazyk', example: 'Ukázka', process: 'CYKLUS PLC · P0',
+    metric: '01 / CYKLUS', caption: 'Výstup se přepne v každém taktu.', route: 'Překlad programu',
+  },
+  en: {
+    kicker: 'A LANGUAGE FOR FOXTROT PLCS', deck: ['Readable code for\u00a0control.', 'From the first loop to\u00a0the\u00a0PLC.'],
+    summary: 'Components, typed ports and native processes in a language with a syntax close to C#. You compile and run the project in Mosaic.',
+    start: 'First project', explore: 'Explore the language', example: 'Example', process: 'PLC CYCLE · P0',
+    metric: '01 / CYCLE', caption: 'The output toggles in every cycle.', route: 'Compiling a program',
+  },
+}[lang];
+---
+<div class="takt-home">
+  <div class="takt-hero">
+    <div class="takt-intro">
+      <p class="takt-kicker"><span></span> {text.kicker}</p>
+      <h1 id="_top" data-page-title>Takt<span>.</span></h1>
+      <p class="takt-deck">{text.deck[0]}<br />{text.deck[1]}</p>
+      <p class="takt-summary">{text.summary}</p>
+      <div class="takt-actions"><a class="primary" href={link('prvni-projekt')}>{text.start} <span aria-hidden="true">→</span></a><a href={link('skalarni-typy')}>{text.explore}</a></div>
+    </div>
+    <div class="takt-example">
+      <div class="takt-terminal"><span class="led"></span><strong>{text.example}</strong><span>{text.process}</span></div>
+      <Code code={code} lang="takt" title="Takt.takt" />
+      <p><span class="example-metric">{text.metric}</span><span>{text.caption}</span></p>
+    </div>
+  </div>
+  <div class="takt-route" aria-label={text.route}>
+    <span><b>01</b> Takt</span><span aria-hidden="true">→</span><span><b>02</b> xPRO</span><span aria-hidden="true">→</span><span><b>03</b> Mosaic</span><span aria-hidden="true">→</span><span><b>04</b> Foxtrot</span>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+[HaSwitch(Name = "Test switch", Id = "demo-switch")]
+global bool command;
+
+[PublicOut]
+global bool indicator;
+
+program
+{
+    [Cycle]
+    void Takt()
+    {
+        indicator = command;
+    }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "ShortCircuit",
+  "target": "F2",
+  "sources": ["ShortCircuit.takt"]
+}

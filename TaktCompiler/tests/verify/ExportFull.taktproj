@@ -1,0 +1,12 @@
+{
+  "name": "ExportFull",
+  "target": "F2",
+  "sources": ["ExportFull.takt"],
+  "export": {
+    "strategy": "full",
+    "segments": [
+      { "name": "fast", "period": 100 },
+      { "name": "slow", "period": 1000 }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+// Runtime test (tests/Integration/test_cycletime.py): the time base of the PLC cycle (D-082):
+// Cycle.Now, Cycle.Delta, Cycle.Count, Cycle.First and elapsed(start). The PLC checks every cycle itself and counts
+// the violations; the test reads the counters and drives the conditions.
+global int Load = 20000;        // iterations of the busy loop: the cycle takes a measurable time
+global bool Run;                // starts a measurement of elapsed()
+global time HostStart;          // any value of the counter, also one from before a wrap (written by the test)
+
+global uint Cycles;             // counted by the program itself
+global uint CountSeen;          // Cycle.Count of the last cycle
+global uint CountErrors;
+global int FirstHits;
+global int FirstErrors;         // Cycle.First differs from firstCycle()
+global time FirstDelta = 99ms;
+global uint FirstCount;
+global uint StartupCount = 99;
+global time StartupDelta = 99ms;
+global time StartupNow;
+global time SinceStartup;       // elapsed(StartupNow) in the first cycle
+
+global int NowChanges;          // Cycle.Now differs between two reads of one cycle
+global int DeltaErrors;         // Cycle.Delta differs from the difference of two starts
+global time MinDelta = 24d;
+global time MaxDelta;
+global time NowSeen;
+global uint Sink;
+
+global time Elapsed;            // elapsed(start) of the running measurement
+global time Measured;           // duration() of the same condition
+global int ElapsedErrors;       // elapsed() and duration() differ
+global int Reached;             // cycles with elapsed(start) >= 500ms
+global time ReachedAt;
+
+global time Zero;               // elapsed(Cycle.Now)
+global time Second;             // elapsed(Cycle.Now - 1s)
+global time Largest;            // elapsed(Cycle.Now - 2147483647ms)
+global time Beyond;             // elapsed(Cycle.Now + 1ms): 2^32 - 1 ms, stops at the largest time
+global time Half;               // elapsed(Cycle.Now - 2147483647ms - 1ms): 2^31 ms, stops too
+global time FromHost;           // elapsed(HostStart)
+global time HostNow;            // Cycle.Now of the cycle which computed FromHost
+global time Nested;             // elapsed() inside a call and a larger expression
+
+time Age(time start) { return elapsed(start); }
+
+type Probe
+{
+    time now;
+    uint count;
+    void Sample() { now = Cycle.Now; count = Cycle.Count; }
+}
+
+program CycleTime
+{
+    Probe left;
+    Probe right;
+    time previous;
+    time started;
+
+    [Startup]
+    void Setup()
+    {
+        StartupCount = Cycle.Count;
+        StartupDelta = Cycle.Delta;
+        StartupNow = Cycle.Now;
+    }
+
+    void Takt()
+    {
+        time a = Cycle.Now;
+        Cycles = Cycles + 1;
+        CountSeen = Cycle.Count;
+        if (CountSeen != Cycles) { CountErrors = CountErrors + 1; }
+        if (Cycle.First != firstCycle()) { FirstErrors = FirstErrors + 1; }
+        if (Cycle.First)
+        {
+            FirstHits = FirstHits + 1;
+            FirstDelta = Cycle.Delta;
+            FirstCount = Cycle.Count;
+            SinceStartup = elapsed(StartupNow);
+        }
+        else
+        {
+            if (Cycle.Delta != a - previous) { DeltaErrors = DeltaErrors + 1; }
+            if (Cycle.Delta < MinDelta) { MinDelta = Cycle.Delta; }
+            if (Cycle.Delta > MaxDelta) { MaxDelta = Cycle.Delta; }
+        }
+        previous = a;
+
+        for (int i = 0; i < Load; i = i + 1) { Sink = Sink + (uint)i; }
+        left.Sample();
+        right.Sample();
+        if (Cycle.Now != a || left.now != a || right.now != a || left.count != right.count) { NowChanges = NowChanges + 1; }
+        NowSeen = a;
+
+        if (rising(Run)) { started = Cycle.Now; ReachedAt = 0ms; Reached = 0; }
+        Measured = duration(Run);
+        if (Run)
+        {
+            Elapsed = elapsed(started);
+            if (Elapsed != Measured) { ElapsedErrors = ElapsedErrors + 1; }
+            if (elapsed(started) >= 500ms)
+            {
+                if (Reached == 0) { ReachedAt = Elapsed; }
+                Reached = Reached + 1;
+            }
+        }
+
+        Zero = elapsed(Cycle.Now);
+        Second = elapsed(Cycle.Now - 1s);
+        Largest = elapsed(Cycle.Now - 2147483647ms);
+        Beyond = elapsed(Cycle.Now + 1ms);
+        Half = elapsed(Cycle.Now - 2147483647ms - 1ms);
+        FromHost = elapsed(HostStart);
+        HostNow = Cycle.Now;
+        Nested = Age(Cycle.Now - Age(Cycle.Now - 3ms)) + elapsed(Cycle.Now - 4ms);
+    }
+}

@@ -1,0 +1,10 @@
+program House
+{
+    [Public]
+    bool Temperature;
+
+    [Public]
+    bool temperature;
+
+    void Takt() { }
+}

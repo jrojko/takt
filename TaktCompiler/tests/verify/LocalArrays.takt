@@ -1,0 +1,121 @@
+// Local arrays (tests/Integration/test_localarrays.py, D-036): layout in the Y frame as the ST compiler writes it,
+// elements with constant and run-time index, start value zero or the initializer's constants (table + SRC/MOV).
+
+global int idx;                         // test input 0..3
+global int seed = 77;                   // garbage written into the frame after use
+
+int Twice(int n)
+{
+    int[4] t;                           // local array of a free function
+    t[n] = n * 2;
+    return t[n] * 10 + t[3 - n];
+}
+
+program La
+{
+    int cycles;
+    int sum;
+    int sumShort;
+    float sumFloat;
+    int bits;
+    bool afterBool;
+    int bigSum;
+    int funcResult;
+    int zeroSum;
+    int initSum;
+    int initIdx;
+    int shortSum;
+    short shortIdx;
+    float floatInit;
+    int boolInit;
+    int byteSum;
+    time timeSum;
+    int reinit;
+
+    int CheckZero()
+    {
+        int[12] fresh;                  // 48 bytes: zero table over several lines
+        bool[10] flags;
+        bool tail;
+        int s = 0;
+        foreach (int x in fresh) s = s + x;
+        for (int k = 0; k < 10; k = k + 1)
+        {
+            if (flags[k]) s = s + 1000;
+        }
+        if (tail) s = s + 100000;
+        // leave garbage for the next call (the second call in Takt() uses the same frame position)
+        for (int k = 0; k < 12; k = k + 1) fresh[k] = seed;
+        for (int k = 0; k < 10; k = k + 1) flags[k] = true;
+        tail = true;
+        return s;
+    }
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+
+        int[4] w;
+        w[1] = 11;
+        w[idx] = w[idx] + 22;
+        sum = w[0] + w[1] * 2 + w[2] * 3 + w[3] * 4;
+
+        short[3] s;
+        s[2] = -5;
+        int j = idx % 3;
+        s[j] = s[j] + 1;
+        sumShort = s[0] + s[1] * 2 + s[2] * 3;
+
+        float[2] f;
+        f[idx % 2] = 1.5;
+        f[1] = f[1] + 0.25;
+        sumFloat = f[0] + f[1] * 2.0;
+
+        bool[10] b;
+        bool after = true;              // bool right after a bool array: aligned in the frame
+        b[3] = true;
+        b[idx + 4] = true;
+        bits = 0;
+        for (int k = 0; k < 10; k = k + 1)
+        {
+            if (b[k]) bits = bits + k + 1;
+        }
+        afterBool = after;
+
+        byte[20] big;
+        big[19] = 7;
+        big[idx] = 3;
+        bigSum = 0;
+        foreach (byte v in big) bigSum = bigSum + v;
+
+        // initializers: constants copied from a table (D-036)
+        int[4] init = [5, -6, 7, 100000];
+        initSum = init[0] + init[1] * 2 + init[2] * 3 + init[3] * 4;
+        initIdx = init[idx];
+        short[3] si = [-2, 300, 7];
+        shortSum = si[0] + si[1] * 2 + si[2] * 3;
+        shortIdx = si[idx % 3];
+        float[2] fi = [1.25, -0.5];
+        floatInit = fi[0] + fi[1] * 2.0 + fi[idx % 2];
+        bool[10] bi = [true, false, true, false, false, false, false, false, true, true];
+        boolInit = 0;
+        for (int k = 0; k < 10; k = k + 1)
+        {
+            if (bi[k]) boolInit = boolInit + k + 1;
+        }
+        byte[3] byi = [255, 1, 128];
+        byteSum = byi[0] + byi[1] + byi[2];
+        time[2] ti = [500ms, 2s];
+        timeSum = ti[0] + ti[1];
+        reinit = 0;
+        for (int r = 0; r < 3; r = r + 1)
+        {
+            int[2] acc = [10, 20];          // initialised again in every iteration
+            acc[0] = acc[0] + r;
+            reinit = reinit + acc[0] + acc[1];
+        }
+        funcResult = Twice(idx);
+        zeroSum = CheckZero();
+        zeroSum = zeroSum + CheckZero();   // same frame position right after the first call
+    }
+}

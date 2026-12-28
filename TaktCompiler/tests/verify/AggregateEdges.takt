@@ -1,0 +1,254 @@
+// Runtime test (tests/Integration/test_aggregateedges.py): the limits of the aggregates from D-060 - NaN and infinities
+// in float and double, overflow and widening of integer sums, unsigned extrema, 'ref T[]' and a static hierarchy of
+// groups. Compute() runs once per rising edge of Step; the test writes the inputs before it.
+global bool Step;
+global float F0;            global float F1;            global float F2;        global float F3;
+global double D0;           global double D1;           global double D2;       global double D3;
+global int I0;              global int I1;              global int I2;          global int I3;
+global uint U0;             global uint U1;             global uint U2;         global uint U3;
+global bool H0;             global bool H1;             global bool H2;         global bool H3;     global bool H4;
+
+global int Steps;
+global int Trace;
+
+// float and double
+global float FMin;          global float FMax;          global float FSum;      global double FAvg;
+global double DMin;         global double DMax;         global double DSum;     global double DAvg;
+global float MethodMin;     global int MinReads;        global float MethodMax; global int MaxReads;
+global int Positive;        global int AtLeast;         global bool AnyBelow;   global bool AllAtLeast;
+global float SliceMin;      global float SliceMax;      global float SliceSum;  global double SliceAvg;
+global float BlankMin;      global float BlankSum;
+// integers
+global int ISum;            global int IMin;            global int IMax;        global double IAvg;
+global uint USum;           global uint UMin;           global uint UMax;       global double UAvg;
+global int ByteSum;         global int ShortSum;        global int SbyteSum;    global int UshortSum;
+global int ByteMin;         global int ByteMax;         global int SbyteMin;    global int SbyteMax;
+global double ByteAvg;      global double ShortAvg;
+// hierarchy
+global float HouseLow;      global float HouseHigh;     global float HouseTotal;
+global bool HouseOk;        global bool HouseAlarm;
+global int LowTrace;        global int HighTrace;       global int TotalTrace;  global int OkTrace;
+global int AlarmTrace;      global int ResetTrace;      global int Resets;
+global float TwiceTotal;    global float TwiceLow;
+global int EmptyTotal;      global bool EmptyOk;        global bool EmptyAlarm; global int EmptyTraces;
+global int StoreTotal;      global bool StoreOk;        global bool StoreAlarm;
+
+struct IntCell
+{
+    int value;
+}
+
+struct UintCell
+{
+    uint value;
+}
+
+struct Ints
+{
+    IntCell[4] items;
+}
+
+struct Uints
+{
+    UintCell[4] items;
+}
+
+struct Narrow
+{
+    byte b;
+    short s;
+    sbyte sb;
+    ushort us;
+}
+
+interface IReading
+{
+    void Reset();
+    [Aggregate(min)] float Low();
+    [Aggregate(max)] float High();
+    [Aggregate(sum)] float Total();
+    [Aggregate(all)] bool Ok();
+    [Aggregate(any)] bool Alarm();
+}
+
+// without 'min' and 'max', so that an empty group can be bound to it
+interface ICount
+{
+    [Aggregate(sum)] int Total();
+    [Aggregate(all)] bool Ok();
+    [Aggregate(any)] bool Alarm();
+}
+
+type Probe : IReading
+{
+    int id;
+    float x;
+    double d;
+    int resets;
+    bool bad;
+
+    float Value() { Trace = Trace * 10 + id; return x; }
+    void Reset() { Trace = Trace * 10 + id; resets = resets + 1; }
+    float Low() { Trace = Trace * 10 + id; return x; }
+    float High() { Trace = Trace * 10 + id; return x; }
+    float Total() { Trace = Trace * 10 + id; return x; }
+    bool Ok() { Trace = Trace * 10 + id; return !bad; }
+    bool Alarm() { Trace = Trace * 10 + id; return bad; }
+}
+
+type Item : ICount
+{
+    int Total() { Trace = Trace * 10 + 1; return 1; }
+    bool Ok() { Trace = Trace * 10 + 2; return true; }
+    bool Alarm() { Trace = Trace * 10 + 3; return false; }
+}
+
+type Cluster
+{
+    ref Probe[] items;
+
+    float Lowest() { return min(items.x, empty: -1.0); }
+    float Highest() { return max(items.x, empty: -2.0); }
+    float Total() { return sum(items.x); }
+    double Average() { return avg(items.x, empty: -3.0); }
+}
+
+program AggregateEdges
+{
+    Probe[4] probes;
+    Narrow[4] narrow;
+    Probe[2] leftProbes;
+    Probe[3] rightProbes;
+    Item[2] stock;
+
+    Cluster cluster = { items = [&probes[3], &probes[0], &probes[1]] };
+    Cluster blank = { items = [] };
+
+    ref IReading leftGroup = &leftProbes;
+    ref IReading rightGroup = &rightProbes;
+    ref IReading[] both = [&leftGroup, &rightGroup];
+    ref IReading house = &both;
+    ref IReading[] doubled = [&leftGroup, &leftGroup];
+    ref IReading twice = &doubled;
+
+    ref ICount[] nobody = [];
+    ref ICount vacant = &nobody;
+    ref ICount crate = &stock;
+    ref ICount[] crates = [&vacant, &crate, &vacant];
+    ref ICount store = &crates;
+
+    Ints ints;
+    Uints uints;
+
+    on startup
+    {
+        for (int i = 0; i < 4; i = i + 1) probes[i].id = i + 1;
+        for (int i = 0; i < 2; i = i + 1) leftProbes[i].id = i + 1;
+        for (int i = 0; i < 3; i = i + 1) rightProbes[i].id = i + 3;
+    }
+
+    void Apply()
+    {
+        probes[0].x = F0;   probes[1].x = F1;   probes[2].x = F2;   probes[3].x = F3;
+        probes[0].d = D0;   probes[1].d = D1;   probes[2].d = D2;   probes[3].d = D3;
+        ints.items[0].value = I0;   ints.items[1].value = I1;   ints.items[2].value = I2;   ints.items[3].value = I3;
+        uints.items[0].value = U0;  uints.items[1].value = U1;  uints.items[2].value = U2;  uints.items[3].value = U3;
+        leftProbes[0].x = F0;   leftProbes[1].x = F1;
+        rightProbes[0].x = F2;  rightProbes[1].x = F3;  rightProbes[2].x = 5.0;
+        leftProbes[0].bad = H0; leftProbes[1].bad = H1;
+        rightProbes[0].bad = H2; rightProbes[1].bad = H3; rightProbes[2].bad = H4;
+    }
+
+    void Reals()
+    {
+        FMin = min(probes.x);
+        FMax = max(probes.x);
+        FSum = sum(probes.x);
+        FAvg = avg(probes.x);
+        DMin = min(probes.d);
+        DMax = max(probes.d);
+        DSum = sum(probes.d);
+        DAvg = avg(probes.d);
+
+        Trace = 0;  MethodMin = min(probes.Value());    MinReads = Trace;
+        Trace = 0;  MethodMax = max(probes.Value());    MaxReads = Trace;
+
+        Positive = count(probes.x > 0.0);
+        AtLeast = count(probes.x >= 0.0);
+        AnyBelow = any(probes.x <= 0.0);
+        AllAtLeast = all(probes.x >= 0.0);
+
+        SliceMin = cluster.Lowest();
+        SliceMax = cluster.Highest();
+        SliceSum = cluster.Total();
+        SliceAvg = cluster.Average();
+        BlankMin = blank.Lowest();
+        BlankSum = blank.Total();
+    }
+
+    void Integers()
+    {
+        ISum = sum(ints.items.value);
+        IMin = min(ints.items.value);
+        IMax = max(ints.items.value);
+        IAvg = avg(ints.items.value);
+        USum = sum(uints.items.value);
+        UMin = min(uints.items.value);
+        UMax = max(uints.items.value);
+        UAvg = avg(uints.items.value);
+
+        for (int i = 0; i < 4; i = i + 1)
+        {
+            narrow[i].b = (byte)(200 + i);
+            narrow[i].s = (short)(-30000 - i);
+            narrow[i].sb = (sbyte)(-128 + i * 85);        // -128, -43, 42, 127
+            narrow[i].us = (ushort)(65535 - i);
+        }
+        ByteSum = sum(narrow.b);
+        ShortSum = sum(narrow.s);
+        SbyteSum = sum(narrow.sb);
+        UshortSum = sum(narrow.us);
+        ByteMin = min(narrow.b);
+        ByteMax = max(narrow.b);
+        SbyteMin = min(narrow.sb);
+        SbyteMax = max(narrow.sb);
+        ByteAvg = avg(narrow.b);
+        ShortAvg = avg(narrow.s);
+    }
+
+    void Hierarchy()
+    {
+        Trace = 0;  HouseLow = house.Low();         LowTrace = Trace;
+        Trace = 0;  HouseHigh = house.High();       HighTrace = Trace;
+        Trace = 0;  HouseTotal = house.Total();     TotalTrace = Trace;
+        Trace = 0;  HouseOk = house.Ok();           OkTrace = Trace;
+        Trace = 0;  HouseAlarm = house.Alarm();     AlarmTrace = Trace;
+        Trace = 0;  house.Reset();                  ResetTrace = Trace;
+        Resets = sum(leftProbes.resets) + sum(rightProbes.resets);
+        TwiceTotal = twice.Total();
+        TwiceLow = twice.Low();
+
+        Trace = 0;
+        EmptyTotal = vacant.Total();
+        EmptyOk = vacant.Ok();
+        EmptyAlarm = vacant.Alarm();
+        EmptyTraces = Trace;
+        StoreTotal = store.Total();
+        StoreOk = store.Ok();
+        StoreAlarm = store.Alarm();
+    }
+
+    void Compute()
+    {
+        Apply();
+        Reals();
+        Integers();
+        Hierarchy();
+        Steps = Steps + 1;
+    }
+
+    void Takt()
+    {
+        on rising(Step) Compute();
+    }
+}

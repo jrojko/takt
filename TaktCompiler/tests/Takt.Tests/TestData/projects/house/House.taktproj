@@ -1,0 +1,8 @@
+{
+  "name": "House",
+  "target": "F2",
+  "sources": ["House.takt"],
+  "libraries": ["StdLib_fixture.mlb"],
+  "libraryPaths": ["../../iec"],
+  "symbols": ["../../iec/io.symbols.json"]
+}

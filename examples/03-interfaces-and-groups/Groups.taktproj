@@ -1,0 +1,5 @@
+{
+  "name": "Groups",
+  "target": "F2",
+  "sources": ["Groups.takt"]
+}

@@ -1,0 +1,15 @@
+[IecExport]
+type Meter
+{
+    int[2] samples = [4, 5];
+    out int result;
+    void Takt() { result = samples[0] * 10 + samples[1]; }
+}
+
+global int observed;
+
+program Audit
+{
+    Meter meter = { result = observed };
+    void Takt() { meter.Takt(); }
+}

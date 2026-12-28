@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "takt-house",
+  "title": "Takt house",
+  "language": "en",
+  "defaultPage": "overview",
+  "frame": {
+    "brand": "Takt house",
+    "caption": "Test Foxtrot",
+    "providerBadge": "Preview"
+  },
+  "pages": [
+    "pages/overview.json",
+    "pages/rooms.json",
+    "pages/measurements.json"
+  ],
+  "navigation": [
+    {
+      "page": "overview",
+      "label": "Overview",
+      "icon": "overview"
+    },
+    {
+      "page": "rooms",
+      "label": "Rooms",
+      "icon": "plan"
+    },
+    {
+      "page": "measurements",
+      "label": "Measurements",
+      "icon": "activity"
+    }
+  ],
+  "libraries": [],
+  "assets": {},
+  "theme": {
+    "accent": "#196759",
+    "canvas": "#eff5f1",
+    "surface": "#fcfdf9",
+    "ink": "#192e29",
+    "sidebar": "#122c27",
+    "density": "standard"
+  },
+  "state": {}
+}

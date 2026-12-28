@@ -1,0 +1,371 @@
+// Runtime test (tests/Integration/test_aggregates.py): bulk calls (A02, A03), aggregates (A04-A08), 'empty:' (A20) and
+// reactive operators over an aggregate (A18). Compute() runs once per rising edge of Step: the test writes the inputs,
+// raises Step and reads the results of exactly one evaluation. 'Trace' gets the id of every element whose method ran.
+global bool Step;
+global bool S0;             global bool S1;             global bool S2;         // states of the three lamps
+global int V0;              global int V1;              global int V2;          // volts of the three meters
+global int A0;              global int A1;              global int A2;          // amps of the three meters
+global int Fallback;        global int Bound;           global int Pick;
+
+global int Steps;
+global int Trace;
+
+// A02
+global int BulkOwned;       global int BulkMixed;       global int BulkSlice;   global int BulkNothing;
+global int Touches2;        global int Touches4;
+// A03
+global int LevelCalls;      global int FirstLevelCalls;  global int LevelSum;      global int LevelOrder;
+global int ArgumentOrder;   global int MixedArgumentCalls;
+global string[12] Label0;   global string[12] Label1;   global string[12] Label2;  global string[12] SourceAfter;
+global int SliceLevels;     global int EmptyLevelCalls; global int EmptyOrder;
+// A04, A05
+global bool AnyOn;          global int AnyTrace;
+global bool AllOn;          global int AllTrace;
+global bool NoneOn;         global int NoneTrace;
+global int CountOn;         global int CountTrace;
+global bool MixedAny;       global bool MixedAll;       global int MixedCount;  global int MixedAnyTrace;   global int MixedAllTrace;   global int MixedCountTrace;
+global bool EmptyAny;       global bool EmptyAll;       global bool EmptyNone;  global int EmptyCount;
+global int EmptyTrace;
+// A06
+global int Sum;             global int Min;             global int Max;         global double Avg;
+global int MethodSum;       global int MethodTrace;     global int MinTrace;
+// A07
+global int GridSum;         global int GridMax;         global int GridOdd;
+global int MemberSum;       global bool MemberAny;      global int MemberMax;
+global int PropertySum;     global int PropertyTrace;   global bool PropertyAny; global int PropertyAnyTrace;
+// A08
+global int Power;           global int Below;           global bool AnyAbove;   global bool AllAbove;
+global int Chosen;
+global int ShortCount;      global int ShortTrace;      global int ShortBounds;
+global int AboveCount;      global int ExpectedCalls;
+global bool EmptyAbove;
+global int PickedSum;       global int PickedCalls;
+global int SharedPower;     global int SharedCalls;
+// A20
+global int EmptySum;        global int EmptyMin;        global int EmptyMax;    global double EmptyAvg;
+global int EmptyFallbacks;  global int FullMin;         global int FullMax;     global double FullAvg;
+global int FullFallbacks;   global int FixedMin;        global int FixedFallbacks;
+// A18
+global int RiseAny;         global int FallAny;         global int CountChanges;
+global bool RoseAll;        global int PrevCount;       global bool SumChanged;
+global int LazyRises;       global int LazyTrace;
+global int LeftRises;       global int RightRises;
+// A18 with timers, evaluated in every cycle
+global bool TimedOn;
+global time Clock;          global time TimedSince;
+global int HeldHits;        global time HeldAt;
+global int Periods;         global int Published;       global time SnapClock;
+
+struct Cell
+{
+    int value;
+}
+
+interface IDevice
+{
+    void Touch();
+    bool IsOn();
+    void Set(int value, string[12] label);
+}
+
+type Lamp : IDevice
+{
+    int id;
+    bool on;
+    int level;
+    string[12] caption;
+    int touches;
+
+    void Touch() { Trace = Trace * 10 + id; touches = touches + 1; }
+    bool IsOn() { Trace = Trace * 10 + id; return on; }
+    void Set(int value, string[12] label) { level = value; caption = label; }
+}
+
+type Socket : IDevice
+{
+    int id = 4;
+    bool on;
+    int level;
+
+    void Touch() { Trace = Trace * 10 + id; }
+    bool IsOn() { Trace = Trace * 10 + id; return on; }
+    void Set(int value, string[12] label) { level = value; }
+}
+
+type Meter
+{
+    int id;
+    int volts;
+    int amps;
+    bool alarm;
+
+    int Read() { Trace = Trace * 10 + id; return volts; }
+    bool Above(int limit) { return volts > limit; }
+    int Doubled { get { Trace = Trace * 10 + id; return volts * 2; } }
+    bool High { get { Trace = Trace * 10 + id; return volts > 10; } }
+}
+
+type Rack
+{
+    Meter[3] meters;
+}
+
+type Panel
+{
+    ref IDevice[] items;
+
+    void TouchAll() { items.Touch(); }
+}
+
+type Bank
+{
+    ref Meter[] items;
+
+    int Total() { return sum(items.volts); }
+    int Lowest(int other) { return min(items.volts, empty: other); }
+}
+
+// two instances of one detector over different lamps
+type Watch
+{
+    ref Lamp[] items;
+    int rises;
+
+    void Look() { on rising(any(items.on)) rises = rises + 1; }
+}
+
+program Aggregates
+{
+    Lamp[3] lamps;
+    Socket socket;
+    Cell[2, 3] cells;
+    Lamp[3] timed;
+    Meter[3] meters;
+    Rack[2] racks;
+
+    Panel mixed = { items = [&lamps[2], &lamps[0], &socket, &lamps[2]] };
+    Panel part = { items = [&lamps[1], &lamps[2]] };
+    Panel nothing = { items = [] };
+    Bank full = { items = [&meters[0], &meters[1], &meters[2]] };
+    Bank blank = { items = [] };
+    Watch left = { items = [&lamps[0]] };
+    Watch right = { items = [&lamps[1], &lamps[2]] };
+
+    string[12] source;
+    int fallbacks;
+    int indexCalls;
+    int limitCalls;
+
+    on startup
+    {
+        for (int i = 0; i < 3; i = i + 1)
+        {
+            lamps[i].id = i + 1;
+            timed[i].id = i + 1;
+            meters[i].id = i + 1;
+            racks[0].meters[i].id = i + 1;
+            racks[0].meters[i].volts = i + 1;
+            racks[0].meters[i].amps = 10;
+            racks[1].meters[i].id = i + 4;
+            racks[1].meters[i].volts = (i + 1) * 100;
+            racks[1].meters[i].amps = 2;
+        }
+        for (int row = 0; row < 2; row = row + 1)
+        {
+            for (int column = 0; column < 3; column = column + 1) cells[row, column].value = row * 3 + column + 1;
+        }
+    }
+
+    int NextLevel() { LevelOrder = LevelOrder * 10 + 2; LevelCalls = LevelCalls + 1; source = "changed"; return 7; }
+    string[12] NextLabel() { LevelOrder = LevelOrder * 10 + 1; return source; }
+    int Expected(int value) { ExpectedCalls = ExpectedCalls + 1; return value; }
+    int Limit(int value) { limitCalls = limitCalls + 1; return value; }
+    int Index(int value) { indexCalls = indexCalls + 1; return value; }
+    int Other() { fallbacks = fallbacks + 1; return Fallback; }
+
+    void Apply()
+    {
+        lamps[0].on = S0;       lamps[1].on = S1;       lamps[2].on = S2;
+        meters[0].volts = V0;   meters[1].volts = V1;   meters[2].volts = V2;
+        meters[0].amps = A0;    meters[1].amps = A1;    meters[2].amps = A2;
+        meters[0].alarm = S0;   meters[1].alarm = S1;   meters[2].alarm = S2;
+    }
+
+    void Bulk()
+    {
+        for (int i = 0; i < 3; i = i + 1) lamps[i].touches = 0;
+
+        Trace = 0;  lamps.Touch();          BulkOwned = Trace;
+        Trace = 0;  mixed.TouchAll();       BulkMixed = Trace;
+        Trace = 0;  part.items.Touch();     BulkSlice = Trace;
+        Trace = 0;  nothing.TouchAll();     BulkNothing = Trace;
+        Touches2 = lamps[1].touches;
+        Touches4 = lamps[2].touches;        // twice in 'mixed', once in 'lamps' and once in 'part'
+    }
+
+    void Arguments()
+    {
+        source = "text";
+        LevelCalls = 0;
+        LevelOrder = 0;
+        lamps.Set(label: NextLabel(), value: NextLevel());
+        SourceAfter = source;
+        FirstLevelCalls = LevelCalls;
+        ArgumentOrder = LevelOrder;
+        Label0 = lamps[0].caption;
+        Label1 = lamps[1].caption;
+        Label2 = lamps[2].caption;
+        LevelSum = sum(lamps.level);
+
+        ExpectedCalls = 0;
+        mixed.items.Set(Expected(Steps + 20), "mix");
+        MixedArgumentCalls = ExpectedCalls;
+        SliceLevels = socket.level;
+
+        LevelOrder = LevelOrder * 10;
+        source = "empty";
+        LevelCalls = 0;
+        nothing.items.Set(NextLevel(), NextLabel());    // positional: the level first, then the label
+        EmptyLevelCalls = LevelCalls;
+        EmptyOrder = LevelOrder;
+    }
+
+    void Logic()
+    {
+        Trace = 0;  AnyOn = any(lamps.IsOn());          AnyTrace = Trace;
+        Trace = 0;  AllOn = all(lamps.IsOn());          AllTrace = Trace;
+        Trace = 0;  NoneOn = none(lamps.IsOn());        NoneTrace = Trace;
+        Trace = 0;  CountOn = count(lamps.IsOn());      CountTrace = Trace;
+
+        socket.on = false;
+        Trace = 0;  MixedAny = any(mixed.items.IsOn());      MixedAnyTrace = Trace;
+        Trace = 0;  MixedAll = all(mixed.items.IsOn());      MixedAllTrace = Trace;
+        Trace = 0;  MixedCount = count(mixed.items.IsOn());  MixedCountTrace = Trace;
+
+        Trace = 0;
+        EmptyAny = any(nothing.items.IsOn());
+        EmptyAll = all(nothing.items.IsOn());
+        EmptyNone = none(nothing.items.IsOn());
+        EmptyCount = count(nothing.items.IsOn());
+        EmptyTrace = Trace;
+    }
+
+    void Numbers()
+    {
+        Sum = sum(meters.volts);
+        Min = min(meters.volts);
+        Max = max(meters.volts);
+        Avg = avg(meters.volts);
+        Trace = 0;  MethodSum = sum(meters.Read());     MethodTrace = Trace;
+        Trace = 0;  MethodSum = MethodSum + min(meters.Read()) * 0;  MinTrace = Trace;
+
+        MemberSum = sum(full.items.volts);
+        MemberAny = any(meters.alarm);
+        MemberMax = max(full.items.volts, empty: 0);
+        // a two-dimensional array of structures
+        GridSum = sum(cells.value);
+        GridMax = max(cells.value);
+        GridOdd = count(cells.value % 2 == 1);
+        Trace = 0;  PropertySum = sum(meters.Doubled);  PropertyTrace = Trace;
+        Trace = 0;  PropertyAny = any(meters.High);     PropertyAnyTrace = Trace;
+    }
+
+    void Expressions()
+    {
+        Power = sum(meters.volts * meters.amps);
+        Below = count(meters.volts < Bound);
+        AnyAbove = any(meters.volts > Bound);
+        AllAbove = all(meters.volts > Bound);
+        Chosen = sum(meters.alarm ? meters.volts : meters.amps);
+
+        limitCalls = 0;
+        Trace = 0;
+        ShortCount = count(meters.alarm && meters.Read() > Limit(Bound));
+        ShortTrace = Trace;
+        ShortBounds = limitCalls;
+
+        ExpectedCalls = 0;
+        AboveCount = count(meters.Above(Expected(Bound)));
+        EmptyAbove = any(blank.items.Above(Expected(Bound)));
+        // ExpectedCalls is 2: once for each of the two aggregates, also over the empty array
+
+        indexCalls = 0;
+        PickedSum = sum(racks[Index(Pick)].meters.volts);
+        PickedCalls = indexCalls;
+        indexCalls = 0;
+        int rack = Index(Pick);
+        SharedPower = sum(racks[rack].meters.volts * racks[rack].meters.amps);
+        SharedCalls = indexCalls;
+    }
+
+    void Fallbacks()
+    {
+        fallbacks = 0;
+        EmptySum = sum(blank.items.volts);
+        EmptyMin = min(blank.items.volts, empty: Other());
+        EmptyMax = max(blank.items.volts, empty: Other() + 1);
+        EmptyAvg = avg(blank.items.volts, empty: (double)(Other()) + 0.5);
+        EmptyFallbacks = fallbacks;
+
+        fallbacks = 0;
+        FullMin = min(full.items.volts, empty: Other());
+        FullMax = max(full.items.volts, empty: Other());
+        FullAvg = avg(full.items.volts, empty: (double)(Other()));
+        FullFallbacks = fallbacks;
+
+        fallbacks = 0;
+        FixedMin = min(meters.volts, empty: Other());
+        FixedFallbacks = fallbacks;
+    }
+
+    void Reactions()
+    {
+        on rising(any(lamps.on)) RiseAny = RiseAny + 1;
+        on falling(any(lamps.on)) FallAny = FallAny + 1;
+        on changed(count(lamps.on)) CountChanges = CountChanges + 1;
+        RoseAll = rising(all(lamps.on));
+        PrevCount = prev(count(lamps.on));
+        SumChanged = changed(sum(meters.volts));
+        Trace = 0;
+        on rising(any(lamps.IsOn())) LazyRises = LazyRises + 1;
+        LazyTrace = Trace;
+        left.Look();
+        right.Look();
+        LeftRises = left.rises;
+        RightRises = right.rises;
+    }
+
+    void Compute()
+    {
+        Apply();
+        Bulk();
+        Arguments();
+        Logic();
+        Numbers();
+        Expressions();
+        Fallbacks();
+        Reactions();
+        Steps = Steps + 1;
+    }
+
+    void Takt()
+    {
+        on rising(Step) Compute();
+
+        Clock = duration(true);
+        timed.Set(0, "");
+        for (int i = 0; i < 3; i = i + 1) timed[i].on = TimedOn;
+        on rising(TimedOn) TimedSince = Clock;
+        on after(all(timed.on), 500ms)
+        {
+            HeldHits = HeldHits + 1;
+            HeldAt = Clock - TimedSince;
+        }
+        on every(200ms)
+        {
+            Published = sum(meters.volts);
+            Periods = Periods + 1;
+        }
+        SnapClock = Clock;
+    }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "web_duplicate",
+  "sources": ["15-web-duplicate.takt"],
+  "webViews": ["15-web-duplicate.webview.json"]
+}

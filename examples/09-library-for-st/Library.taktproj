@@ -1,0 +1,8 @@
+{
+  "name": "Library",
+  "target": "F2",
+  "sources": ["Library.takt"],
+  // The project has no "program": it is a library (D-057). The ST files are copied to the output so that the whole example
+  // can be compiled; in a real project you can manage them directly in Mosaic. A library has no "iecPrograms".
+  "iecSources": ["Library_user.st", "Library_config.st"]
+}

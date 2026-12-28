@@ -1,0 +1,68 @@
+<TecoConfiguration xmlns="http://www.tecomat.com">
+  <Configuration version="2022.2" system="FOXTROT2">
+    <Device alias="Central unit" enabled="true" rack="0" position="0">
+      <Info><ProductCode>9999</ProductCode><ProductName>CP-TEST</ProductName><Descriptor>CPU_T.tdd</Descriptor></Info>
+      <Objects inputsLen="0" outputsLen="0"><Data/><Aliases/><Notes/><Tags/></Objects>
+      <SerialChannels>
+        <Channel Mode="UNI" Alias="General channel" enabled="true" Name="CH1">
+          <Info><Descriptor>UNI_T.tdd</Descriptor></Info>
+          <Objects><Data/><Aliases>
+            <ObjectAlias name="r{RACK}_p{POSITION}_UNI_{CHANNEL}_IN.Count" public="false" publicAPI="false" userDef="true">Ch1Count</ObjectAlias>
+          </Aliases></Objects>
+        </Channel>
+      </SerialChannels>
+      <Ethernets>
+        <Ethernet Name="ETH1" LAddr="E1">
+          <Channel Options="PC" Name="SOCK0"/>
+          <Channel Mode="UNI" enabled="true" Options="UNI" Name="UNI0">
+            <Info><Descriptor>UNI_T.tdd</Descriptor></Info>
+            <Objects><Data/><Aliases>
+              <ObjectAlias name="UNI_{CHANNEL}_IN.Count" public="false" publicAPI="false" userDef="true">EthCount</ObjectAlias>
+            </Aliases></Objects>
+          </Channel>
+        </Ethernet>
+      </Ethernets>
+      <Interfaces>
+        <Interface Class="TCL2" SubClass="INTERN" alias="Internal bus" rackOffset="0" busID="0">
+          <Peripheries>
+            <Device alias="Inputs and outputs" enabled="true" rack="0" position="1">
+              <Info><ProductName>IB-TEST</ProductName><Descriptor>MOD_T.tdd</Descriptor></Info>
+              <Objects><Data/><Aliases>
+                <ObjectAlias name="r{RACK}_p{POSITION}_IN.DI.DI1" public="true" publicAPI="false" userDef="true">Button</ObjectAlias>
+                <ObjectAlias name="r{RACK}_p{POSITION}_IN.AI1" public="false" publicAPI="false" userDef="true">Temperature</ObjectAlias>
+                <ObjectAlias name="r{RACK}_p{POSITION}_OUT.DOs.DO3" public="true" publicAPI="true" userDef="true">Relay</ObjectAlias>
+                <ObjectAlias name="r{RACK}_p{POSITION}_OUT" public="false" publicAPI="false" userDef="true">ModuleOut</ObjectAlias>
+                <ObjectAlias name="r{RACK}_p{POSITION}_OUT.DOs.DO1" public="false" publicAPI="false" userDef="true">Valve</ObjectAlias>
+              </Aliases></Objects>
+            </Device>
+            <Device alias="Disabled module" enabled="false" rack="0" position="2">
+              <Info><ProductName>IB-TEST</ProductName><Descriptor>MOD_T.tdd</Descriptor></Info>
+              <Objects><Data/><Aliases>
+                <ObjectAlias name="r{RACK}_p{POSITION}_IN.DI.DI2" public="false" publicAPI="false" userDef="true">Disabled</ObjectAlias>
+              </Aliases></Objects>
+            </Device>
+            <Device alias="CIB Master" enabled="true" rack="0" position="3">
+              <Info><ProductName>CF-TEST</ProductName><Descriptor>CIBM_T.tdd</Descriptor></Info>
+              <Objects><Data/><Aliases>
+                <ObjectAlias name="r{RACK}_p{POSITION}_CIB_STAT" public="false" publicAPI="false" userDef="true">CibStat</ObjectAlias>
+              </Aliases></Objects>
+              <Interfaces>
+                <Interface Class="CIB" SubClass="UNDEF" rackOffset="1" busID="9">
+                  <Peripheries>
+                    <Device physAddr="1234" enabled="true" rack="8" position="4" alias="Luminaires">
+                      <Info><ProductName>C-TEST-DO</ProductName><Descriptor>CDEV_T.tdd</Descriptor></Info>
+                      <Objects><Data/><Aliases>
+                        <ObjectAlias name="r{RACK}_p{POSITION}_OUT.DOs.DO2" public="true" publicAPI="false" userDef="true">Lamp</ObjectAlias>
+                        <ObjectAlias name="r{RACK}_p{POSITION}_IN.Status" public="false" publicAPI="false" userDef="true">LampStatus</ObjectAlias>
+                      </Aliases></Objects>
+                    </Device>
+                  </Peripheries>
+                </Interface>
+              </Interfaces>
+            </Device>
+          </Peripheries>
+        </Interface>
+      </Interfaces>
+    </Device>
+  </Configuration>
+</TecoConfiguration>

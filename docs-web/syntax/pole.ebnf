@@ -1,0 +1,7 @@
+(* Readers' subset of typeName, postfix and arrayInit. Reference arrays have a separate chapter. *)
+valueArrayType = ( elementType | stringElement ), arrayShape ;
+elementType = qualifiedName | nonStringBuiltinType ;
+stringElement = "string", "[", bound, [ "tracked" | "," ], "]" ;
+arrayShape = "[", dimension, { ",", dimension }, [ "," ], "]" ;
+arraySubscript = arrayReceiver, "[", expression, { ",", expression }, [ "," ], "]" ;
+arrayReceiver = postfix ;

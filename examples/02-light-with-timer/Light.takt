@@ -1,0 +1,64 @@
+// Example 02 – a light with a button that turns itself off.
+//
+// Shows: the TON timer from the StdLib library (an IEC function block), time literals, nested composition through ports
+// and a method with a return value.
+// A short press toggles the light; a light that is on turns itself off after `autoOff`. The command "all off" turns off all lights.
+
+namespace Demo
+{
+    global bool btnHall;          // buttons (IO.<alias> in a real project, see example 08)
+    global bool btnKitchen;
+    global bool lampHall;         // outputs
+    global bool lampKitchen;
+    global bool allOff;           // command: turn everything off (the program clears it when done)
+    global int  lightsOn;         // how many lights are on
+
+    type Light
+    {
+        in bool button;
+        out bool relay;
+        time autoOff = 10min;     // the initial value can be overridden in the initializer of an instance
+        bool state;
+        bool previous;
+        TON timer;                // an instance of an IEC FB as a member of the component
+
+        void Off() { state = false; }
+
+        bool IsOn() { return state; }
+
+        void Takt()
+        {
+            if (button && !previous) state = !state;
+            previous = button;
+
+            timer(IN: state, PT: autoOff);    // inputs of an IEC FB are passed by name; IN in capitals (in is a keyword)
+            if (timer.Q) state = false;       // outputs of an FB are read as members
+
+            relay = state;
+        }
+    }
+
+    program House
+    {
+        Light hall    = { button = btnHall,    relay = lampHall,    autoOff = 5min };
+        Light kitchen = { button = btnKitchen, relay = lampKitchen };
+
+        void Takt()
+        {
+            hall.Takt();
+            kitchen.Takt();
+
+            if (allOff)
+            {
+                hall.Off();
+                kitchen.Off();
+                allOff = false;
+            }
+
+            int n = 0;                        // a local variable (0 at the start)
+            if (hall.IsOn()) n = n + 1;
+            if (kitchen.IsOn()) n = n + 1;
+            lightsOn = n;
+        }
+    }
+}

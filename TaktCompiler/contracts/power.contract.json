@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.power",
+  "attribute": "Power",
+  "haDomain": "sensor",
+  "name": "Výkon",
+  "deviceClass": "power",
+  "stateClass": "measurement",
+  "properties": {
+    "Value": {
+      "type": "number",
+      "unit": "W"
+    }
+  }
+}

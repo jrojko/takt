@@ -1,0 +1,93 @@
+{
+  "id": "prehled",
+  "title": "Přehled domu",
+  "description": "Aktuální stav technologií a rychlý přístup k ovládání.",
+  "state": {},
+  "body": {
+    "type": "column",
+    "children": [
+      {
+        "type": "grid",
+        "layout": "stats",
+        "children": [
+          {
+            "type": "stat",
+            "label": "Rozsvícená světla",
+            "value": {
+              "ref": "count",
+              "query": {
+                "profile": "light"
+              },
+              "property": "on",
+              "equals": true
+            },
+            "icon": "light",
+            "total": {
+              "ref": "count",
+              "query": {
+                "profile": "light"
+              }
+            }
+          },
+          {
+            "type": "stat",
+            "label": "Žaluzie",
+            "value": {
+              "ref": "count",
+              "query": {
+                "profile": "cover"
+              }
+            },
+            "unit": "žaluzií",
+            "icon": "blind"
+          }
+        ]
+      },
+      {
+        "type": "grid",
+        "layout": "split",
+        "children": [
+          {
+            "type": "panel",
+            "title": "Přízemí",
+            "children": [
+              {
+                "type": "image",
+                "asset": "floor",
+                "alt": "Schéma přízemí se šesti místnostmi"
+              },
+              {
+                "type": "button",
+                "label": "Otevřít půdorys",
+                "action": {
+                  "kind": "navigate",
+                  "page": "pudorys"
+                }
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "title": "Rychlé odkazy",
+            "children": [
+              {
+                "type": "link",
+                "page": "osvetleni",
+                "label": "Osvětlení",
+                "icon": "light",
+                "description": "Skupiny místností a jednotlivá světla"
+              },
+              {
+                "type": "link",
+                "page": "zaluzie",
+                "label": "Žaluzie",
+                "icon": "blind",
+                "description": "Poloha, lamely a rychlé povely"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

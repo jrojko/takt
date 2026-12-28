@@ -1,0 +1,6 @@
+{
+  "comments": { "lineComment": ";" },
+  "brackets": [["(", ")"], ["[", "]"]],
+  "wordPattern": "[A-Za-z_][\\w~]*",
+  "folding": { "markers": { "start": "^\\s*(?:#(?:pou|defpou|struct|macro)\\b|P\\s+\\d+)", "end": "^\\s*(?:#end\\w+|E\\s+\\d+)" } }
+}

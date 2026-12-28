@@ -1,0 +1,184 @@
+{
+  "$schema": "../../runtime/schema.json#/$defs/page",
+  "id": "zavlaha",
+  "title": "Závlaha",
+  "description": "Program jednotlivých okruhů a aktuální zásoba vody.",
+  "state": {},
+  "body": {
+    "type": "column",
+    "children": [
+      {
+        "type": "grid",
+        "layout": "stats",
+        "children": [
+          {
+            "type": "stat",
+            "label": "Zásoba vody",
+            "value": {
+              "ref": "property",
+              "device": "tank",
+              "property": "level"
+            },
+            "unit": "%",
+            "icon": "drop",
+            "meter": true
+          },
+          {
+            "type": "stat",
+            "label": "Povolené okruhy",
+            "value": {
+              "ref": "count",
+              "query": {
+                "profile": "irrigation"
+              },
+              "property": "enabled",
+              "equals": true
+            },
+            "icon": "activity",
+            "total": {
+              "ref": "count",
+              "query": {
+                "profile": "irrigation"
+              }
+            }
+          },
+          {
+            "type": "stat",
+            "label": "Srážky dnes",
+            "value": {
+              "ref": "property",
+              "device": "weather",
+              "property": "rain"
+            },
+            "unit": "mm",
+            "icon": "rain"
+          }
+        ]
+      },
+      {
+        "type": "panel",
+        "title": "Rozpis závlahy",
+        "children": [
+          {
+            "type": "table",
+            "query": {
+              "profile": "irrigation"
+            },
+            "columns": [
+              {
+                "label": "Zóna",
+                "cell": {
+                  "type": "text",
+                  "text": {
+                    "ref": "item",
+                    "key": "name"
+                  },
+                  "style": "strong"
+                }
+              },
+              {
+                "label": "Povolit",
+                "cell": {
+                  "type": "field",
+                  "label": "Povolit",
+                  "kind": "boolean",
+                  "value": {
+                    "ref": "property",
+                    "device": {
+                      "ref": "item",
+                      "key": "id"
+                    },
+                    "property": "enabled"
+                  },
+                  "action": {
+                    "kind": "write",
+                    "device": {
+                      "ref": "item",
+                      "key": "id"
+                    },
+                    "property": "enabled",
+                    "value": {
+                      "ref": "event"
+                    }
+                  }
+                }
+              },
+              {
+                "label": "Začátek",
+                "cell": {
+                  "type": "field",
+                  "label": "Začátek",
+                  "kind": "time",
+                  "value": {
+                    "ref": "property",
+                    "device": {
+                      "ref": "item",
+                      "key": "id"
+                    },
+                    "property": "start"
+                  },
+                  "action": {
+                    "kind": "write",
+                    "device": {
+                      "ref": "item",
+                      "key": "id"
+                    },
+                    "property": "start",
+                    "value": {
+                      "ref": "event"
+                    }
+                  }
+                }
+              },
+              {
+                "label": "Délka (min)",
+                "cell": {
+                  "type": "field",
+                  "label": "Délka (min)",
+                  "kind": "number",
+                  "value": {
+                    "ref": "property",
+                    "device": {
+                      "ref": "item",
+                      "key": "id"
+                    },
+                    "property": "duration"
+                  },
+                  "action": {
+                    "kind": "write",
+                    "device": {
+                      "ref": "item",
+                      "key": "id"
+                    },
+                    "property": "duration",
+                    "value": {
+                      "ref": "event"
+                    }
+                  },
+                  "min": 1,
+                  "max": 60
+                }
+              },
+              {
+                "label": "Stav",
+                "cell": {
+                  "type": "indicator",
+                  "value": {
+                    "ref": "property",
+                    "device": {
+                      "ref": "item",
+                      "key": "id"
+                    },
+                    "property": "running"
+                  },
+                  "on": "Probíhá",
+                  "off": "V klidu"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

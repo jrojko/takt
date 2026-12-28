@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.date",
+  "attribute": "Date",
+  "haDomain": "date",
+  "name": "Datum",
+  "properties": {
+    "Value": {
+      "type": "date",
+      "access": "readWrite"
+    }
+  }
+}

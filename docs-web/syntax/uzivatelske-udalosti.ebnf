@@ -1,0 +1,14 @@
+(* Reader-facing syntax restricted to valid synchronous event forms. *)
+eventDeclaration = "event", [ "void" | "bool" ], Identifier, [ "(", [ eventParameters ], ")" ], ";" ;
+eventParameters = eventParameter, { ",", eventParameter }, [ "," ] ;
+eventParameter = typeName, Identifier ;
+eventEmission = "emit", Identifier, "(", [ eventArgument, { ",", eventArgument }, [ "," ] ], ")" ;
+eventArgument = [ Identifier, ":" ], expression ;
+eventSubscription = "on", eventSourcePath, [ groupIndex ], ".", Identifier, [ "(", [ eventParameters ], ")" ], statement ;
+eventSourcePath = Identifier, { ".", Identifier | "[", constantIndex, [ "," ], "]" } ;
+detectorStatement = "on", detectorCall, statement ;
+detectorCall = ( "rising" | "falling" ), "(", condition, [ "," ], ")"
+             | "changed", "(", expression, [ "," ], ")"
+             | "after", "(", condition, ",", interval, [ "," ], ")"
+             | "every", "(", interval, [ "," ], ")"
+             | "repeat", "(", eventExpression, ",", count, [ "," ], ")" ;

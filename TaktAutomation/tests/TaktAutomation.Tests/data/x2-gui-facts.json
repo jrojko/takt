@@ -1,0 +1,1263 @@
+[
+ {
+  "name": "pchcrash3 #1 ok",
+  "source": "pchcrash3, build 21a7c0c2",
+  "outcome": "succeeded",
+  "reason": null,
+  "facts": {
+   "buildId": "21a7c0c2-7614-4b1a-b1bc-7912e8cdda06",
+   "origin": "gui",
+   "mode": null,
+   "operationId": null,
+   "startedAt": "2026-11-26T09:17:30.704Z",
+   "endedAt": "2026-11-26T09:17:32.417Z",
+   "phase": "done",
+   "project": {
+    "groupPath": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group.mpr",
+    "groupDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group",
+    "projectName": "K_C1_MIX",
+    "projectDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX",
+    "epochAtStart": 4,
+    "epochAtEnd": 4
+   },
+   "gate": {
+    "ran": true,
+    "decision": "allow",
+    "reason": "ok",
+    "hostExitCode": 0,
+    "durationMs": 405,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [
+      {
+       "id": "x2",
+       "exitCode": 0,
+       "durationMs": 159,
+       "timedOut": false,
+       "outcome": "ok"
+      }
+     ],
+     "manifestFile": null
+    }
+   },
+   "callbacks": {
+    "start": true,
+    "link": true,
+    "end": true
+   },
+   "compile": null,
+   "artifact": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.prg",
+    "before": {
+     "exists": true,
+     "size": 86417,
+     "mtime": "134396974219375127"
+    },
+    "after": {
+     "exists": true,
+     "size": 86416,
+     "mtime": "134401582517383989",
+     "writerFree": true
+    },
+    "attempts": 1
+   },
+   "compilerMessages": {
+    "available": true,
+    "raw": "",
+    "truncated": false
+   },
+   "postBuild": {
+    "ran": true,
+    "hostExitCode": 0,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [],
+     "manifestFile": null,
+     "phase": "afterBuild",
+     "phaseOutcome": "skipped",
+     "compilerOutcome": "unknown",
+     "artifactState": null
+    },
+    "error": null
+   },
+   "programCompiledOk": true,
+   "pch": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.pch",
+    "before": {
+     "exists": true,
+     "size": 367,
+     "mtime": "1"
+    },
+    "after": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401582517514980"
+    }
+   }
+  }
+ },
+ {
+  "name": "pchcrash3 #2 crash",
+  "source": "pchcrash3, build 9acca78b",
+  "outcome": "unknown",
+  "reason": "artifactNotFresh",
+  "facts": {
+   "buildId": "9acca78b-b6a1-4603-9111-a32168292a98",
+   "origin": "gui",
+   "mode": null,
+   "operationId": null,
+   "startedAt": "2026-11-26T09:17:34.739Z",
+   "endedAt": "2026-11-26T09:17:50.739Z",
+   "phase": "done",
+   "project": {
+    "groupPath": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group.mpr",
+    "groupDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group",
+    "projectName": "K_C1_MIX",
+    "projectDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX",
+    "epochAtStart": 4,
+    "epochAtEnd": 4
+   },
+   "gate": {
+    "ran": true,
+    "decision": "allow",
+    "reason": "ok",
+    "hostExitCode": 0,
+    "durationMs": 423,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [
+      "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\lib.ST"
+     ],
+     "hooks": [
+      {
+       "id": "x2",
+       "exitCode": 0,
+       "durationMs": 159,
+       "timedOut": false,
+       "outcome": "ok"
+      }
+     ],
+     "manifestFile": null
+    }
+   },
+   "callbacks": {
+    "start": true,
+    "link": true,
+    "end": true
+   },
+   "compile": null,
+   "artifact": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.prg",
+    "before": {
+     "exists": true,
+     "size": 86416,
+     "mtime": "134401582517383989"
+    },
+    "after": {
+     "exists": true,
+     "size": 86528,
+     "mtime": "134401582556952299",
+     "writerFree": true
+    },
+    "attempts": 1
+   },
+   "compilerMessages": {
+    "available": true,
+    "raw": "",
+    "truncated": false
+   },
+   "postBuild": {
+    "ran": true,
+    "hostExitCode": 0,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [],
+     "manifestFile": null,
+     "phase": "afterBuild",
+     "phaseOutcome": "skipped",
+     "compilerOutcome": "unknown",
+     "artifactState": null
+    },
+    "error": null
+   },
+   "programCompiledOk": true,
+   "pch": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.pch",
+    "before": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401582517514980"
+    },
+    "after": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401582517514980"
+    }
+   }
+  }
+ },
+ {
+  "name": "pchcrash3 #3 ok",
+  "source": "pchcrash3, build 5f450c8a",
+  "outcome": "succeeded",
+  "reason": null,
+  "facts": {
+   "buildId": "5f450c8a-08f5-42d9-b8cb-1f67ada407a1",
+   "origin": "gui",
+   "mode": null,
+   "operationId": null,
+   "startedAt": "2026-11-26T09:18:05.378Z",
+   "endedAt": "2026-11-26T09:18:06.775Z",
+   "phase": "done",
+   "project": {
+    "groupPath": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group.mpr",
+    "groupDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group",
+    "projectName": "K_C1_MIX",
+    "projectDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX",
+    "epochAtStart": 4,
+    "epochAtEnd": 4
+   },
+   "gate": {
+    "ran": true,
+    "decision": "allow",
+    "reason": "ok",
+    "hostExitCode": 0,
+    "durationMs": 418,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [
+      "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\lib.ST"
+     ],
+     "hooks": [
+      {
+       "id": "x2",
+       "exitCode": 0,
+       "durationMs": 169,
+       "timedOut": false,
+       "outcome": "ok"
+      }
+     ],
+     "manifestFile": null
+    }
+   },
+   "callbacks": {
+    "start": true,
+    "link": true,
+    "end": true
+   },
+   "compile": null,
+   "artifact": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.prg",
+    "before": {
+     "exists": true,
+     "size": 86528,
+     "mtime": "134401582556952299"
+    },
+    "after": {
+     "exists": true,
+     "size": 86528,
+     "mtime": "134401582862794234",
+     "writerFree": true
+    },
+    "attempts": 1
+   },
+   "compilerMessages": {
+    "available": true,
+    "raw": "",
+    "truncated": false
+   },
+   "postBuild": {
+    "ran": true,
+    "hostExitCode": 0,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [],
+     "manifestFile": null,
+     "phase": "afterBuild",
+     "phaseOutcome": "skipped",
+     "compilerOutcome": "unknown",
+     "artifactState": null
+    },
+    "error": null
+   },
+   "programCompiledOk": true,
+   "pch": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.pch",
+    "before": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401582517514980"
+    },
+    "after": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401582862905858"
+    }
+   }
+  }
+ },
+ {
+  "name": "pchcrash3 #4 crash",
+  "source": "pchcrash3, build 1cd18d5b",
+  "outcome": "unknown",
+  "reason": "artifactNotFresh",
+  "facts": {
+   "buildId": "1cd18d5b-6489-45a9-9514-af3bba8246b5",
+   "origin": "gui",
+   "mode": null,
+   "operationId": null,
+   "startedAt": "2026-11-26T09:18:20.944Z",
+   "endedAt": "2026-11-26T09:18:36.769Z",
+   "phase": "done",
+   "project": {
+    "groupPath": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group.mpr",
+    "groupDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group",
+    "projectName": "K_C1_MIX",
+    "projectDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX",
+    "epochAtStart": 4,
+    "epochAtEnd": 4
+   },
+   "gate": {
+    "ran": true,
+    "decision": "allow",
+    "reason": "ok",
+    "hostExitCode": 0,
+    "durationMs": 439,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [
+      "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\lib.ST"
+     ],
+     "hooks": [
+      {
+       "id": "x2",
+       "exitCode": 0,
+       "durationMs": 176,
+       "timedOut": false,
+       "outcome": "ok"
+      }
+     ],
+     "manifestFile": null
+    }
+   },
+   "callbacks": {
+    "start": true,
+    "link": true,
+    "end": true
+   },
+   "compile": null,
+   "artifact": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.prg",
+    "before": {
+     "exists": true,
+     "size": 86528,
+     "mtime": "134401582862794234"
+    },
+    "after": {
+     "exists": true,
+     "size": 86528,
+     "mtime": "134401583020159967",
+     "writerFree": true
+    },
+    "attempts": 1
+   },
+   "compilerMessages": {
+    "available": true,
+    "raw": "",
+    "truncated": false
+   },
+   "postBuild": {
+    "ran": true,
+    "hostExitCode": 0,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [],
+     "manifestFile": null,
+     "phase": "afterBuild",
+     "phaseOutcome": "skipped",
+     "compilerOutcome": "unknown",
+     "artifactState": null
+    },
+    "error": null
+   },
+   "programCompiledOk": true,
+   "pch": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.pch",
+    "before": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401582862905858"
+    },
+    "after": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401582862905858"
+    }
+   }
+  }
+ },
+ {
+  "name": "pchcrash3 #5 ok",
+  "source": "pchcrash3, build 5dbb6a32",
+  "outcome": "succeeded",
+  "reason": null,
+  "facts": {
+   "buildId": "5dbb6a32-5920-4cb6-bcf7-a2cd446523cf",
+   "origin": "gui",
+   "mode": null,
+   "operationId": null,
+   "startedAt": "2026-11-26T09:18:51.446Z",
+   "endedAt": "2026-11-26T09:18:52.832Z",
+   "phase": "done",
+   "project": {
+    "groupPath": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group.mpr",
+    "groupDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group",
+    "projectName": "K_C1_MIX",
+    "projectDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX",
+    "epochAtStart": 4,
+    "epochAtEnd": 4
+   },
+   "gate": {
+    "ran": true,
+    "decision": "allow",
+    "reason": "ok",
+    "hostExitCode": 0,
+    "durationMs": 412,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [
+      "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\lib.ST"
+     ],
+     "hooks": [
+      {
+       "id": "x2",
+       "exitCode": 0,
+       "durationMs": 163,
+       "timedOut": false,
+       "outcome": "ok"
+      }
+     ],
+     "manifestFile": null
+    }
+   },
+   "callbacks": {
+    "start": true,
+    "link": true,
+    "end": true
+   },
+   "compile": null,
+   "artifact": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.prg",
+    "before": {
+     "exists": true,
+     "size": 86528,
+     "mtime": "134401583020159967"
+    },
+    "after": {
+     "exists": true,
+     "size": 86528,
+     "mtime": "134401583323467668",
+     "writerFree": true
+    },
+    "attempts": 1
+   },
+   "compilerMessages": {
+    "available": true,
+    "raw": "",
+    "truncated": false
+   },
+   "postBuild": {
+    "ran": true,
+    "hostExitCode": 0,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [],
+     "manifestFile": null,
+     "phase": "afterBuild",
+     "phaseOutcome": "skipped",
+     "compilerOutcome": "unknown",
+     "artifactState": null
+    },
+    "error": null
+   },
+   "programCompiledOk": true,
+   "pch": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.pch",
+    "before": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401582862905858"
+    },
+    "after": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401583323588232"
+    }
+   }
+  }
+ },
+ {
+  "name": "pchcrash3 #6 crash",
+  "source": "pchcrash3, build ecbb26b0",
+  "outcome": "unknown",
+  "reason": "artifactNotFresh",
+  "facts": {
+   "buildId": "ecbb26b0-3559-4485-89e2-2027dacffff7",
+   "origin": "gui",
+   "mode": null,
+   "operationId": null,
+   "startedAt": "2026-11-26T09:19:07.057Z",
+   "endedAt": "2026-11-26T09:19:22.992Z",
+   "phase": "done",
+   "project": {
+    "groupPath": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group.mpr",
+    "groupDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group",
+    "projectName": "K_C1_MIX",
+    "projectDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX",
+    "epochAtStart": 4,
+    "epochAtEnd": 4
+   },
+   "gate": {
+    "ran": true,
+    "decision": "allow",
+    "reason": "ok",
+    "hostExitCode": 0,
+    "durationMs": 418,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [
+      "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\lib.ST"
+     ],
+     "hooks": [
+      {
+       "id": "x2",
+       "exitCode": 0,
+       "durationMs": 169,
+       "timedOut": false,
+       "outcome": "ok"
+      }
+     ],
+     "manifestFile": null
+    }
+   },
+   "callbacks": {
+    "start": true,
+    "link": true,
+    "end": true
+   },
+   "compile": null,
+   "artifact": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.prg",
+    "before": {
+     "exists": true,
+     "size": 86528,
+     "mtime": "134401583323467668"
+    },
+    "after": {
+     "exists": true,
+     "size": 86528,
+     "mtime": "134401583480438477",
+     "writerFree": true
+    },
+    "attempts": 1
+   },
+   "compilerMessages": {
+    "available": true,
+    "raw": "",
+    "truncated": false
+   },
+   "postBuild": {
+    "ran": true,
+    "hostExitCode": 0,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [],
+     "manifestFile": null,
+     "phase": "afterBuild",
+     "phaseOutcome": "skipped",
+     "compilerOutcome": "unknown",
+     "artifactState": null
+    },
+    "error": null
+   },
+   "programCompiledOk": true,
+   "pch": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.pch",
+    "before": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401583323588232"
+    },
+    "after": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401583323588232"
+    }
+   }
+  }
+ },
+ {
+  "name": "pchcrash3 #7 ok",
+  "source": "pchcrash3, build 9042d023",
+  "outcome": "succeeded",
+  "reason": null,
+  "facts": {
+   "buildId": "9042d023-ac91-4f1a-b8ad-865d8b099d92",
+   "origin": "gui",
+   "mode": null,
+   "operationId": null,
+   "startedAt": "2026-11-26T09:19:37.440Z",
+   "endedAt": "2026-11-26T09:19:38.843Z",
+   "phase": "done",
+   "project": {
+    "groupPath": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group.mpr",
+    "groupDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group",
+    "projectName": "K_C1_MIX",
+    "projectDir": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX",
+    "epochAtStart": 4,
+    "epochAtEnd": 4
+   },
+   "gate": {
+    "ran": true,
+    "decision": "allow",
+    "reason": "ok",
+    "hostExitCode": 0,
+    "durationMs": 408,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [
+      "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\lib.ST"
+     ],
+     "hooks": [
+      {
+       "id": "x2",
+       "exitCode": 0,
+       "durationMs": 164,
+       "timedOut": false,
+       "outcome": "ok"
+      }
+     ],
+     "manifestFile": null
+    }
+   },
+   "callbacks": {
+    "start": true,
+    "link": true,
+    "end": true
+   },
+   "compile": null,
+   "artifact": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.prg",
+    "before": {
+     "exists": true,
+     "size": 86528,
+     "mtime": "134401583480438477"
+    },
+    "after": {
+     "exists": true,
+     "size": 86528,
+     "mtime": "134401583783438622",
+     "writerFree": true
+    },
+    "attempts": 1
+   },
+   "compilerMessages": {
+    "available": true,
+    "raw": "",
+    "truncated": false
+   },
+   "postBuild": {
+    "ran": true,
+    "hostExitCode": 0,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [],
+     "manifestFile": null,
+     "phase": "afterBuild",
+     "phaseOutcome": "skipped",
+     "compilerOutcome": "unknown",
+     "artifactState": null
+    },
+    "error": null
+   },
+   "programCompiledOk": true,
+   "pch": {
+    "path": "C:\\Work\\x2-pchcrash-04b9baa8\\K_group\\K_C1_MIX\\K_C1_MIX.pch",
+    "before": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401583323588232"
+    },
+    "after": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401583783539509"
+    }
+   }
+  }
+ },
+ {
+  "name": "matrix2 st error",
+  "source": "matrix2, build 12b4ba36",
+  "outcome": "compileFailed",
+  "reason": "compileErrors",
+  "facts": {
+   "buildId": "12b4ba36-ce8d-459d-b25d-2a9781521f73",
+   "origin": "gui",
+   "mode": null,
+   "operationId": null,
+   "startedAt": "2026-11-26T08:07:34.705Z",
+   "endedAt": "2026-11-26T08:07:46.582Z",
+   "phase": "done",
+   "project": {
+    "groupPath": "C:\\Work\\x2-matrix-compile-60395397\\K_group.mpr",
+    "groupDir": "C:\\Work\\x2-matrix-compile-60395397\\K_group",
+    "projectName": "K_C1_MIX",
+    "projectDir": "C:\\Work\\x2-matrix-compile-60395397\\K_group\\K_C1_MIX",
+    "epochAtStart": 4,
+    "epochAtEnd": 4
+   },
+   "gate": {
+    "ran": true,
+    "decision": "allow",
+    "reason": "ok",
+    "hostExitCode": 0,
+    "durationMs": 438,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [
+      "C:\\Work\\x2-matrix-compile-60395397\\K_group\\K_C1_MIX\\lib.ST"
+     ],
+     "hooks": [
+      {
+       "id": "x2",
+       "exitCode": 0,
+       "durationMs": 164,
+       "timedOut": false,
+       "outcome": "ok"
+      }
+     ],
+     "manifestFile": null
+    }
+   },
+   "callbacks": {
+    "start": true,
+    "link": false,
+    "end": true
+   },
+   "compile": null,
+   "artifact": {
+    "path": "C:\\Work\\x2-matrix-compile-60395397\\K_group\\K_C1_MIX\\K_C1_MIX.prg",
+    "before": {
+     "exists": true,
+     "size": 86558,
+     "mtime": "134401540519453180"
+    },
+    "after": {
+     "exists": true,
+     "size": 86558,
+     "mtime": "134401540519453180",
+     "writerFree": true
+    },
+    "attempts": 50
+   },
+   "compilerMessages": {
+    "available": true,
+    "raw": "E11 C:\\Work\\X2-MATRIX-COMPILE-60395397\\K_GROUP\\K_C1_MIX\\LIB.ST|[ST:Chyba] LIB.ST (11): Nedovolený symbol ve výrazu\r\n",
+    "truncated": false
+   },
+   "postBuild": {
+    "ran": true,
+    "hostExitCode": 0,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [],
+     "manifestFile": null,
+     "phase": "afterBuild",
+     "phaseOutcome": "skipped",
+     "compilerOutcome": "unknown",
+     "artifactState": null
+    },
+    "error": null
+   },
+   "programCompiledOk": false,
+   "pch": {
+    "path": "C:\\Work\\x2-matrix-compile-60395397\\K_group\\K_C1_MIX\\K_C1_MIX.pch",
+    "before": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401540519853893"
+    },
+    "after": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401540519853893"
+    }
+   }
+  }
+ },
+ {
+  "name": "matrix2 veto",
+  "source": "matrix2, build 041e532f",
+  "outcome": "rejected",
+  "reason": "toolFailed",
+  "facts": {
+   "buildId": "041e532f-6d89-4b32-92bf-7c46d274d891",
+   "origin": "gui",
+   "mode": null,
+   "operationId": null,
+   "startedAt": "2026-11-26T08:07:48.949Z",
+   "endedAt": "2026-11-26T08:07:49.442Z",
+   "phase": "done",
+   "project": {
+    "groupPath": "C:\\Work\\x2-matrix-compile-60395397\\K_group.mpr",
+    "groupDir": "C:\\Work\\x2-matrix-compile-60395397\\K_group",
+    "projectName": "K_C1_MIX",
+    "projectDir": "C:\\Work\\x2-matrix-compile-60395397\\K_group\\K_C1_MIX",
+    "epochAtStart": 4,
+    "epochAtEnd": 4
+   },
+   "gate": {
+    "ran": true,
+    "decision": "deny",
+    "reason": "toolFailed",
+    "hostExitCode": 1,
+    "durationMs": 413,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "deny",
+     "reason": "toolFailed",
+     "messages": [
+      {
+       "severity": "error",
+       "text": "x2 X2VETO: veto of experiment X-2",
+       "file": "C:\\Work\\x2-matrix-compile-60395397\\K_group\\x2.txt",
+       "line": 1
+      }
+     ],
+     "reload": [],
+     "hooks": [
+      {
+       "id": "x2",
+       "exitCode": 1,
+       "durationMs": 157,
+       "timedOut": false,
+       "outcome": "failed"
+      }
+     ],
+     "manifestFile": null
+    }
+   },
+   "callbacks": {
+    "start": true,
+    "link": false,
+    "end": true
+   },
+   "compile": null,
+   "artifact": {
+    "path": "C:\\Work\\x2-matrix-compile-60395397\\K_group\\K_C1_MIX\\K_C1_MIX.prg",
+    "before": {
+     "exists": true,
+     "size": 86558,
+     "mtime": "134401540519453180"
+    },
+    "after": {
+     "exists": true,
+     "size": 86558,
+     "mtime": "134401540519453180",
+     "writerFree": true
+    },
+    "attempts": 1
+   },
+   "compilerMessages": {
+    "available": true,
+    "raw": "E1 C:\\Work\\X2-MATRIX-COMPILE-60395397\\K_GROUP\\X2.TXT|[TaktAutomation] ..\\x2.txt (1): x2 X2VETO: veto of experiment X-2\r\n",
+    "truncated": false
+   },
+   "postBuild": {
+    "ran": false,
+    "hostExitCode": null,
+    "result": null,
+    "error": null
+   },
+   "programCompiledOk": null,
+   "pch": null
+  }
+ },
+ {
+  "name": "matrix2 success",
+  "source": "matrix2, build 450be4c4",
+  "outcome": "succeeded",
+  "reason": null,
+  "facts": {
+   "buildId": "450be4c4-337c-493c-9f08-6f6a11d3e5e4",
+   "origin": "gui",
+   "mode": null,
+   "operationId": null,
+   "startedAt": "2026-11-26T08:07:23.167Z",
+   "endedAt": "2026-11-26T08:07:24.949Z",
+   "phase": "done",
+   "project": {
+    "groupPath": "C:\\Work\\x2-matrix-compile-60395397\\K_group.mpr",
+    "groupDir": "C:\\Work\\x2-matrix-compile-60395397\\K_group",
+    "projectName": "K_C1_MIX",
+    "projectDir": "C:\\Work\\x2-matrix-compile-60395397\\K_group\\K_C1_MIX",
+    "epochAtStart": 4,
+    "epochAtEnd": 4
+   },
+   "gate": {
+    "ran": true,
+    "decision": "allow",
+    "reason": "ok",
+    "hostExitCode": 0,
+    "durationMs": 638,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [
+      {
+       "id": "x2",
+       "exitCode": 0,
+       "durationMs": 156,
+       "timedOut": false,
+       "outcome": "ok"
+      }
+     ],
+     "manifestFile": null
+    }
+   },
+   "callbacks": {
+    "start": true,
+    "link": true,
+    "end": true
+   },
+   "compile": null,
+   "artifact": {
+    "path": "C:\\Work\\x2-matrix-compile-60395397\\K_group\\K_C1_MIX\\K_C1_MIX.prg",
+    "before": {
+     "exists": true,
+     "size": 86417,
+     "mtime": "134396974219375127"
+    },
+    "after": {
+     "exists": true,
+     "size": 86446,
+     "mtime": "134401540444354937",
+     "writerFree": true
+    },
+    "attempts": 1
+   },
+   "compilerMessages": {
+    "available": true,
+    "raw": "",
+    "truncated": false
+   },
+   "postBuild": {
+    "ran": true,
+    "hostExitCode": 0,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [],
+     "manifestFile": null,
+     "phase": "afterBuild",
+     "phaseOutcome": "skipped",
+     "compilerOutcome": "unknown",
+     "artifactState": null
+    },
+    "error": null
+   },
+   "programCompiledOk": true,
+   "pch": {
+    "path": "C:\\Work\\x2-matrix-compile-60395397\\K_group\\K_C1_MIX\\K_C1_MIX.pch",
+    "before": {
+     "exists": true,
+     "size": 367,
+     "mtime": "1"
+    },
+    "after": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401540444478287"
+    }
+   }
+  }
+ },
+ {
+  "name": "faults1 error after link (PUB generator)",
+  "source": "faults1, build 603086e0",
+  "outcome": "compileFailed",
+  "reason": "compileErrors",
+  "facts": {
+   "buildId": "603086e0-01d3-4715-8f9e-d8dd2878cbe3",
+   "origin": "gui",
+   "mode": null,
+   "operationId": null,
+   "startedAt": "2026-11-26T09:11:26.361Z",
+   "endedAt": "2026-11-26T09:11:38.122Z",
+   "phase": "done",
+   "project": {
+    "groupPath": "C:\\Work\\x2-fault-pub-dir-c1980a1d\\K_group.mpr",
+    "groupDir": "C:\\Work\\x2-fault-pub-dir-c1980a1d\\K_group",
+    "projectName": "K_C1_MIX",
+    "projectDir": "C:\\Work\\x2-fault-pub-dir-c1980a1d\\K_group\\K_C1_MIX",
+    "epochAtStart": 4,
+    "epochAtEnd": 4
+   },
+   "gate": {
+    "ran": true,
+    "decision": "allow",
+    "reason": "ok",
+    "hostExitCode": 0,
+    "durationMs": 423,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [
+      "C:\\Work\\x2-fault-pub-dir-c1980a1d\\K_group\\K_C1_MIX\\lib.ST"
+     ],
+     "hooks": [
+      {
+       "id": "x2",
+       "exitCode": 0,
+       "durationMs": 168,
+       "timedOut": false,
+       "outcome": "ok"
+      }
+     ],
+     "manifestFile": null
+    }
+   },
+   "callbacks": {
+    "start": true,
+    "link": true,
+    "end": true
+   },
+   "compile": null,
+   "artifact": {
+    "path": "C:\\Work\\x2-fault-pub-dir-c1980a1d\\K_group\\K_C1_MIX\\K_C1_MIX.prg",
+    "before": {
+     "exists": true,
+     "size": 86441,
+     "mtime": "134401578835755551"
+    },
+    "after": {
+     "exists": true,
+     "size": 86441,
+     "mtime": "134401578835755551",
+     "writerFree": true
+    },
+    "attempts": 50
+   },
+   "compilerMessages": {
+    "available": true,
+    "raw": "W0 |Nepodařilo se vytvořit rozšířenou mapu programu.\r\nE0 |[Generátor PUB souboru:Chyba] Nepodařilo se vygenerovat soubor 'iFoxtrot.pub'\r\n",
+    "truncated": false
+   },
+   "postBuild": {
+    "ran": true,
+    "hostExitCode": 0,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [],
+     "manifestFile": null,
+     "phase": "afterBuild",
+     "phaseOutcome": "skipped",
+     "compilerOutcome": "unknown",
+     "artifactState": null
+    },
+    "error": null
+   },
+   "programCompiledOk": false,
+   "pch": {
+    "path": "C:\\Work\\x2-fault-pub-dir-c1980a1d\\K_group\\K_C1_MIX\\K_C1_MIX.pch",
+    "before": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401578835881611"
+    },
+    "after": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401578835881611"
+    }
+   }
+  }
+ },
+ {
+  "name": "faults1 prg cannot be opened for writing",
+  "source": "faults1, build 966e4326",
+  "outcome": "unknown",
+  "reason": "artifactNotFresh",
+  "facts": {
+   "buildId": "966e4326-7a9a-4ca7-a7d6-07a8325d1682",
+   "origin": "gui",
+   "mode": null,
+   "operationId": null,
+   "startedAt": "2026-11-26T08:56:45.844Z",
+   "endedAt": "2026-11-26T08:56:57.194Z",
+   "phase": "done",
+   "project": {
+    "groupPath": "C:\\Work\\x2-fault-prg-lock-none-f0a0cd02\\K_group.mpr",
+    "groupDir": "C:\\Work\\x2-fault-prg-lock-none-f0a0cd02\\K_group",
+    "projectName": "K_C1_MIX",
+    "projectDir": "C:\\Work\\x2-fault-prg-lock-none-f0a0cd02\\K_group\\K_C1_MIX",
+    "epochAtStart": 4,
+    "epochAtEnd": 4
+   },
+   "gate": {
+    "ran": true,
+    "decision": "allow",
+    "reason": "ok",
+    "hostExitCode": 0,
+    "durationMs": 417,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [
+      "C:\\Work\\x2-fault-prg-lock-none-f0a0cd02\\K_group\\K_C1_MIX\\lib.ST"
+     ],
+     "hooks": [
+      {
+       "id": "x2",
+       "exitCode": 0,
+       "durationMs": 163,
+       "timedOut": false,
+       "outcome": "ok"
+      }
+     ],
+     "manifestFile": null
+    }
+   },
+   "callbacks": {
+    "start": true,
+    "link": true,
+    "end": true
+   },
+   "compile": null,
+   "artifact": {
+    "path": "C:\\Work\\x2-fault-prg-lock-none-f0a0cd02\\K_group\\K_C1_MIX\\K_C1_MIX.prg",
+    "before": {
+     "exists": true,
+     "size": 86471,
+     "mtime": "134401570031340492"
+    },
+    "after": {
+     "exists": true,
+     "size": 86471,
+     "mtime": "134401570031340492",
+     "writerFree": false
+    },
+    "attempts": 50
+   },
+   "compilerMessages": {
+    "available": true,
+    "raw": "",
+    "truncated": false
+   },
+   "postBuild": {
+    "ran": true,
+    "hostExitCode": 0,
+    "result": {
+     "schemaVersion": 1,
+     "decision": "allow",
+     "reason": "ok",
+     "messages": [],
+     "reload": [],
+     "hooks": [],
+     "manifestFile": null,
+     "phase": "afterBuild",
+     "phaseOutcome": "skipped",
+     "compilerOutcome": "unknown",
+     "artifactState": null
+    },
+    "error": null
+   },
+   "programCompiledOk": true,
+   "pch": {
+    "path": "C:\\Work\\x2-fault-prg-lock-none-f0a0cd02\\K_group\\K_C1_MIX\\K_C1_MIX.pch",
+    "before": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401570031436323"
+    },
+    "after": {
+     "exists": true,
+     "size": 367,
+     "mtime": "134401570067544254"
+    }
+   }
+  }
+ }
+]

@@ -1,0 +1,16 @@
+global int scans;
+
+program
+{
+    [ColdRestart]
+    void Reset()
+    {
+        scans = 0;
+    }
+
+    [Cycle]
+    void Count()
+    {
+        scans++;
+    }
+}

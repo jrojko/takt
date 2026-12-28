@@ -1,0 +1,6 @@
+{
+  "name": "iec_export_mixed",
+  "sources": ["06-iec-export-init.takt"],
+  "iecSources": ["06-iec-export-user.st"],
+  "iecPrograms": ["AuditIec"]
+}

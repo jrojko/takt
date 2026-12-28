@@ -1,0 +1,24 @@
+global int tankLevel;
+global bool levelAlarm;
+
+type HighLevelAlarm
+{
+    in int level;
+    out bool alarm;
+    const int limit = 80;
+
+    void Evaluate()
+    {
+        alarm = level >= limit;
+    }
+}
+
+program
+{
+    HighLevelAlarm monitor = { level = tankLevel, alarm = levelAlarm };
+
+    void Takt()
+    {
+        monitor.Evaluate();
+    }
+}

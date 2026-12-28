@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.humidity",
+  "attribute": "Humidity",
+  "haDomain": "sensor",
+  "name": "Vlhkost",
+  "deviceClass": "humidity",
+  "stateClass": "measurement",
+  "properties": {
+    "Value": {
+      "type": "number",
+      "unit": "%"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+// D-070: FUNCTION_BLOCK and FUNCTION of the project's ST sources (StBlocks_user.st) are called like library blocks.
+global bool run;       // test input: counting on
+global int  limitIn;   // test input: upper bound of the count
+global int  argIn;     // test input: argument of Scale
+global int  total;     // Accum.total
+global bool hit;       // Accum.hit (latched by the nested Latch)
+global int  scaledPos; // Scale(argIn, 3)
+global int  scaledNamed; // Scale(k: 2, x: argIn)
+
+program Main
+{
+    Accum acc;
+    Accum[2] more;     // an array of ST blocks
+    int second;
+
+    void Takt()
+    {
+        acc(run_: run, top: limitIn);          // stepBy is not given: its initial value 1 applies
+        total = acc.total;
+        hit = acc.hit;
+        more[1](run_: run, stepBy: 5, top: 100);
+        second = more[1].total;
+        scaledPos = Scale(argIn, 3);
+        scaledNamed = Scale(k: 2, x: argIn);
+    }
+}

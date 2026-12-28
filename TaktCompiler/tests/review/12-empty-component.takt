@@ -1,0 +1,7 @@
+type Worker { int Get() { return 17; } }
+program Audit
+{
+    Worker worker;
+    int result;
+    void Takt() { result = worker.Get(); }
+}

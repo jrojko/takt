@@ -1,0 +1,938 @@
+{
+  "schema": "takt-export",
+  "schemaVersion": 1,
+  "project": "ExportCommands",
+  "target": "F2",
+  "revision": "5510b2c3",
+  "layoutHash": "8f15681278c6dd89739ec30645c54c27ab3682330f0dd637f772d1fb195a4b66",
+  "resolved": false,
+  "strategy": "split",
+  "homeAssistant": {
+    "controllerId": "exportcommands",
+    "name": "ExportCommands"
+  },
+  "plc": {
+    "revision": {
+      "symbol": "TaktRevision",
+      "type": "UDINT",
+      "size": 4,
+      "address": null
+    },
+    "export": {
+      "symbol": "TaktExport",
+      "type": "BYTE",
+      "size": 20,
+      "address": null
+    },
+    "commands": {
+      "symbol": "TaktCommand",
+      "type": "BYTE",
+      "size": 204,
+      "address": null
+    }
+  },
+  "segments": [
+    {
+      "name": "fast",
+      "period": 100,
+      "offset": 0,
+      "headerSize": 8,
+      "dataLength": 12,
+      "size": 20,
+      "instances": 4,
+      "address": null,
+      "dataAddress": null
+    }
+  ],
+  "types": [
+    {
+      "type": "Blind",
+      "profile": "cover",
+      "strategy": "split",
+      "strategySource": "project",
+      "instances": 1,
+      "instanceSize": 13,
+      "addressBytes": 8
+    },
+    {
+      "type": "Light",
+      "profile": "light",
+      "strategy": "split",
+      "strategySource": "project",
+      "instances": 3,
+      "instanceSize": 8,
+      "addressBytes": 8
+    }
+  ],
+  "devices": [
+    {
+      "path": "House.chodba",
+      "type": "Light",
+      "profile": "light",
+      "strategy": "split",
+      "targets": [
+        "web"
+      ],
+      "web": {
+        "id": "House.chodba",
+        "name": null
+      },
+      "ha": null,
+      "members": [
+        {
+          "name": "on",
+          "kind": "control",
+          "member": "On",
+          "type": "BOOL",
+          "value": "bool",
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "kind": "control",
+          "member": "Brightness",
+          "type": "USINT",
+          "value": "integer",
+          "unit": null,
+          "min": 10,
+          "max": 90,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 10,
+              "max": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "House.pracovna",
+      "type": "Light",
+      "profile": "light",
+      "strategy": "split",
+      "targets": [
+        "ha"
+      ],
+      "web": null,
+      "ha": {
+        "id": "pracovna",
+        "name": "Pracovna",
+        "platform": "light",
+        "deviceClass": null
+      },
+      "members": [
+        {
+          "name": "on",
+          "kind": "control",
+          "member": "On",
+          "type": "BOOL",
+          "value": "bool",
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "kind": "control",
+          "member": "Brightness",
+          "type": "USINT",
+          "value": "integer",
+          "unit": null,
+          "min": 10,
+          "max": 90,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 10,
+              "max": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "House.obyvak",
+      "type": "Light",
+      "profile": "light",
+      "strategy": "split",
+      "targets": [
+        "web",
+        "ha"
+      ],
+      "web": {
+        "id": "House.obyvak",
+        "name": null
+      },
+      "ha": {
+        "id": "obyvak",
+        "name": "Obývák",
+        "platform": "light",
+        "deviceClass": null
+      },
+      "members": [
+        {
+          "name": "on",
+          "kind": "control",
+          "member": "On",
+          "type": "BOOL",
+          "value": "bool",
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        {
+          "name": "brightness",
+          "kind": "control",
+          "member": "Brightness",
+          "type": "USINT",
+          "value": "integer",
+          "unit": null,
+          "min": 10,
+          "max": 90,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 10,
+              "max": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "House.zaluzie",
+      "type": "Blind",
+      "profile": "cover",
+      "strategy": "split",
+      "targets": [
+        "web",
+        "ha"
+      ],
+      "web": {
+        "id": "House.zaluzie",
+        "name": null
+      },
+      "ha": {
+        "id": "zaluzie",
+        "name": "Žaluzie",
+        "platform": "cover",
+        "deviceClass": null
+      },
+      "members": [
+        {
+          "name": "position",
+          "kind": "status",
+          "member": "Position",
+          "type": "INT",
+          "value": "integer",
+          "unit": null,
+          "min": 0,
+          "max": 100,
+          "read": true,
+          "write": false,
+          "parameters": null
+        },
+        {
+          "name": "tilt",
+          "kind": "control",
+          "member": "Tilt",
+          "type": "REAL",
+          "value": "real",
+          "unit": null,
+          "min": -90,
+          "max": 90,
+          "read": true,
+          "write": true,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "REAL",
+              "value": "real",
+              "min": -90,
+              "max": 90
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "kind": "command",
+          "member": "Open",
+          "type": null,
+          "value": null,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": false,
+          "write": true,
+          "parameters": []
+        },
+        {
+          "name": "close",
+          "kind": "command",
+          "member": "Close",
+          "type": null,
+          "value": null,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": false,
+          "write": true,
+          "parameters": []
+        },
+        {
+          "name": "stop",
+          "kind": "command",
+          "member": "Stop",
+          "type": null,
+          "value": null,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": false,
+          "write": true,
+          "parameters": []
+        },
+        {
+          "name": "set_position",
+          "kind": "command",
+          "member": "SetPosition",
+          "type": null,
+          "value": null,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "read": false,
+          "write": true,
+          "parameters": [
+            {
+              "name": "position",
+              "type": "INT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "name": "tilt",
+              "type": "REAL",
+              "value": "real",
+              "min": -90,
+              "max": 90
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "properties": [
+      {
+        "device": "House.chodba",
+        "property": "on",
+        "segment": "fast",
+        "type": "BOOL",
+        "offset": 0,
+        "bit": 0,
+        "size": 1,
+        "storage": "field",
+        "strategy": "split",
+        "address": null
+      },
+      {
+        "device": "House.chodba",
+        "property": "brightness",
+        "segment": "fast",
+        "type": "USINT",
+        "offset": 1,
+        "bit": null,
+        "size": 1,
+        "storage": "field",
+        "strategy": "split",
+        "address": null
+      },
+      {
+        "device": "House.pracovna",
+        "property": "on",
+        "segment": "fast",
+        "type": "BOOL",
+        "offset": 2,
+        "bit": 0,
+        "size": 1,
+        "storage": "field",
+        "strategy": "split",
+        "address": null
+      },
+      {
+        "device": "House.pracovna",
+        "property": "brightness",
+        "segment": "fast",
+        "type": "USINT",
+        "offset": 3,
+        "bit": null,
+        "size": 1,
+        "storage": "field",
+        "strategy": "split",
+        "address": null
+      },
+      {
+        "device": "House.obyvak",
+        "property": "on",
+        "segment": "fast",
+        "type": "BOOL",
+        "offset": 4,
+        "bit": 0,
+        "size": 1,
+        "storage": "field",
+        "strategy": "split",
+        "address": null
+      },
+      {
+        "device": "House.obyvak",
+        "property": "brightness",
+        "segment": "fast",
+        "type": "USINT",
+        "offset": 5,
+        "bit": null,
+        "size": 1,
+        "storage": "field",
+        "strategy": "split",
+        "address": null
+      },
+      {
+        "device": "House.zaluzie",
+        "property": "position",
+        "segment": "fast",
+        "type": "INT",
+        "offset": 6,
+        "bit": null,
+        "size": 2,
+        "storage": "field",
+        "strategy": "split",
+        "address": null
+      },
+      {
+        "device": "House.zaluzie",
+        "property": "tilt",
+        "segment": "fast",
+        "type": "REAL",
+        "offset": 8,
+        "bit": null,
+        "size": 4,
+        "storage": "field",
+        "strategy": "split",
+        "address": null
+      }
+    ],
+    "blocks": []
+  },
+  "commands": {
+    "mailboxSize": 68,
+    "arguments": 2,
+    "results": {
+      "none": 0,
+      "ok": 1,
+      "revision": 2,
+      "unknown": 3,
+      "argument": 4,
+      "range": 5,
+      "value": 6
+    },
+    "mailboxes": [
+      {
+        "client": "ha",
+        "offset": 0,
+        "members": [
+          {
+            "name": "ack",
+            "type": "UINT",
+            "offset": 0,
+            "address": null
+          },
+          {
+            "name": "result",
+            "type": "UINT",
+            "offset": 2,
+            "address": null
+          },
+          {
+            "name": "boot",
+            "type": "UDINT",
+            "offset": 4,
+            "address": null
+          },
+          {
+            "name": "ticket",
+            "type": "UDINT",
+            "offset": 8,
+            "address": null
+          },
+          {
+            "name": "owner",
+            "type": "UDINT",
+            "offset": 12,
+            "address": null
+          },
+          {
+            "name": "since",
+            "type": "UDINT",
+            "offset": 16,
+            "address": null
+          },
+          {
+            "name": "ackTicket",
+            "type": "UDINT",
+            "offset": 20,
+            "address": null
+          },
+          {
+            "name": "ackToken",
+            "type": "UDINT",
+            "offset": 24,
+            "address": null
+          },
+          {
+            "name": "claim",
+            "type": "UDINT",
+            "offset": 28,
+            "address": null
+          },
+          {
+            "name": "epoch",
+            "type": "UDINT",
+            "offset": 32,
+            "address": null
+          },
+          {
+            "name": "grant",
+            "type": "UDINT",
+            "offset": 36,
+            "address": null
+          },
+          {
+            "name": "token",
+            "type": "UDINT",
+            "offset": 40,
+            "address": null
+          },
+          {
+            "name": "rev",
+            "type": "UDINT",
+            "offset": 44,
+            "address": null
+          },
+          {
+            "name": "cmd",
+            "type": "UINT",
+            "offset": 48,
+            "address": null
+          },
+          {
+            "name": "arg1",
+            "type": "LREAL",
+            "offset": 50,
+            "address": null
+          },
+          {
+            "name": "arg2",
+            "type": "LREAL",
+            "offset": 58,
+            "address": null
+          },
+          {
+            "name": "seq",
+            "type": "UINT",
+            "offset": 66,
+            "address": null
+          }
+        ],
+        "address": null
+      },
+      {
+        "client": "web",
+        "offset": 68,
+        "members": [
+          {
+            "name": "ack",
+            "type": "UINT",
+            "offset": 0,
+            "address": null
+          },
+          {
+            "name": "result",
+            "type": "UINT",
+            "offset": 2,
+            "address": null
+          },
+          {
+            "name": "boot",
+            "type": "UDINT",
+            "offset": 4,
+            "address": null
+          },
+          {
+            "name": "ticket",
+            "type": "UDINT",
+            "offset": 8,
+            "address": null
+          },
+          {
+            "name": "owner",
+            "type": "UDINT",
+            "offset": 12,
+            "address": null
+          },
+          {
+            "name": "since",
+            "type": "UDINT",
+            "offset": 16,
+            "address": null
+          },
+          {
+            "name": "ackTicket",
+            "type": "UDINT",
+            "offset": 20,
+            "address": null
+          },
+          {
+            "name": "ackToken",
+            "type": "UDINT",
+            "offset": 24,
+            "address": null
+          },
+          {
+            "name": "claim",
+            "type": "UDINT",
+            "offset": 28,
+            "address": null
+          },
+          {
+            "name": "epoch",
+            "type": "UDINT",
+            "offset": 32,
+            "address": null
+          },
+          {
+            "name": "grant",
+            "type": "UDINT",
+            "offset": 36,
+            "address": null
+          },
+          {
+            "name": "token",
+            "type": "UDINT",
+            "offset": 40,
+            "address": null
+          },
+          {
+            "name": "rev",
+            "type": "UDINT",
+            "offset": 44,
+            "address": null
+          },
+          {
+            "name": "cmd",
+            "type": "UINT",
+            "offset": 48,
+            "address": null
+          },
+          {
+            "name": "arg1",
+            "type": "LREAL",
+            "offset": 50,
+            "address": null
+          },
+          {
+            "name": "arg2",
+            "type": "LREAL",
+            "offset": 58,
+            "address": null
+          },
+          {
+            "name": "seq",
+            "type": "UINT",
+            "offset": 66,
+            "address": null
+          }
+        ],
+        "address": null
+      },
+      {
+        "client": "web2",
+        "offset": 136,
+        "members": [
+          {
+            "name": "ack",
+            "type": "UINT",
+            "offset": 0,
+            "address": null
+          },
+          {
+            "name": "result",
+            "type": "UINT",
+            "offset": 2,
+            "address": null
+          },
+          {
+            "name": "boot",
+            "type": "UDINT",
+            "offset": 4,
+            "address": null
+          },
+          {
+            "name": "ticket",
+            "type": "UDINT",
+            "offset": 8,
+            "address": null
+          },
+          {
+            "name": "owner",
+            "type": "UDINT",
+            "offset": 12,
+            "address": null
+          },
+          {
+            "name": "since",
+            "type": "UDINT",
+            "offset": 16,
+            "address": null
+          },
+          {
+            "name": "ackTicket",
+            "type": "UDINT",
+            "offset": 20,
+            "address": null
+          },
+          {
+            "name": "ackToken",
+            "type": "UDINT",
+            "offset": 24,
+            "address": null
+          },
+          {
+            "name": "claim",
+            "type": "UDINT",
+            "offset": 28,
+            "address": null
+          },
+          {
+            "name": "epoch",
+            "type": "UDINT",
+            "offset": 32,
+            "address": null
+          },
+          {
+            "name": "grant",
+            "type": "UDINT",
+            "offset": 36,
+            "address": null
+          },
+          {
+            "name": "token",
+            "type": "UDINT",
+            "offset": 40,
+            "address": null
+          },
+          {
+            "name": "rev",
+            "type": "UDINT",
+            "offset": 44,
+            "address": null
+          },
+          {
+            "name": "cmd",
+            "type": "UINT",
+            "offset": 48,
+            "address": null
+          },
+          {
+            "name": "arg1",
+            "type": "LREAL",
+            "offset": 50,
+            "address": null
+          },
+          {
+            "name": "arg2",
+            "type": "LREAL",
+            "offset": 58,
+            "address": null
+          },
+          {
+            "name": "seq",
+            "type": "UINT",
+            "offset": 66,
+            "address": null
+          }
+        ],
+        "address": null
+      }
+    ],
+    "table": [
+      {
+        "id": 1,
+        "device": "House.chodba",
+        "name": "on",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 2,
+        "device": "House.chodba",
+        "name": "brightness",
+        "kind": "control",
+        "clients": [
+          "web"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 3,
+        "device": "House.pracovna",
+        "name": "on",
+        "kind": "control",
+        "clients": [
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 4,
+        "device": "House.pracovna",
+        "name": "brightness",
+        "kind": "control",
+        "clients": [
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 5,
+        "device": "House.obyvak",
+        "name": "on",
+        "kind": "control",
+        "clients": [
+          "web",
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 6,
+        "device": "House.obyvak",
+        "name": "brightness",
+        "kind": "control",
+        "clients": [
+          "web",
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 7,
+        "device": "House.zaluzie",
+        "name": "tilt",
+        "kind": "control",
+        "clients": [
+          "web",
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 8,
+        "device": "House.zaluzie",
+        "name": "open",
+        "kind": "command",
+        "clients": [
+          "web",
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 9,
+        "device": "House.zaluzie",
+        "name": "close",
+        "kind": "command",
+        "clients": [
+          "web",
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 10,
+        "device": "House.zaluzie",
+        "name": "stop",
+        "kind": "command",
+        "clients": [
+          "web",
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      },
+      {
+        "id": 11,
+        "device": "House.zaluzie",
+        "name": "set_position",
+        "kind": "command",
+        "clients": [
+          "web",
+          "ha"
+        ],
+        "dispatchReason": "device profile"
+      }
+    ],
+    "protocol": 2
+  },
+  "symbolicEntities": []
+}

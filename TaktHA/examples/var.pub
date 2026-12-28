@@ -1,0 +1,6 @@
+; Example map of the catalog entities.json (not from a real project)
+outdoorTemperature R F 100 REAL PUB_OUT
+doorOpen R B 104 .0 BOOL PUB_OUT
+lightLiving R B 104 .1 BOOL PUB_INOUT
+irrigationEnabled R B 104 .2 BOOL PUB_INOUT
+allOff R B 104 .3 BOOL PUB_INOUT

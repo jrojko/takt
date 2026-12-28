@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Takt.Compiler\Takt.Compiler.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <WebRuntimeSources>$(MSBuildThisFileDirectory)..\..\..\TaktWeb\runtime\</WebRuntimeSources>
+  </PropertyGroup>
+
+  <!-- D-111: the browser runtime of the PLC web, prepared by TaktWeb/runtime/build-runtime.mjs. -->
+  <ItemGroup>
+    <EmbeddedResource Include="WebRuntime\*.*" Exclude="WebRuntime\sources.txt" LogicalName="WebRuntime.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <Target Name="CheckWebRuntime" BeforeTargets="CoreCompile" Condition="Exists('$(WebRuntimeSources)')">
+    <ReadLinesFromFile File="WebRuntime\sources.txt">
+      <Output TaskParameter="Lines" ItemName="WebRuntimeStored" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <WebRuntimeStored Update="@(WebRuntimeStored)" SourceName="$([System.String]::Copy('%(Identity)').Split(' ')[0])" />
+      <WebRuntimeSource Include="@(WebRuntimeStored->'$(WebRuntimeSources)%(SourceName)')" />
+    </ItemGroup>
+    <GetFileHash Files="@(WebRuntimeSource)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="WebRuntimeHash" />
+    </GetFileHash>
+    <ItemGroup>
+      <WebRuntimeCurrent Include="@(WebRuntimeHash->'%(Filename)%(Extension) %(FileHash)')" />
+      <WebRuntimeChanged Include="@(WebRuntimeStored)" Exclude="@(WebRuntimeCurrent)" />
+    </ItemGroup>
+    <Error Condition="'@(WebRuntimeChanged)' != ''" Text="The embedded web runtime is older than TaktWeb/runtime (@(WebRuntimeChanged->'%(SourceName)', ', ')). Run: node TaktWeb/runtime/build-runtime.mjs" />
+  </Target>
+
+</Project>

@@ -1,0 +1,662 @@
+module StMath
+root Main entry Main.Takt
+
+global float inX
+global double inD
+global float sunVer
+global float inY
+global double inE
+global int inI
+global float tExp
+global float tLn
+global float tLog
+global float tAbs
+global float tPow
+global double uExp
+global double uLn
+global double uLog
+global double uAbs
+global double uPow
+global float sExp
+global float sLn
+global float sLog
+global float sAbs
+global float sPow
+global double vExp
+global double vLn
+global double vLog
+global double vAbs
+global double vPow
+global int tAbsI
+global int sAbsI
+global float cPow
+global float cLn
+global float tSin
+global float tCos
+global float tTan
+global float tAsin
+global float tAcos
+global float tAtan
+global float tSqrt
+global float tDeg
+global float tRad
+global double uSin
+global double uCos
+global double uTan
+global double uAsin
+global double uAcos
+global double uAtan
+global double uSqrt
+global double uDeg
+global double uRad
+global float sSin
+global float sCos
+global float sTan
+global float sAsin
+global float sAcos
+global float sAtan
+global float sSqrt
+global double vSin
+global double vCos
+global double vTan
+global double vAsin
+global double vAcos
+global double vAtan
+global double vSqrt
+global float tShade
+global float sShade
+global float cFold
+global double cFoldD
+global float cOut
+global float cNeg
+
+struct Main
+  iec MathSt st
+
+function <taktRuntime>.taktMathTanReal(float angle) : float
+  local float __t0
+  local double x
+  local double magnitude
+  local int n
+  local double k
+  local double residual
+  local double result
+  local double __t1
+  local double __t2
+  local double mantissa
+  local int exponent
+  local double __t3
+  local int __t4
+  local double __t5
+  local double __t6
+  local int m4
+  local int m3
+  local int m2
+  local int m1
+  local int m0
+  local int shift
+  local int __t7
+  local int boundary
+  local int carry
+  local uint shiftedCarry
+  local uint integerDigit
+  local bool roundUp
+  local double fraction
+  local double complement
+  local int i
+  local int sum
+  local uint limb
+  local uint digit
+  local double reduced
+  local double __t8
+  local double tangent
+  local uint __t9
+  local uint __t10
+  local double __t11
+  local double __t12
+  # 17: if (!angle.IsFinite) return float.NaN;
+  %__t0 = param:angle
+  ifnot (not (isfinite %__t0)) goto L0
+  return NaN:float
+ L0:
+  # 18: if (angle == 0.0) return angle;  // preserve signed zero
+  ifnot (eq.bool param:angle 0:float) goto L1
+  return param:angle
+ L1:
+  # 19: if (abs(angle) <= 1.5) return tan(angle);
+  ifnot (lebyequalflag.bool (abs param:angle) 1.5:float) goto L2
+  return (tan param:angle)
+ L2:
+  # 21: double x = (double)angle;
+  %x = double(param:angle)
+  # 25: if (abs(x) <= 1048576.0)
+  ifnot (lebyequalflag.bool (abs %x) 1048576:double) goto L3
+  # 27: double magnitude = abs(x);
+  %magnitude = (abs %x)
+  # 28: int n = (int)(magnitude * 0.63661977236758134308 + 0.5);
+  %n = int((add.double (mul.double %magnitude 0.6366197723675814:double) 0.5:double))
+  # 29: double k = (double)n;
+  %k = double(%n)
+  # 30: double residual = ((magnitude - k * 1.57079632673412561417)
+  %residual = (sub.double (sub.double (sub.double %magnitude (mul.double %k 1.5707963267341256:double)) (mul.double %k 6.077100506303966E-11:double)) (mul.double %k 2.0222662487959506E-21:double))
+  # 32: double result = tan(residual);
+  %result = (tan %residual)
+  # 33: if ((n & 1) != 0)
+  ifnot (ne.bool (and.int %n 1:int) 0:int) goto L4
+  # 35: if (result == 0.0)
+  ifnot (eq.bool %result 0:double) goto L5
+  # 36: result = residual < 0.0 ? double.PositiveInfinity : double.NegativeInfinity;
+  ifnot (lt.bool %residual 0:double) goto L6
+  %__t1 = Infinity:double
+  goto L7
+ L6:
+  %__t1 = -Infinity:double
+ L7:
+  %result = %__t1
+  goto L8
+ L5:
+  # 38: result = -1.0 / result;
+  %result = (div.double -1:double %result)
+ L8:
+ L4:
+  # 40: return (float)(x < 0.0 ? -result : result);
+  ifnot (lt.bool %x 0:double) goto L9
+  %__t2 = (negate %result)
+  goto L10
+ L9:
+  %__t2 = %result
+ L10:
+  return float(%__t2)
+ L3:
+  # 46: double mantissa = abs(x);
+  %mantissa = (abs %x)
+  # 47: int exponent = 0;
+  %exponent = 0:int
+  # 48: while (mantissa >= 4294967296.0)
+ L11:
+  ifnot (lebyequalflag.bool 4294967296:double %mantissa) goto L12
+  # 50: mantissa *= 2.3283064365386962890625e-10;
+  %__t3 = %mantissa
+  %mantissa = (mul.double %__t3 2.3283064365386963E-10:double)
+  # 51: exponent += 32;
+  %__t4 = %exponent
+  %exponent = (add.int %__t4 32:int)
+  goto L11
+ L12:
+  # 53: while (mantissa >= 2.0)
+ L13:
+  ifnot (lebyequalflag.bool 2:double %mantissa) goto L14
+  # 55: mantissa *= 0.5;
+  %__t5 = %mantissa
+  %mantissa = (mul.double %__t5 0.5:double)
+  # 56: exponent++;
+  %exponent = (add.int %exponent 1:int)
+  goto L13
+ L14:
+  # 60: mantissa *= 16.0;
+  %__t6 = %mantissa
+  %mantissa = (mul.double %__t6 16:double)
+  # 61: int m4 = (int)mantissa; mantissa = (mantissa - (double)m4) * 4096.0;
+  %m4 = int(%mantissa)
+  %mantissa = (mul.double (sub.double %mantissa double(%m4)) 4096:double)
+  # 62: int m3 = (int)mantissa; mantissa = (mantissa - (double)m3) * 4096.0;
+  %m3 = int(%mantissa)
+  %mantissa = (mul.double (sub.double %mantissa double(%m3)) 4096:double)
+  # 63: int m2 = (int)mantissa; mantissa = (mantissa - (double)m2) * 4096.0;
+  %m2 = int(%mantissa)
+  %mantissa = (mul.double (sub.double %mantissa double(%m2)) 4096:double)
+  # 64: int m1 = (int)mantissa; mantissa = (mantissa - (double)m1) * 4096.0;
+  %m1 = int(%mantissa)
+  %mantissa = (mul.double (sub.double %mantissa double(%m1)) 4096:double)
+  # 65: int m0 = (int)mantissa;
+  %m0 = int(%mantissa)
+  # 67: int shift = (exponent - 52) % 12;
+  %shift = (rem.int (sub.int %exponent 52:int) 12:int)
+  # 68: if (shift < 0) shift += 12;
+  ifnot (lt.bool %shift 0:int) goto L15
+  %__t7 = %shift
+  %shift = (add.int %__t7 12:int)
+ L15:
+  # 69: int boundary = 100 - ((exponent - 52 - shift) / 12);
+  %boundary = (sub.int 100:int (div.int (sub.int (sub.int %exponent 52:int) %shift) 12:int))
+  # 70: int carry = 0;
+  %carry = 0:int
+  # 71: uint shiftedCarry = 0;
+  %shiftedCarry = 0:uint
+  # 72: uint integerDigit = 0;
+  %integerDigit = 0:uint
+  # 73: bool roundUp = false;
+  %roundUp = false:bool
+  # 74: double fraction = 0.0;
+  %fraction = 0:double
+  # 75: double complement = 0.0;
+  %complement = 0:double
+  # 76: for (int i = 0; i <= boundary; i++)
+  %i = 0:int
+ L16:
+  ifnot (le.bool %i %boundary) goto L18
+  # 78: int sum = carry + m0 * taktMathTwoOverPi[i + 4] + m1 * taktMathTwoOverPi[i + 3]
+  %sum = (add.int (add.int (add.int (add.int (add.int %carry (mul.int %m0 const:taktMathTwoOverPi[(add.int %i 4:int)])) (mul.int %m1 const:taktMathTwoOverPi[(add.int %i 3:int)])) (mul.int %m2 const:taktMathTwoOverPi[(add.int %i 2:int)])) (mul.int %m3 const:taktMathTwoOverPi[(add.int %i 1:int)])) (mul.int %m4 const:taktMathTwoOverPi[%i]))
+  # 80: carry = sum / 4096;
+  %carry = (div.int %sum 4096:int)
+  # 81: uint limb = (uint)(sum & 4095) << shift | shiftedCarry;
+  %limb = (or.uint (shl.uint uint((and.int %sum 4095:int)) %shift) %shiftedCarry)
+  # 82: shiftedCarry = limb >> 12;
+  %shiftedCarry = (shr.uint %limb 12:int)
+  # 83: uint digit = limb & 4095;
+  %digit = (and.uint %limb 4095:uint)
+  # 84: if (i == boundary) integerDigit = digit;
+  ifnot (eq.bool %i %boundary) goto L19
+  %integerDigit = %digit
+  goto L20
+ L19:
+  # 85: else if (i >= boundary - 9)
+  ifnot (ge.bool %i (sub.int %boundary 9:int)) goto L21
+  # 87: fraction = (fraction + (double)digit) * 0.000244140625;
+  %fraction = (mul.double (add.double %fraction double(%digit)) 0.000244140625:double)
+  # 88: complement = (complement + (double)(4095 - digit)) * 0.000244140625;
+  %complement = (mul.double (add.double %complement double((sub.uint 4095:uint %digit))) 0.000244140625:double)
+  # 89: if (i == boundary - 1) roundUp = digit >= 2048;
+  ifnot (eq.bool %i (sub.int %boundary 1:int)) goto L22
+  %roundUp = (ge.bool %digit 2048:uint)
+ L22:
+ L21:
+ L20:
+ L17:
+  # 76: for (int i = 0; i <= boundary; i++)
+  %i = (add.int %i 1:int)
+  goto L16
+ L18:
+  # 93: double reduced = (roundUp ? -complement : fraction) * 1.57079632679489661923;
+  ifnot %roundUp goto L23
+  %__t8 = (negate %complement)
+  goto L24
+ L23:
+  %__t8 = %fraction
+ L24:
+  %reduced = (mul.double %__t8 1.5707963267948966:double)
+  # 94: double tangent = tan(reduced);
+  %tangent = (tan %reduced)
+  # 95: if (((integerDigit + (roundUp ? (uint)1 : (uint)0)) & 1) != 0)
+  %__t10 = %integerDigit
+  ifnot %roundUp goto L26
+  %__t9 = 1:uint
+  goto L27
+ L26:
+  %__t9 = 0:uint
+ L27:
+  ifnot (ne.bool (and.uint (add.uint %__t10 %__t9) 1:uint) 0:uint) goto L25
+  # 97: if (tangent == 0.0)
+  ifnot (eq.bool %tangent 0:double) goto L28
+  # 98: tangent = roundUp ? double.PositiveInfinity : double.NegativeInfinity;
+  ifnot %roundUp goto L29
+  %__t11 = Infinity:double
+  goto L30
+ L29:
+  %__t11 = -Infinity:double
+ L30:
+  %tangent = %__t11
+  goto L31
+ L28:
+  # 100: tangent = -1.0 / tangent;
+  %tangent = (div.double -1:double %tangent)
+ L31:
+ L25:
+  # 102: return (float)(x < 0.0 ? -tangent : tangent);
+  ifnot (lt.bool %x 0:double) goto L32
+  %__t12 = (negate %tangent)
+  goto L33
+ L32:
+  %__t12 = %tangent
+ L33:
+  return float(%__t12)
+
+function <taktRuntime>.taktMathTanLreal(double angle) : double
+  local double __t0
+  local double x
+  local double magnitude
+  local int n
+  local double k
+  local double residual
+  local double result
+  local double __t1
+  local double __t2
+  local double mantissa
+  local int exponent
+  local double __t3
+  local int __t4
+  local double __t5
+  local double __t6
+  local int m4
+  local int m3
+  local int m2
+  local int m1
+  local int m0
+  local int shift
+  local int __t7
+  local int boundary
+  local int carry
+  local uint shiftedCarry
+  local uint integerDigit
+  local bool roundUp
+  local double fraction
+  local double complement
+  local int i
+  local int sum
+  local uint limb
+  local uint digit
+  local double reduced
+  local double __t8
+  local double tangent
+  local uint __t9
+  local uint __t10
+  local double __t11
+  local double __t12
+  # 108: if (!angle.IsFinite) return double.NaN;
+  %__t0 = param:angle
+  ifnot (not (isfinite %__t0)) goto L0
+  return NaN:double
+ L0:
+  # 109: if (angle == 0.0) return angle;  // preserve signed zero
+  ifnot (eq.bool param:angle 0:double) goto L1
+  return param:angle
+ L1:
+  # 110: if (abs(angle) <= 1.5) return tan(angle);
+  ifnot (lebyequalflag.bool (abs param:angle) 1.5:double) goto L2
+  return (tan param:angle)
+ L2:
+  # 112: double x = (double)angle;
+  %x = param:angle
+  # 116: if (abs(x) <= 1048576.0)
+  ifnot (lebyequalflag.bool (abs %x) 1048576:double) goto L3
+  # 118: double magnitude = abs(x);
+  %magnitude = (abs %x)
+  # 119: int n = (int)(magnitude * 0.63661977236758134308 + 0.5);
+  %n = int((add.double (mul.double %magnitude 0.6366197723675814:double) 0.5:double))
+  # 120: double k = (double)n;
+  %k = double(%n)
+  # 121: double residual = ((magnitude - k * 1.57079632673412561417)
+  %residual = (sub.double (sub.double (sub.double %magnitude (mul.double %k 1.5707963267341256:double)) (mul.double %k 6.077100506303966E-11:double)) (mul.double %k 2.0222662487959506E-21:double))
+  # 123: double result = tan(residual);
+  %result = (tan %residual)
+  # 124: if ((n & 1) != 0)
+  ifnot (ne.bool (and.int %n 1:int) 0:int) goto L4
+  # 126: if (result == 0.0)
+  ifnot (eq.bool %result 0:double) goto L5
+  # 127: result = residual < 0.0 ? double.PositiveInfinity : double.NegativeInfinity;
+  ifnot (lt.bool %residual 0:double) goto L6
+  %__t1 = Infinity:double
+  goto L7
+ L6:
+  %__t1 = -Infinity:double
+ L7:
+  %result = %__t1
+  goto L8
+ L5:
+  # 129: result = -1.0 / result;
+  %result = (div.double -1:double %result)
+ L8:
+ L4:
+  # 131: return (double)(x < 0.0 ? -result : result);
+  ifnot (lt.bool %x 0:double) goto L9
+  %__t2 = (negate %result)
+  goto L10
+ L9:
+  %__t2 = %result
+ L10:
+  return %__t2
+ L3:
+  # 137: double mantissa = abs(x);
+  %mantissa = (abs %x)
+  # 138: int exponent = 0;
+  %exponent = 0:int
+  # 139: while (mantissa >= 4294967296.0)
+ L11:
+  ifnot (lebyequalflag.bool 4294967296:double %mantissa) goto L12
+  # 141: mantissa *= 2.3283064365386962890625e-10;
+  %__t3 = %mantissa
+  %mantissa = (mul.double %__t3 2.3283064365386963E-10:double)
+  # 142: exponent += 32;
+  %__t4 = %exponent
+  %exponent = (add.int %__t4 32:int)
+  goto L11
+ L12:
+  # 144: while (mantissa >= 2.0)
+ L13:
+  ifnot (lebyequalflag.bool 2:double %mantissa) goto L14
+  # 146: mantissa *= 0.5;
+  %__t5 = %mantissa
+  %mantissa = (mul.double %__t5 0.5:double)
+  # 147: exponent++;
+  %exponent = (add.int %exponent 1:int)
+  goto L13
+ L14:
+  # 151: mantissa *= 16.0;
+  %__t6 = %mantissa
+  %mantissa = (mul.double %__t6 16:double)
+  # 152: int m4 = (int)mantissa; mantissa = (mantissa - (double)m4) * 4096.0;
+  %m4 = int(%mantissa)
+  %mantissa = (mul.double (sub.double %mantissa double(%m4)) 4096:double)
+  # 153: int m3 = (int)mantissa; mantissa = (mantissa - (double)m3) * 4096.0;
+  %m3 = int(%mantissa)
+  %mantissa = (mul.double (sub.double %mantissa double(%m3)) 4096:double)
+  # 154: int m2 = (int)mantissa; mantissa = (mantissa - (double)m2) * 4096.0;
+  %m2 = int(%mantissa)
+  %mantissa = (mul.double (sub.double %mantissa double(%m2)) 4096:double)
+  # 155: int m1 = (int)mantissa; mantissa = (mantissa - (double)m1) * 4096.0;
+  %m1 = int(%mantissa)
+  %mantissa = (mul.double (sub.double %mantissa double(%m1)) 4096:double)
+  # 156: int m0 = (int)mantissa;
+  %m0 = int(%mantissa)
+  # 158: int shift = (exponent - 52) % 12;
+  %shift = (rem.int (sub.int %exponent 52:int) 12:int)
+  # 159: if (shift < 0) shift += 12;
+  ifnot (lt.bool %shift 0:int) goto L15
+  %__t7 = %shift
+  %shift = (add.int %__t7 12:int)
+ L15:
+  # 160: int boundary = 100 - ((exponent - 52 - shift) / 12);
+  %boundary = (sub.int 100:int (div.int (sub.int (sub.int %exponent 52:int) %shift) 12:int))
+  # 161: int carry = 0;
+  %carry = 0:int
+  # 162: uint shiftedCarry = 0;
+  %shiftedCarry = 0:uint
+  # 163: uint integerDigit = 0;
+  %integerDigit = 0:uint
+  # 164: bool roundUp = false;
+  %roundUp = false:bool
+  # 165: double fraction = 0.0;
+  %fraction = 0:double
+  # 166: double complement = 0.0;
+  %complement = 0:double
+  # 167: for (int i = 0; i <= boundary; i++)
+  %i = 0:int
+ L16:
+  ifnot (le.bool %i %boundary) goto L18
+  # 169: int sum = carry + m0 * taktMathTwoOverPi[i + 4] + m1 * taktMathTwoOverPi[i + 3]
+  %sum = (add.int (add.int (add.int (add.int (add.int %carry (mul.int %m0 const:taktMathTwoOverPi[(add.int %i 4:int)])) (mul.int %m1 const:taktMathTwoOverPi[(add.int %i 3:int)])) (mul.int %m2 const:taktMathTwoOverPi[(add.int %i 2:int)])) (mul.int %m3 const:taktMathTwoOverPi[(add.int %i 1:int)])) (mul.int %m4 const:taktMathTwoOverPi[%i]))
+  # 171: carry = sum / 4096;
+  %carry = (div.int %sum 4096:int)
+  # 172: uint limb = (uint)(sum & 4095) << shift | shiftedCarry;
+  %limb = (or.uint (shl.uint uint((and.int %sum 4095:int)) %shift) %shiftedCarry)
+  # 173: shiftedCarry = limb >> 12;
+  %shiftedCarry = (shr.uint %limb 12:int)
+  # 174: uint digit = limb & 4095;
+  %digit = (and.uint %limb 4095:uint)
+  # 175: if (i == boundary) integerDigit = digit;
+  ifnot (eq.bool %i %boundary) goto L19
+  %integerDigit = %digit
+  goto L20
+ L19:
+  # 176: else if (i >= boundary - 9)
+  ifnot (ge.bool %i (sub.int %boundary 9:int)) goto L21
+  # 178: fraction = (fraction + (double)digit) * 0.000244140625;
+  %fraction = (mul.double (add.double %fraction double(%digit)) 0.000244140625:double)
+  # 179: complement = (complement + (double)(4095 - digit)) * 0.000244140625;
+  %complement = (mul.double (add.double %complement double((sub.uint 4095:uint %digit))) 0.000244140625:double)
+  # 180: if (i == boundary - 1) roundUp = digit >= 2048;
+  ifnot (eq.bool %i (sub.int %boundary 1:int)) goto L22
+  %roundUp = (ge.bool %digit 2048:uint)
+ L22:
+ L21:
+ L20:
+ L17:
+  # 167: for (int i = 0; i <= boundary; i++)
+  %i = (add.int %i 1:int)
+  goto L16
+ L18:
+  # 184: double reduced = (roundUp ? -complement : fraction) * 1.57079632679489661923;
+  ifnot %roundUp goto L23
+  %__t8 = (negate %complement)
+  goto L24
+ L23:
+  %__t8 = %fraction
+ L24:
+  %reduced = (mul.double %__t8 1.5707963267948966:double)
+  # 185: double tangent = tan(reduced);
+  %tangent = (tan %reduced)
+  # 186: if (((integerDigit + (roundUp ? (uint)1 : (uint)0)) & 1) != 0)
+  %__t10 = %integerDigit
+  ifnot %roundUp goto L26
+  %__t9 = 1:uint
+  goto L27
+ L26:
+  %__t9 = 0:uint
+ L27:
+  ifnot (ne.bool (and.uint (add.uint %__t10 %__t9) 1:uint) 0:uint) goto L25
+  # 188: if (tangent == 0.0)
+  ifnot (eq.bool %tangent 0:double) goto L28
+  # 189: tangent = roundUp ? double.PositiveInfinity : double.NegativeInfinity;
+  ifnot %roundUp goto L29
+  %__t11 = Infinity:double
+  goto L30
+ L29:
+  %__t11 = -Infinity:double
+ L30:
+  %tangent = %__t11
+  goto L31
+ L28:
+  # 191: tangent = -1.0 / tangent;
+  %tangent = (div.double -1:double %tangent)
+ L31:
+ L25:
+  # 193: return (double)(x < 0.0 ? -tangent : tangent);
+  ifnot (lt.bool %x 0:double) goto L32
+  %__t12 = (negate %tangent)
+  goto L33
+ L32:
+  %__t12 = %tangent
+ L33:
+  return %__t12
+
+method Main.Takt() : void
+  local float a
+  local float __t0
+  local float __t1
+  # 37: tSin = sin(inX); tCos = cos(inX); tTan = tan(inX); tAsin = asin(inX); tAcos = acos(inX); tAtan = atan(inX); tSqrt = sqrt(inX);
+  tSin = (sin inX)
+  tCos = (cos inX)
+  tTan = call <taktRuntime>.taktMathTanReal(inX)
+  tAsin = (asin inX)
+  tAcos = (acos inX)
+  tAtan = (atan inX)
+  tSqrt = (sqrt inX)
+  # 38: tDeg = deg(inX); tRad = rad(inX);
+  tDeg = (mul.float inX 57.29577951308232:float)
+  tRad = (mul.float inX 0.017453292519943295:float)
+  # 39: uSin = sin(inD); uCos = cos(inD); uTan = tan(inD); uAsin = asin(inD); uAcos = acos(inD); uAtan = atan(inD); uSqrt = sqrt(inD);
+  uSin = (sin inD)
+  uCos = (cos inD)
+  uTan = call <taktRuntime>.taktMathTanLreal(inD)
+  uAsin = (asin inD)
+  uAcos = (acos inD)
+  uAtan = (atan inD)
+  uSqrt = (sqrt inD)
+  # 40: uDeg = deg(inD); uRad = rad(inD);
+  uDeg = (mul.double inD 57.29577951308232:double)
+  uRad = (mul.double inD 0.017453292519943295:double)
+  # 42: float a = deg(atan(80.0 / 90.0));
+  %a = 41.633541107177734:float
+  # 43: if ((sunVer > 0.0) && (sunVer < a))
+  ifnot (and.bool (lt.bool 0:float sunVer) (lt.bool sunVer %a)) goto L0
+  # 45: a = sunVer + deg(acos(cos(rad(sunVer)) * 80.0 / 90.0));
+  %a = (add.float sunVer (mul.float (acos (div.float (mul.float (cos (mul.float sunVer 0.017453292519943295:float)) 80:float) 90:float)) 57.29577951308232:float))
+  # 46: tShade = clamp(a / 90.0, 0.0, 1.0);
+  %__t0 = (div.float %a 90:float)
+  ifnot (isnan %__t0) goto L2
+  %__t1 = %__t0
+  goto L1
+ L2:
+  %__t1 = %__t0
+  ifnot (lt.bool %__t0 0:float) goto L3
+  %__t1 = 0:float
+ L3:
+  ifnot (gt.bool %__t1 1:float) goto L1
+  %__t1 = 1:float
+ L1:
+  tShade = %__t1
+  goto L4
+ L0:
+  # 50: tShade = 1.0;
+  tShade = 1:float
+ L4:
+  # 53: tExp = exp(inX); tLn = ln(inX); tLog = log(inX); tAbs = abs(inX); tPow = pow(inX, inY);
+  tExp = (exp inX)
+  tLn = (ln inX)
+  tLog = (log inX)
+  tAbs = (abs inX)
+  tPow = (pow.float inX inY)
+  # 54: uExp = exp(inD); uLn = ln(inD); uLog = log(inD); uAbs = abs(inD); uPow = pow(inD, inE);
+  uExp = (exp inD)
+  uLn = (ln inD)
+  uLog = (log inD)
+  uAbs = (abs inD)
+  uPow = (pow.double inD inE)
+  # 55: tAbsI = abs(inI);
+  tAbsI = (abs inI)
+  # 57: st(x: inX, d: inD, sunVer: sunVer, y: inY, e: inE, i: inI);
+  iec MathSt this.st(x: inX, d: inD, sunVer: sunVer, y: inY, e: inE, i: inI)
+  # 58: sExp = st.rExp; sLn = st.rLn; sLog = st.rLog; sAbs = st.rAbs; sPow = st.rPow;
+  sExp = this.st.rExp
+  sLn = this.st.rLn
+  sLog = this.st.rLog
+  sAbs = this.st.rAbs
+  sPow = this.st.rPow
+  # 59: vExp = st.dExp; vLn = st.dLn; vLog = st.dLog; vAbs = st.dAbs; vPow = st.dPow;
+  vExp = this.st.dExp
+  vLn = this.st.dLn
+  vLog = this.st.dLog
+  vAbs = this.st.dAbs
+  vPow = this.st.dPow
+  # 60: sAbsI = st.absI;
+  sAbsI = this.st.absI
+  # 61: sSin = st.rSin; sCos = st.rCos; sTan = st.rTan; sAsin = st.rAsin; sAcos = st.rAcos; sAtan = st.rAtan; sSqrt = st.rSqrt;
+  sSin = this.st.rSin
+  sCos = this.st.rCos
+  sTan = this.st.rTan
+  sAsin = this.st.rAsin
+  sAcos = this.st.rAcos
+  sAtan = this.st.rAtan
+  sSqrt = this.st.rSqrt
+  # 62: vSin = st.dSin; vCos = st.dCos; vTan = st.dTan; vAsin = st.dAsin; vAcos = st.dAcos; vAtan = st.dAtan; vSqrt = st.dSqrt;
+  vSin = this.st.dSin
+  vCos = this.st.dCos
+  vTan = this.st.dTan
+  vAsin = this.st.dAsin
+  vAcos = this.st.dAcos
+  vAtan = this.st.dAtan
+  vSqrt = this.st.dSqrt
+  # 63: sShade = st.shade;
+  sShade = this.st.shade
+  # 65: cFold = deg(atan(1.0));
+  cFold = 45:float
+  # 66: cFoldD = sin(rad((double)30.0));
+  cFoldD = 0.49999999999999994:double
+  # 67: cOut = acos(2.0);
+  cOut = (acos 2:float)
+  # 68: cNeg = sqrt(-1.0);
+  cNeg = (sqrt -1:float)
+  # 69: cPow = pow(2.0, 10.0);
+  cPow = 1024:float
+  # 70: cLn = ln(0.0);
+  cLn = (ln 0:float)

@@ -1,0 +1,261 @@
+module WebView
+root WebView entry WebView.Takt
+cycle before WebView.web_test_dispatch
+cycle after WebView.web_test_pack
+
+global bool alarm
+
+public uint web_test.svetla [Public]
+public uint web_test.okna [Public]
+public uint web_test.okna2 [Public]
+public uint web_test.poplach [Public]
+public int web_test.z101 [Public]
+public int web_test.zaluzie2 [Public]
+public int web_test.cykly [Public]
+public ushort web_cmd [Public]
+
+struct Light
+  bool button
+  bool state
+  bool previous
+
+struct Blind
+  ushort cmd
+  int position
+  int moving
+
+struct WebView
+  Light hall
+  Light kitchen
+  Light porch
+  Blind z101
+  Blind z102
+  bool[40] windows
+  int cycles
+
+method WebView.web_test_dispatch() : void
+  local uint cmd
+  %cmd = (uint)(public:web_cmd)
+  ifnot (ne.bool %cmd 0:uint) goto L52
+  ifnot (eq.bool %cmd 4113:uint) goto L1
+  this.hall.state = true:bool
+ L1:
+  ifnot (eq.bool %cmd 4114:uint) goto L2
+  this.hall.state = false:bool
+ L2:
+  ifnot (eq.bool %cmd 4129:uint) goto L4
+  this.kitchen.state = true:bool
+ L4:
+  ifnot (eq.bool %cmd 4130:uint) goto L5
+  this.kitchen.state = false:bool
+ L5:
+  ifnot (eq.bool %cmd 4145:uint) goto L7
+  this.porch.state = true:bool
+ L7:
+  ifnot (eq.bool %cmd 4146:uint) goto L8
+  this.porch.state = false:bool
+ L8:
+  ifnot (and.bool (ge.bool %cmd 16:uint) (lt.bool %cmd 32:uint)) goto L50
+  this.z101.cmd = (ushort)((sub.uint %cmd 16:uint))
+ L50:
+  ifnot (and.bool (ge.bool %cmd 32:uint) (lt.bool %cmd 48:uint)) goto L51
+  this.z102.cmd = (ushort)((sub.uint %cmd 32:uint))
+ L51:
+  public:web_cmd = 0:ushort
+ L52:
+
+method WebView.web_test_pack() : void
+  local uint bits
+  %bits = 0:uint
+  ifnot this.hall.state goto L0
+  %bits = (add.uint %bits 1:uint)
+ L0:
+  ifnot this.kitchen.state goto L3
+  %bits = (add.uint %bits 2:uint)
+ L3:
+  ifnot this.porch.state goto L6
+  %bits = (add.uint %bits 4:uint)
+ L6:
+  public:web_test.svetla = %bits
+  %bits = 0:uint
+  ifnot this.windows[0:int] goto L9
+  %bits = (add.uint %bits 1:uint)
+ L9:
+  ifnot this.windows[1:int] goto L10
+  %bits = (add.uint %bits 2:uint)
+ L10:
+  ifnot this.windows[2:int] goto L11
+  %bits = (add.uint %bits 4:uint)
+ L11:
+  ifnot this.windows[3:int] goto L12
+  %bits = (add.uint %bits 8:uint)
+ L12:
+  ifnot this.windows[4:int] goto L13
+  %bits = (add.uint %bits 16:uint)
+ L13:
+  ifnot this.windows[5:int] goto L14
+  %bits = (add.uint %bits 32:uint)
+ L14:
+  ifnot this.windows[6:int] goto L15
+  %bits = (add.uint %bits 64:uint)
+ L15:
+  ifnot this.windows[7:int] goto L16
+  %bits = (add.uint %bits 128:uint)
+ L16:
+  ifnot this.windows[8:int] goto L17
+  %bits = (add.uint %bits 256:uint)
+ L17:
+  ifnot this.windows[9:int] goto L18
+  %bits = (add.uint %bits 512:uint)
+ L18:
+  ifnot this.windows[10:int] goto L19
+  %bits = (add.uint %bits 1024:uint)
+ L19:
+  ifnot this.windows[11:int] goto L20
+  %bits = (add.uint %bits 2048:uint)
+ L20:
+  ifnot this.windows[12:int] goto L21
+  %bits = (add.uint %bits 4096:uint)
+ L21:
+  ifnot this.windows[13:int] goto L22
+  %bits = (add.uint %bits 8192:uint)
+ L22:
+  ifnot this.windows[14:int] goto L23
+  %bits = (add.uint %bits 16384:uint)
+ L23:
+  ifnot this.windows[15:int] goto L24
+  %bits = (add.uint %bits 32768:uint)
+ L24:
+  ifnot this.windows[16:int] goto L25
+  %bits = (add.uint %bits 65536:uint)
+ L25:
+  ifnot this.windows[17:int] goto L26
+  %bits = (add.uint %bits 131072:uint)
+ L26:
+  ifnot this.windows[18:int] goto L27
+  %bits = (add.uint %bits 262144:uint)
+ L27:
+  ifnot this.windows[19:int] goto L28
+  %bits = (add.uint %bits 524288:uint)
+ L28:
+  ifnot this.windows[20:int] goto L29
+  %bits = (add.uint %bits 1048576:uint)
+ L29:
+  ifnot this.windows[21:int] goto L30
+  %bits = (add.uint %bits 2097152:uint)
+ L30:
+  ifnot this.windows[22:int] goto L31
+  %bits = (add.uint %bits 4194304:uint)
+ L31:
+  ifnot this.windows[23:int] goto L32
+  %bits = (add.uint %bits 8388608:uint)
+ L32:
+  ifnot this.windows[24:int] goto L33
+  %bits = (add.uint %bits 16777216:uint)
+ L33:
+  ifnot this.windows[25:int] goto L34
+  %bits = (add.uint %bits 33554432:uint)
+ L34:
+  ifnot this.windows[26:int] goto L35
+  %bits = (add.uint %bits 67108864:uint)
+ L35:
+  ifnot this.windows[27:int] goto L36
+  %bits = (add.uint %bits 134217728:uint)
+ L36:
+  ifnot this.windows[28:int] goto L37
+  %bits = (add.uint %bits 268435456:uint)
+ L37:
+  ifnot this.windows[29:int] goto L38
+  %bits = (add.uint %bits 536870912:uint)
+ L38:
+  ifnot this.windows[30:int] goto L39
+  %bits = (add.uint %bits 1073741824:uint)
+ L39:
+  ifnot this.windows[31:int] goto L40
+  %bits = (add.uint %bits 2147483648:uint)
+ L40:
+  public:web_test.okna = %bits
+  %bits = 0:uint
+  ifnot this.windows[32:int] goto L41
+  %bits = (add.uint %bits 1:uint)
+ L41:
+  ifnot this.windows[33:int] goto L42
+  %bits = (add.uint %bits 2:uint)
+ L42:
+  ifnot this.windows[34:int] goto L43
+  %bits = (add.uint %bits 4:uint)
+ L43:
+  ifnot this.windows[35:int] goto L44
+  %bits = (add.uint %bits 8:uint)
+ L44:
+  ifnot this.windows[36:int] goto L45
+  %bits = (add.uint %bits 16:uint)
+ L45:
+  ifnot this.windows[37:int] goto L46
+  %bits = (add.uint %bits 32:uint)
+ L46:
+  ifnot this.windows[38:int] goto L47
+  %bits = (add.uint %bits 64:uint)
+ L47:
+  ifnot this.windows[39:int] goto L48
+  %bits = (add.uint %bits 128:uint)
+ L48:
+  public:web_test.okna2 = %bits
+  %bits = 0:uint
+  ifnot alarm goto L49
+  %bits = (add.uint %bits 1:uint)
+ L49:
+  public:web_test.poplach = %bits
+  public:web_test.z101 = this.z101.position
+  public:web_test.zaluzie2 = this.z102.position
+  public:web_test.cykly = this.cycles
+
+method Light.Takt() : void
+  # 15: if (button && !previous) state = !state;
+  ifnot (and.bool this.button (not this.previous)) goto L0
+  this.state = (not this.state)
+ L0:
+  # 16: previous = button;
+  this.previous = this.button
+
+method Blind.Takt() : void
+  # 28: if (cmd == 1) moving = -1;
+  ifnot (eq.bool this.cmd 1:ushort) goto L0
+  this.moving = -1:int
+ L0:
+  # 29: if (cmd == 2) moving = 1;
+  ifnot (eq.bool this.cmd 2:ushort) goto L1
+  this.moving = 1:int
+ L1:
+  # 30: if (cmd == 3) moving = 0;
+  ifnot (eq.bool this.cmd 3:ushort) goto L2
+  this.moving = 0:int
+ L2:
+  # 31: cmd = 0;
+  this.cmd = 0:ushort
+  # 32: position = position + moving * 10;
+  this.position = (add.int this.position (mul.int this.moving 10:int))
+  # 33: if (position <= 0) { position = 0; moving = 0; }
+  ifnot (le.bool this.position 0:int) goto L3
+  this.position = 0:int
+  this.moving = 0:int
+ L3:
+  # 34: if (position >= 100) { position = 100; moving = 0; }
+  ifnot (ge.bool this.position 100:int) goto L4
+  this.position = 100:int
+  this.moving = 0:int
+ L4:
+
+method WebView.Takt() : void
+  # 50: cycles = cycles + 1;
+  this.cycles = (add.int this.cycles 1:int)
+  # 51: hall.Takt();
+  call Light.Takt(this.hall)
+  # 52: kitchen.Takt();
+  call Light.Takt(this.kitchen)
+  # 53: porch.Takt();
+  call Light.Takt(this.porch)
+  # 54: z101.Takt();
+  call Blind.Takt(this.z101)
+  # 55: z102.Takt();
+  call Blind.Takt(this.z102)

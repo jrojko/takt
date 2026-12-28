@@ -1,0 +1,167 @@
+{
+  "title": "Detail žaluzie",
+  "representation": "detail",
+  "inputs": {
+    "device": {
+      "type": "component",
+      "profile": "cover"
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "body": {
+    "type": "panel",
+    "title": {
+      "ref": "input",
+      "key": "name"
+    },
+    "children": [
+      {
+        "type": "value",
+        "value": {
+          "ref": "property",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "position"
+        },
+        "unit": "% otevřeno"
+      },
+      {
+        "type": "blindPreview",
+        "value": {
+          "ref": "property",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "position"
+        },
+        "tilt": {
+          "ref": "property",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "tilt"
+        }
+      },
+      {
+        "type": "row",
+        "layout": "control-row",
+        "children": [
+          {
+            "type": "button",
+            "label": "Otevřít",
+            "action": {
+              "kind": "command",
+              "device": {
+                "ref": "input",
+                "key": "device"
+              },
+              "command": "open",
+              "args": {}
+            }
+          },
+          {
+            "type": "button",
+            "label": "Stop",
+            "action": {
+              "kind": "command",
+              "device": {
+                "ref": "input",
+                "key": "device"
+              },
+              "command": "stop",
+              "args": {}
+            }
+          },
+          {
+            "type": "button",
+            "label": "Zavřít",
+            "action": {
+              "kind": "command",
+              "device": {
+                "ref": "input",
+                "key": "device"
+              },
+              "command": "close",
+              "args": {}
+            }
+          }
+        ]
+      },
+      {
+        "type": "field",
+        "label": "Poloha",
+        "kind": "range",
+        "value": {
+          "ref": "property",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "position"
+        },
+        "action": {
+          "kind": "command",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "command": "set_position",
+          "args": {
+            "position": {
+              "ref": "event"
+            },
+            "tilt": {
+              "ref": "property",
+              "device": {
+                "ref": "input",
+                "key": "device"
+              },
+              "property": "tilt"
+            }
+          }
+        },
+        "min": 0,
+        "max": 100,
+        "showLabel": true
+      },
+      {
+        "type": "field",
+        "label": "Lamely",
+        "kind": "range",
+        "value": {
+          "ref": "property",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "tilt"
+        },
+        "action": {
+          "kind": "write",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "tilt",
+          "value": {
+            "ref": "event"
+          }
+        },
+        "min": 0,
+        "max": 100,
+        "showLabel": true
+      },
+      {
+        "type": "text",
+        "text": "100 % znamená otevřenou žaluzii.",
+        "style": "muted"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+(* Declaration of a port inside a type; the different form in the root is described by portDecl in Takt.ebnf. *)
+componentPortDoc = ( "in" | "out" | "ref" ), typeName, Identifier, ";" ;

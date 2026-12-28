@@ -1,0 +1,80 @@
+// Runtime test (tests/Integration/test_interpolation.py): interpolated strings and JSON templates (X04-X13, X30). The test
+// writes the inputs and compares every result with a reference model, so nothing is folded at compile time. Runs on the
+// Foxtrot 2 and Foxtrot 1 simulators and on a PLC.
+
+global string[255] gS;        // text value
+global float       gF;
+global double      gD;
+global int         gI;
+global uint        gU;
+global bool        gB;
+
+program Main
+{
+    string[255] plain;        // $"..." with every default conversion which has a fixed format
+    string[255] fixed;        // F0, F1, F3, F9 of the float and the double
+    string[255] padded;       // D1, D4, D9
+    string[16]  small;        // cut like any string
+
+    string[255 tracked] message;
+    string[255] messageText;
+    bool messageLost;
+
+    string[40] shortJson;     // a message which does not fit becomes empty
+
+    string[255 tracked] list;     // fragments appended as a whole or not at all
+    string[255] listText;
+    bool listLost;
+
+    string[255] appended;     // += of a template and of several parts
+    string[255] self;         // the destination is a value of its own template
+
+    string[255 tracked] inserted;
+    string[255 tracked] replaced;
+    bool insertLost;
+    bool replaceLost;
+
+    void Takt()
+    {
+        plain = $"[{gS}] i={gI} u={gU} b={gB} {{}}";
+        fixed = $"{gF:F0}|{gF:F1}|{gF:F3}|{gD:F0}|{gD:F2}|{gD:F9}";
+        padded = $"{gI:D1}|{gI:D4}|{gI:D9}|{gU:D4}";
+        small = $"{gS}:{gI}";
+
+        message = json $$"""
+            {
+              "name": {{gS}},
+              "value": {{gF:F2}},
+              "precise": {{gD:F6}},
+              "index": {{gI}},
+              "count": {{gU}},
+              "on": {{gB}}
+            }
+            """;
+        messageText = message;
+        messageLost = message.Truncated;
+        shortJson = json $$"""{"s":{{gS}},"i":{{gI}}}""";
+
+        list = "[";
+        list += json $$"""{"i":{{gI}}}""";
+        list += ",";
+        list += json $$"""  { "s" : {{gS}} }  """;
+        list += "]";
+        listText = list;
+        listLost = list.Truncated;
+
+        appended = "<";
+        appended += $"{gI}:{gS}";
+        appended += ", " + gS;
+        appended += ">";
+
+        self = gS;
+        self = $"{self}|{self.Length}";
+        self += self;
+
+        inserted = gS.Insert(0, gS);
+        insertLost = inserted.Truncated;
+        replaced = gS.Replace(0, 2, gS);
+        replaceLost = replaced.Truncated;
+    }
+}

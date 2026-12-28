@@ -1,0 +1,18 @@
+global int first = 11;
+global int second = 22;
+
+type Group
+{
+    ref int[] members;
+    int Read(int index) { return members[index]; }
+    int ReadFirst() { return members[0]; }
+}
+
+program Audit
+{
+    Group group = { members = [&first, &second] };
+    int index = 1;
+    int result;
+
+    void Takt() { result = group.Read(index) + group.ReadFirst(); }
+}

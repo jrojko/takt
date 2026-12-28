@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "hooks": { "defaultTimeoutMs": 30000, "phaseTimeoutMs": { "beforeCompile": 60000, "afterSuccessfulBuild": 120000 } },
+  "mcp": { "allowedRoots": ["C:\\Projects"] },
+  "cli": { "buildTimeout": "300s", "simulatorTimeout": "900s" }
+}

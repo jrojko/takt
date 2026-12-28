@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "revision": "test",
+  "controller_id": "takt_publicstrings_test",
+  "name": "Takt PublicStrings test",
+  "entities": [
+    {
+      "id": "last_event",
+      "name": "Poslední událost",
+      "platform": "sensor",
+      "symbol": "Panel.lastEvent"
+    },
+    {
+      "id": "boiler_state",
+      "name": "Stav kotle",
+      "platform": "sensor",
+      "symbol": "boilerState"
+    }
+  ]
+}

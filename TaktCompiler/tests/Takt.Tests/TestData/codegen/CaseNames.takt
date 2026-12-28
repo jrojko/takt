@@ -1,0 +1,19 @@
+program House
+{
+    bool state;
+    bool State;
+
+    void Takt()
+    {
+        state = State;
+        takt();   // an uncalled method would not be emitted (O03)
+    }
+
+    void takt() { }  // běžná metoda, není vstupní bod
+}
+
+// Added for code generation: names that differ only in case at every level (X1: the assembler is case-insensitive).
+type Motor { bool on; bool On; void Takt() { On = on; } }
+type motor { int speed; void Takt() { speed = speed + 1; } }
+global int Count;
+global int COUNT;

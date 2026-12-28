@@ -1,0 +1,149 @@
+; X9: receiver from X, caller-owned argument packet, direct CAL and nested CAI.
+#struct ArgPacket
+  dint delta,
+  pointer flag
+
+#defpou Node
+  bool first,
+  dint value,
+  pointer peer
+
+#defpou Driver
+  Node outer,
+  Node inner
+
+#reg Driver root
+#reg LinkBridge bridge
+#reg bool done
+#reg bool directFlag
+#reg bool nestedFlag
+#reg bool restoredFrame
+#reg udint link0Top
+#reg udint expectedThis
+#reg udint actualThis
+#reg udint expectedPacket
+#reg udint actualPacket
+#reg udint expectedBridge
+#reg dint directResult
+#reg dint nestedResult
+
+#pou Node
+#struct Node__temp__
+  pointer incoming,
+  pointer savedThis,
+  ArgPacket outgoing
+
+P 61
+Node_Address:
+ LINK 0
+ WR   link0Top
+ LEAX byte %X0
+ ULNK
+RET
+E 61
+
+P 61
+Node_Read:
+ LINK 0
+ LDX  value
+ ULNK
+RET
+E 61
+
+P 61
+Node_AddVirtual:
+ POP  1
+Node_Add:
+ LINK __SizeOf(Node__temp__)
+ WRY  incoming             ; A0 initially held this; LINK exposed the caller's packet underneath
+ LEAX byte %X0
+ WRY  savedThis
+
+ LDX  peer
+ JMC  Node_AddLocal
+ LDY  incoming
+ WR   actualPacket
+ LD   dint 40
+ WRY  outgoing~delta
+ LEA  nestedFlag
+ WRY  outgoing~flag
+ LEAY outgoing
+ LDX  peer
+ LD   udint __indx(Node_AddVirtual)
+ CAI                        ; same body, another instance and another caller packet
+ WR   nestedResult
+ LDY  savedThis
+ LEAX byte %X0
+ EQ
+ WR   restoredFrame        ; checks that both the outer X and Y frame survived
+
+Node_AddLocal:
+ LDX  value
+ LDY  incoming
+ LDIL                       ; load delta at offset 0
+ ADD
+ WRX  value
+ LD   bool -1
+ LDY  incoming
+ ADD  4
+ LDIL                       ; load the BOOL bit address
+ WRIB
+ LEAX byte %X0
+ CAL  Node_Read             ; use the recovered this as the argument to an own method
+ ULNK
+RET
+E 61
+#endpou
+
+#pou Driver
+#struct Driver__temp__
+  ArgPacket outgoing
+
+P 61
+Driver_Run:
+ LINK __SizeOf(Driver__temp__)
+ LD   udint 112233
+ LEAX outer
+ WR   expectedThis
+ CAL  Node_Address
+ WR   actualThis
+
+ LD   dint 7
+ WRY  outgoing~delta
+ LEA  directFlag
+ WRY  outgoing~flag
+ LEAY outgoing
+ WR   expectedPacket
+ LEAX outer
+ CAL  Node_Add
+ WR   directResult
+ ULNK
+RET
+E 61
+#endpou
+
+P 58
+ LD   dint 100
+ WR   root~outer~value
+ LD   dint 20
+ WR   root~inner~value
+ LEA  root~inner
+ WR   root~outer~peer
+ LD   0
+ WR   root~inner~peer
+E 58
+
+P 0
+ LD   done
+ JMD  X9_Done
+ LD   bool -1
+ WR   done
+
+ LEA  root
+ CAL  Driver_Run
+
+ LEA  bridge
+ WR   expectedBridge
+ CAL  LinkBridge_L0
+X9_Done:
+E 0

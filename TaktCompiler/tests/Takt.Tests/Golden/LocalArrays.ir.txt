@@ -1,0 +1,258 @@
+module LocalArrays
+root La entry La.Takt
+
+global int idx
+global int seed = 77
+
+struct La
+  int cycles
+  int sum
+  int sumShort
+  float sumFloat
+  int bits
+  bool afterBool
+  int bigSum
+  int funcResult
+  int zeroSum
+  int initSum
+  int initIdx
+  int shortSum
+  short shortIdx
+  float floatInit
+  int boolInit
+  int byteSum
+  time timeSum
+  int reinit
+
+function Twice(int n) : int
+  local int[4] t
+  # 9: int[4] t;                           // local array of a free function
+  clear %t
+  # 10: t[n] = n * 2;
+  %t[param:n] = (mul.int param:n 2:int)
+  # 11: return t[n] * 10 + t[3 - n];
+  return (add.int (mul.int %t[param:n] 10:int) %t[(sub.int 3:int param:n)])
+
+method La.CheckZero() : int
+  local int[12] fresh
+  local bool[10] flags
+  local bool tail
+  local int s
+  local int __i0
+  local int k
+  local int k_2
+  local int k_3
+  # 37: int[12] fresh;                  // 48 bytes: zero table over several lines
+  clear %fresh
+  # 38: bool[10] flags;
+  clear %flags
+  # 39: bool tail;
+  %tail = false:bool
+  # 40: int s = 0;
+  %s = 0:int
+  # 41: foreach (int x in fresh) s = s + x;
+  %__i0 = 0:int
+ L0:
+  ifnot (lt.bool %__i0 12:int) goto L2
+  %s = (add.int %s %fresh[%__i0])
+ L1:
+  %__i0 = (add.int %__i0 1:int)
+  goto L0
+ L2:
+  # 42: for (int k = 0; k < 10; k = k + 1)
+  %k = 0:int
+ L3:
+  ifnot (lt.bool %k 10:int) goto L5
+  # 44: if (flags[k]) s = s + 1000;
+  ifnot %flags[%k] goto L6
+  %s = (add.int %s 1000:int)
+ L6:
+ L4:
+  # 42: for (int k = 0; k < 10; k = k + 1)
+  %k = (add.int %k 1:int)
+  goto L3
+ L5:
+  # 46: if (tail) s = s + 100000;
+  ifnot %tail goto L7
+  %s = (add.int %s 100000:int)
+ L7:
+  # 48: for (int k = 0; k < 12; k = k + 1) fresh[k] = seed;
+  %k_2 = 0:int
+ L8:
+  ifnot (lt.bool %k_2 12:int) goto L10
+  %fresh[%k_2] = seed
+ L9:
+  %k_2 = (add.int %k_2 1:int)
+  goto L8
+ L10:
+  # 49: for (int k = 0; k < 10; k = k + 1) flags[k] = true;
+  %k_3 = 0:int
+ L11:
+  ifnot (lt.bool %k_3 10:int) goto L13
+  %flags[%k_3] = true:bool
+ L12:
+  %k_3 = (add.int %k_3 1:int)
+  goto L11
+ L13:
+  # 50: tail = true;
+  %tail = true:bool
+  # 51: return s;
+  return %s
+
+method La.Takt() : void
+  local int[4] w
+  local short[3] s
+  local int j
+  local float[2] f
+  local bool[10] b
+  local bool after
+  local int k
+  local byte[20] big
+  local int __i0
+  local int[4] init
+  local short[3] si
+  local float[2] fi
+  local bool[10] bi
+  local int k_2
+  local byte[3] byi
+  local time[2] ti
+  local int r
+  local int[2] acc
+  local int __t1
+  local int __t2
+  # 56: cycles = cycles + 1;
+  this.cycles = (add.int this.cycles 1:int)
+  # 58: int[4] w;
+  clear %w
+  # 59: w[1] = 11;
+  %w[1:int] = 11:int
+  # 60: w[idx] = w[idx] + 22;
+  %w[idx] = (add.int %w[idx] 22:int)
+  # 61: sum = w[0] + w[1] * 2 + w[2] * 3 + w[3] * 4;
+  this.sum = (add.int (add.int (add.int %w[0:int] (mul.int %w[1:int] 2:int)) (mul.int %w[2:int] 3:int)) (mul.int %w[3:int] 4:int))
+  # 63: short[3] s;
+  clear %s
+  # 64: s[2] = -5;
+  %s[2:int] = -5:short
+  # 65: int j = idx % 3;
+  %j = (rem.int idx 3:int)
+  # 66: s[j] = s[j] + 1;
+  %s[%j] = (add.short %s[%j] 1:short)
+  # 67: sumShort = s[0] + s[1] * 2 + s[2] * 3;
+  this.sumShort = (int)((add.short (add.short %s[0:int] (mul.short %s[1:int] 2:short)) (mul.short %s[2:int] 3:short)))
+  # 69: float[2] f;
+  clear %f
+  # 70: f[idx % 2] = 1.5;
+  %f[(rem.int idx 2:int)] = 1.5:float
+  # 71: f[1] = f[1] + 0.25;
+  %f[1:int] = (add.float %f[1:int] 0.25:float)
+  # 72: sumFloat = f[0] + f[1] * 2.0;
+  this.sumFloat = (add.float %f[0:int] (mul.float %f[1:int] 2:float))
+  # 74: bool[10] b;
+  clear %b
+  # 75: bool after = true;              // bool right after a bool array: aligned in the frame
+  %after = true:bool
+  # 76: b[3] = true;
+  %b[3:int] = true:bool
+  # 77: b[idx + 4] = true;
+  %b[(add.int idx 4:int)] = true:bool
+  # 78: bits = 0;
+  this.bits = 0:int
+  # 79: for (int k = 0; k < 10; k = k + 1)
+  %k = 0:int
+ L0:
+  ifnot (lt.bool %k 10:int) goto L2
+  # 81: if (b[k]) bits = bits + k + 1;
+  ifnot %b[%k] goto L3
+  this.bits = (add.int (add.int this.bits %k) 1:int)
+ L3:
+ L1:
+  # 79: for (int k = 0; k < 10; k = k + 1)
+  %k = (add.int %k 1:int)
+  goto L0
+ L2:
+  # 83: afterBool = after;
+  this.afterBool = %after
+  # 85: byte[20] big;
+  clear %big
+  # 86: big[19] = 7;
+  %big[19:int] = 7:byte
+  # 87: big[idx] = 3;
+  %big[idx] = 3:byte
+  # 88: bigSum = 0;
+  this.bigSum = 0:int
+  # 89: foreach (byte v in big) bigSum = bigSum + v;
+  %__i0 = 0:int
+ L4:
+  ifnot (lt.bool %__i0 20:int) goto L6
+  this.bigSum = (add.int this.bigSum (int)(%big[%__i0]))
+ L5:
+  %__i0 = (add.int %__i0 1:int)
+  goto L4
+ L6:
+  # 92: int[4] init = [5, -6, 7, 100000];
+  %init = [5:int, -6:int, 7:int, 100000:int]
+  # 93: initSum = init[0] + init[1] * 2 + init[2] * 3 + init[3] * 4;
+  this.initSum = (add.int (add.int (add.int %init[0:int] (mul.int %init[1:int] 2:int)) (mul.int %init[2:int] 3:int)) (mul.int %init[3:int] 4:int))
+  # 94: initIdx = init[idx];
+  this.initIdx = %init[idx]
+  # 95: short[3] si = [-2, 300, 7];
+  %si = [-2:short, 300:short, 7:short]
+  # 96: shortSum = si[0] + si[1] * 2 + si[2] * 3;
+  this.shortSum = (int)((add.short (add.short %si[0:int] (mul.short %si[1:int] 2:short)) (mul.short %si[2:int] 3:short)))
+  # 97: shortIdx = si[idx % 3];
+  this.shortIdx = %si[(rem.int idx 3:int)]
+  # 98: float[2] fi = [1.25, -0.5];
+  %fi = [1.25:float, -0.5:float]
+  # 99: floatInit = fi[0] + fi[1] * 2.0 + fi[idx % 2];
+  this.floatInit = (add.float (add.float %fi[0:int] (mul.float %fi[1:int] 2:float)) %fi[(rem.int idx 2:int)])
+  # 100: bool[10] bi = [true, false, true, false, false, false, false, false, true, true];
+  %bi = [true:bool, false:bool, true:bool, false:bool, false:bool, false:bool, false:bool, false:bool, true:bool, true:bool]
+  # 101: boolInit = 0;
+  this.boolInit = 0:int
+  # 102: for (int k = 0; k < 10; k = k + 1)
+  %k_2 = 0:int
+ L7:
+  ifnot (lt.bool %k_2 10:int) goto L9
+  # 104: if (bi[k]) boolInit = boolInit + k + 1;
+  ifnot %bi[%k_2] goto L10
+  this.boolInit = (add.int (add.int this.boolInit %k_2) 1:int)
+ L10:
+ L8:
+  # 102: for (int k = 0; k < 10; k = k + 1)
+  %k_2 = (add.int %k_2 1:int)
+  goto L7
+ L9:
+  # 106: byte[3] byi = [255, 1, 128];
+  %byi = [255:byte, 1:byte, 128:byte]
+  # 107: byteSum = byi[0] + byi[1] + byi[2];
+  this.byteSum = (int)((add.byte (add.byte %byi[0:int] %byi[1:int]) %byi[2:int]))
+  # 108: time[2] ti = [500ms, 2s];
+  %ti = [500:time, 2000:time]
+  # 109: timeSum = ti[0] + ti[1];
+  this.timeSum = (add.time %ti[0:int] %ti[1:int])
+  # 110: reinit = 0;
+  this.reinit = 0:int
+  # 111: for (int r = 0; r < 3; r = r + 1)
+  %r = 0:int
+ L11:
+  ifnot (lt.bool %r 3:int) goto L13
+  # 113: int[2] acc = [10, 20];          // initialised again in every iteration
+  %acc = [10:int, 20:int]
+  # 114: acc[0] = acc[0] + r;
+  %acc[0:int] = (add.int %acc[0:int] %r)
+  # 115: reinit = reinit + acc[0] + acc[1];
+  this.reinit = (add.int (add.int this.reinit %acc[0:int]) %acc[1:int])
+ L12:
+  # 111: for (int r = 0; r < 3; r = r + 1)
+  %r = (add.int %r 1:int)
+  goto L11
+ L13:
+  # 117: funcResult = Twice(idx);
+  this.funcResult = call Twice(idx)
+  # 118: zeroSum = CheckZero();
+  this.zeroSum = call La.CheckZero(this)
+  # 119: zeroSum = zeroSum + CheckZero();   // same frame position right after the first call
+  %__t2 = this.zeroSum
+  %__t1 = call La.CheckZero(this)
+  this.zeroSum = (add.int %__t2 %__t1)

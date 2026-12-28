@@ -1,0 +1,8 @@
+{
+  "name": "NativeProcesses",
+  "target": "F2",
+  "sources": ["NativeProcesses.takt"],
+  "iecSources": ["NativeProcesses.st"],
+  "iecPrograms": ["NativeProcessSt"],
+  "output": "out"
+}

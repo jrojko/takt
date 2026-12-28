@@ -1,0 +1,23 @@
+interface IValue { int Read(int value); }
+
+type Inner : IValue
+{
+    int Read(int differentName) { return differentName; }
+}
+
+type Outer : IValue
+{
+    Inner child;
+    int Read(int ownValue)
+    {
+        int childValue = child.Read(99);
+        return ownValue;
+    }
+}
+
+program Audit
+{
+    Outer outer;
+    [Public] int observed;
+    void Takt() { observed = outer.Read(11); }
+}

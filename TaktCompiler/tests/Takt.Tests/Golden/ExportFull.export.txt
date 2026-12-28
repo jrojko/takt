@@ -1,0 +1,60 @@
+Takt export ExportFull, revision 5510b2c3, target F2, project strategy full
+Bytes by the layout rule (D-075). '~' = estimate of the strategy that was not chosen. Web sizes are the binary DATA
+before Base64; XML, HTTP and EPSNET framing are not counted.
+
+Segments
+  segment  period   header  data  read  devices  properties  Base64  per second
+  fast     100 ms        8    42    50        8          14      68     500 B/s
+  slow     1000 ms       8    16    24        1           2      32      24 B/s
+  total                 16    58    74                   16     100
+  web: one DATA element per segment (2 of 128 variables); all segments in one page 74 of 8192 B
+  EPSNET: the whole export root in 1 read frame(s) of at most 246 B, 1 UDP exchange(s)
+  'per second': bytes a client reads when it reads the segment once per marker period
+
+Types
+  type           profile  strategy  from     instances  instance  references  transferred  ~other
+  Blind          cover    full      project          1        10           4           16      ~6
+  DimmableLight  light    full      project          6         6           0           36     ~12
+  PubLight       light    full      project          1         4           4            5      ~1
+  SplitLight     light    split     type             1         4           4            1      ~1
+  instance: stored data of one instance; references: its pointer bytes (in split the pointers to the exported cells stay
+  outside the read range, in full they are read with the block); transferred and ~other: all instances of the type
+
+Devices
+  device                     type           strategy  segment  transferred  values  helper  references   copies  ~other
+  House.chodba               DimmableLight  full      fast               6       2       4           0        0      ~2
+  House.pracovna             DimmableLight  full      fast               6       2       4           0        0      ~2
+  House.pokoje[0]            DimmableLight  full      fast               6       2       4           0        0      ~2
+  House.pokoje[1]            DimmableLight  full      fast               6       2       4           0        0      ~2
+  House.pub                  PubLight       full      fast               5       1       0           4  1 (1 B)      ~1
+  House.zaluzie              Blind          full      slow              16       6       6           4  2 (6 B)      ~6
+  House.split                SplitLight     split     fast               1       1       0           0        0      ~1
+  House.mistnosti[0].svetlo  DimmableLight  full      fast               6       2       4           0        0      ~2
+  House.mistnosti[1].svetlo  DimmableLight  full      fast               6       2       4           0        0      ~2
+  values: bytes of the property values; helper: other fields read with a full block; copies: properties materialized at the end of the
+  cycle (computed getter, port, a field stored elsewhere) - cost in the PLC once per cycle, not saved bytes
+
+Commands: 18 id(s) of this revision, mailboxes ha, web, web2 of 60 B (1 argument(s) each)
+  Home Assistant: 0 written directly, 6 through the dispatcher
+  web: 0 written directly, 16 through the dispatcher
+      18  device profile
+
+  id  command                               clients  path
+  1   House.chodba on                       web      dispatcher: device profile
+  2   House.chodba brightness               web      dispatcher: device profile
+  3   House.pracovna on                     ha       dispatcher: device profile
+  4   House.pracovna brightness             ha       dispatcher: device profile
+  5   House.pokoje[0] on                    web      dispatcher: device profile
+  6   House.pokoje[0] brightness            web      dispatcher: device profile
+  7   House.pokoje[1] on                    web      dispatcher: device profile
+  8   House.pokoje[1] brightness            web      dispatcher: device profile
+  9   House.pub on                          web      dispatcher: device profile
+  10  House.zaluzie open                    web,ha   dispatcher: device profile
+  11  House.zaluzie close                   web,ha   dispatcher: device profile
+  12  House.zaluzie stop                    web,ha   dispatcher: device profile
+  13  House.zaluzie set_position            web,ha   dispatcher: device profile
+  14  House.split on                        web      dispatcher: device profile
+  15  House.mistnosti[0].svetlo on          web      dispatcher: device profile
+  16  House.mistnosti[0].svetlo brightness  web      dispatcher: device profile
+  17  House.mistnosti[1].svetlo on          web      dispatcher: device profile
+  18  House.mistnosti[1].svetlo brightness  web      dispatcher: device profile

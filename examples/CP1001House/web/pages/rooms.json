@@ -1,0 +1,461 @@
+{
+  "id": "rooms",
+  "title": "Rooms",
+  "description": "Control of dimmable lights, blind movement and temperature in the living room and the bedroom.",
+  "header": "full",
+  "body": {
+    "type": "column",
+    "children": [
+      {
+        "type": "grid",
+        "children": [
+          {
+            "type": "panel",
+            "title": "Living room",
+            "children": [
+              {
+                "type": "grid",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "indicator",
+                        "value": {
+                          "ref": "property",
+                          "device": "contract:living:main",
+                          "property": "IsOn"
+                        },
+                        "on": "Ceiling light · on",
+                        "off": "Ceiling light · off"
+                      },
+                      {
+                        "type": "row",
+                        "children": [
+                          {
+                            "type": "button",
+                            "label": "Turn on ceiling light",
+                            "action": {
+                              "kind": "command",
+                              "device": "contract:living:main",
+                              "command": "TurnOn",
+                              "args": {}
+                            }
+                          },
+                          {
+                            "type": "button",
+                            "label": "Turn off ceiling light",
+                            "action": {
+                              "kind": "command",
+                              "device": "contract:living:main",
+                              "command": "TurnOff",
+                              "args": {}
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "field",
+                    "label": "Brightness (1–255)",
+                    "kind": "number",
+                    "showLabel": true,
+                    "value": {
+                      "ref": "property",
+                      "device": "contract:living:main",
+                      "property": "Brightness"
+                    },
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:living:main",
+                      "command": "SetBrightness",
+                      "args": {
+                        "level": {
+                          "ref": "event"
+                        }
+                      }
+                    },
+                    "min": 1,
+                    "max": 255,
+                    "step": 1
+                  }
+                ],
+                "layout": "split"
+              },
+              {
+                "type": "field",
+                "label": "Blind",
+                "kind": "range",
+                "showLabel": true,
+                "value": {
+                  "ref": "property",
+                  "device": "contract:living:blind",
+                  "property": "Position"
+                },
+                "action": {
+                  "kind": "command",
+                  "device": "contract:living:blind",
+                  "command": "SetPosition",
+                  "args": {
+                    "position": {
+                      "ref": "event"
+                    }
+                  }
+                },
+                "min": 0,
+                "max": 100,
+                "step": 5
+              },
+              {
+                "type": "grid",
+                "children": [
+                  {
+                    "type": "button",
+                    "label": "Open",
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:living:blind",
+                      "command": "Open",
+                      "args": {}
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "label": "Stop",
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:living:blind",
+                      "command": "Stop",
+                      "args": {}
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "label": "Close",
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:living:blind",
+                      "command": "Close",
+                      "args": {}
+                    }
+                  }
+                ],
+                "layout": "control-row"
+              },
+              {
+                "type": "grid",
+                "children": [
+                  {
+                    "type": "stat",
+                    "label": "In the room",
+                    "value": {
+                      "ref": "property",
+                      "device": "contract:living:heating",
+                      "property": "CurrentTemperature"
+                    },
+                    "icon": "overview",
+                    "unit": "°C"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Target (°C)",
+                    "kind": "number",
+                    "showLabel": true,
+                    "value": {
+                      "ref": "property",
+                      "device": "contract:living:heating",
+                      "property": "TargetTemperature"
+                    },
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:living:heating",
+                      "command": "SetTemperature",
+                      "args": {
+                        "temperature": {
+                          "ref": "event"
+                        }
+                      }
+                    },
+                    "min": 16,
+                    "max": 24,
+                    "step": 0.5
+                  }
+                ],
+                "layout": "split"
+              },
+              {
+                "type": "indicator",
+                "value": {
+                  "ref": "property",
+                  "device": "contract:living:HeatingActive",
+                  "property": "IsOn"
+                },
+                "on": "Heating on",
+                "off": "Heating off"
+              },
+              {
+                "type": "grid",
+                "children": [
+                  {
+                    "type": "button",
+                    "label": "Heat",
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:living:heating",
+                      "command": "SetHvacMode",
+                      "args": {
+                        "mode": "heat"
+                      }
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "label": "Turn off heating",
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:living:heating",
+                      "command": "SetHvacMode",
+                      "args": {
+                        "mode": "off"
+                      }
+                    }
+                  }
+                ],
+                "layout": "split"
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "title": "Bedroom",
+            "children": [
+              {
+                "type": "grid",
+                "children": [
+                  {
+                    "type": "column",
+                    "children": [
+                      {
+                        "type": "indicator",
+                        "value": {
+                          "ref": "property",
+                          "device": "contract:bedroom:main",
+                          "property": "IsOn"
+                        },
+                        "on": "Ceiling light · on",
+                        "off": "Ceiling light · off"
+                      },
+                      {
+                        "type": "row",
+                        "children": [
+                          {
+                            "type": "button",
+                            "label": "Turn on ceiling light",
+                            "action": {
+                              "kind": "command",
+                              "device": "contract:bedroom:main",
+                              "command": "TurnOn",
+                              "args": {}
+                            }
+                          },
+                          {
+                            "type": "button",
+                            "label": "Turn off ceiling light",
+                            "action": {
+                              "kind": "command",
+                              "device": "contract:bedroom:main",
+                              "command": "TurnOff",
+                              "args": {}
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "field",
+                    "label": "Brightness (1–255)",
+                    "kind": "number",
+                    "showLabel": true,
+                    "value": {
+                      "ref": "property",
+                      "device": "contract:bedroom:main",
+                      "property": "Brightness"
+                    },
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:bedroom:main",
+                      "command": "SetBrightness",
+                      "args": {
+                        "level": {
+                          "ref": "event"
+                        }
+                      }
+                    },
+                    "min": 1,
+                    "max": 255,
+                    "step": 1
+                  }
+                ],
+                "layout": "split"
+              },
+              {
+                "type": "field",
+                "label": "Blind",
+                "kind": "range",
+                "showLabel": true,
+                "value": {
+                  "ref": "property",
+                  "device": "contract:bedroom:blind",
+                  "property": "Position"
+                },
+                "action": {
+                  "kind": "command",
+                  "device": "contract:bedroom:blind",
+                  "command": "SetPosition",
+                  "args": {
+                    "position": {
+                      "ref": "event"
+                    }
+                  }
+                },
+                "min": 0,
+                "max": 100,
+                "step": 5
+              },
+              {
+                "type": "grid",
+                "children": [
+                  {
+                    "type": "button",
+                    "label": "Open",
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:bedroom:blind",
+                      "command": "Open",
+                      "args": {}
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "label": "Stop",
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:bedroom:blind",
+                      "command": "Stop",
+                      "args": {}
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "label": "Close",
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:bedroom:blind",
+                      "command": "Close",
+                      "args": {}
+                    }
+                  }
+                ],
+                "layout": "control-row"
+              },
+              {
+                "type": "grid",
+                "children": [
+                  {
+                    "type": "stat",
+                    "label": "In the room",
+                    "value": {
+                      "ref": "property",
+                      "device": "contract:bedroom:heating",
+                      "property": "CurrentTemperature"
+                    },
+                    "icon": "overview",
+                    "unit": "°C"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Target (°C)",
+                    "kind": "number",
+                    "showLabel": true,
+                    "value": {
+                      "ref": "property",
+                      "device": "contract:bedroom:heating",
+                      "property": "TargetTemperature"
+                    },
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:bedroom:heating",
+                      "command": "SetTemperature",
+                      "args": {
+                        "temperature": {
+                          "ref": "event"
+                        }
+                      }
+                    },
+                    "min": 16,
+                    "max": 24,
+                    "step": 0.5
+                  }
+                ],
+                "layout": "split"
+              },
+              {
+                "type": "indicator",
+                "value": {
+                  "ref": "property",
+                  "device": "contract:bedroom:HeatingActive",
+                  "property": "IsOn"
+                },
+                "on": "Heating on",
+                "off": "Heating off"
+              },
+              {
+                "type": "grid",
+                "children": [
+                  {
+                    "type": "button",
+                    "label": "Heat",
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:bedroom:heating",
+                      "command": "SetHvacMode",
+                      "args": {
+                        "mode": "heat"
+                      }
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "label": "Turn off heating",
+                    "action": {
+                      "kind": "command",
+                      "device": "contract:bedroom:heating",
+                      "command": "SetHvacMode",
+                      "args": {
+                        "mode": "off"
+                      }
+                    }
+                  }
+                ],
+                "layout": "split"
+              }
+            ]
+          }
+        ],
+        "layout": "split"
+      },
+      {
+        "type": "indicator",
+        "value": {
+          "ref": "property",
+          "device": "contract:weather:Protected",
+          "property": "IsOn"
+        },
+        "on": "Wind protection holds the blinds open",
+        "off": "The blinds can be controlled"
+      }
+    ]
+  }
+}

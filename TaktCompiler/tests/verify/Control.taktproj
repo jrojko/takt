@@ -1,0 +1,6 @@
+{
+  "name": "Control",
+  "target": "F2",
+  "sources": ["Control.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

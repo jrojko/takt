@@ -1,0 +1,78 @@
+{
+  "id": "measurements",
+  "title": "Weather and energy",
+  "description": "The weather model changes over time. Power and consumption respond to the lights and heating in the house.",
+  "header": "full",
+  "body": {
+    "type": "column",
+    "children": [
+      {
+        "type": "grid",
+        "children": [
+          {
+            "type": "stat",
+            "label": "Outdoor temperature",
+            "value": {
+              "ref": "property",
+              "device": "contract:weather:outside",
+              "property": "Value"
+            },
+            "icon": "rain",
+            "unit": "°C"
+          },
+          {
+            "type": "stat",
+            "label": "Illuminance",
+            "value": {
+              "ref": "property",
+              "device": "contract:weather:daylight",
+              "property": "Value"
+            },
+            "icon": "solar",
+            "unit": "lx"
+          },
+          {
+            "type": "stat",
+            "label": "Wind speed",
+            "value": {
+              "ref": "property",
+              "device": "contract:weather:wind",
+              "property": "Value"
+            },
+            "icon": "rain",
+            "unit": "m/s"
+          }
+        ],
+        "layout": "stats"
+      },
+      {
+        "type": "grid",
+        "children": [
+          {
+            "type": "stat",
+            "label": "Current power",
+            "value": {
+              "ref": "property",
+              "device": "contract:meter:power",
+              "property": "Value"
+            },
+            "icon": "activity",
+            "unit": "W"
+          },
+          {
+            "type": "stat",
+            "label": "Consumption since start",
+            "value": {
+              "ref": "property",
+              "device": "contract:meter:energy",
+              "property": "Value"
+            },
+            "icon": "battery",
+            "unit": "kWh"
+          }
+        ],
+        "layout": "split"
+      }
+    ]
+  }
+}

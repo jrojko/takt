@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Product>Takt</Product>
+    <Company>Takt</Company>
+    <Copyright>Copyright 2026 Juraj Rojko</Copyright>
+    <TaktRepoRoot>$(MSBuildThisFileDirectory)</TaktRepoRoot>
+  </PropertyGroup>
+</Project>

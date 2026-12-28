@@ -1,0 +1,13 @@
+{
+  // Testovací projekt Web Designeru. Katalog vytvoří "takt build DumDesigner.taktproj".
+  "name": "DumDesigner",
+  "target": "K",
+  "sources": ["Dum.takt"],
+  "output": "out",
+  "export": {
+    "strategy": "full",
+    "segments": [
+      { "name": "fast", "period": 250 }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+module Conversions
+root Main entry Main.Takt init Main.<init>
+
+global float fin
+global int iin
+global sbyte sin = -100
+
+struct Blind
+  ref byte cmd
+  ref byte pos
+  byte last
+
+struct Main
+  byte command
+  byte position
+  Blind blind
+  sbyte s8
+  int sWide
+  float sReal
+  short sShort
+  sbyte[3] sArr
+  int sArrSum
+  int fTrunc
+  uint fU
+  short fShort
+  byte toByte
+  sbyte toSByte
+  ushort toUShort
+  short toShort
+  uint toUInt
+  float iReal
+  float uReal
+  time tFromInt
+  int msFromTime
+  int constConv
+  int level
+  int levelRaw
+  int cmdRaw
+  byte fromInt
+  bool isHigh
+  bool ordered
+  int blindLast
+
+method Blind.Takt() : void
+  # 19: if (cmd == JalCmd.Up && pos < 100) pos = pos + 10;
+  ifnot (and.bool (eq.bool *this.cmd 1:byte) (lt.bool *this.pos 100:byte)) goto L0
+  *this.pos = (add.byte *this.pos 10:byte)
+ L0:
+  # 20: if (cmd == JalCmd.Down && pos > 0) pos = pos - 10;
+  ifnot (and.bool (eq.bool *this.cmd 2:byte) (gt.bool *this.pos 0:byte)) goto L1
+  *this.pos = (sub.byte *this.pos 10:byte)
+ L1:
+  # 21: if (cmd != JalCmd.None) last = cmd;
+  ifnot (ne.bool *this.cmd 0:byte) goto L2
+  this.last = *this.cmd
+ L2:
+
+init Main.<init>() : void
+  this.command = 1:byte
+  this.blind.cmd = &this.command
+  this.blind.pos = &this.position
+  this.sArr[0:int] = -1:sbyte
+  this.sArr[1:int] = -2:sbyte
+  this.sArr[2:int] = 127:sbyte
+
+method Main.Takt() : void
+  local int __i0
+  # 65: blind.Takt();
+  call Blind.Takt(this.blind)
+  # 66: blindLast = (int)blind.last;
+  this.blindLast = int(this.blind.last)
+  # 68: s8 = sin;
+  this.s8 = sin
+  # 69: sWide = s8;
+  this.sWide = (int)(this.s8)
+  # 70: sReal = s8;
+  this.sReal = (float)(this.s8)
+  # 71: sShort = s8;
+  this.sShort = (short)(this.s8)
+  # 72: sArrSum = 0;
+  this.sArrSum = 0:int
+  # 73: foreach (sbyte v in sArr) sArrSum = sArrSum + v;
+  %__i0 = 0:int
+ L0:
+  ifnot (lt.bool %__i0 3:int) goto L2
+  this.sArrSum = (add.int this.sArrSum (int)(this.sArr[%__i0]))
+ L1:
+  %__i0 = (add.int %__i0 1:int)
+  goto L0
+ L2:
+  # 75: fTrunc = (int)fin;
+  this.fTrunc = int(fin)
+  # 76: fU = (uint)(fin * fin);
+  this.fU = uint((mul.float fin fin))
+  # 77: fShort = (short)(fin * 10000.0);
+  this.fShort = short((mul.float fin 10000:float))
+  # 78: toByte = (byte)iin;
+  this.toByte = byte(iin)
+  # 79: toSByte = (sbyte)iin;
+  this.toSByte = sbyte(iin)
+  # 80: toUShort = (ushort)iin;
+  this.toUShort = ushort(iin)
+  # 81: toShort = (short)(iin * 1000);
+  this.toShort = short((mul.int iin 1000:int))
+  # 82: toUInt = (uint)iin;
+  this.toUInt = uint(iin)
+  # 83: iReal = (float)iin / 2.0;
+  this.iReal = (div.float float(iin) 2:float)
+  # 84: uReal = (float)toUInt;
+  this.uReal = float(this.toUInt)
+  # 85: tFromInt = (time)iin;
+  this.tFromInt = time(iin)
+  # 86: msFromTime = (int)(tFromInt + 1s);
+  this.msFromTime = int((add.time this.tFromInt 1000:time))
+  # 87: constConv = (int)2.9 + (int)-2.9 * 10 + (int)((byte)255) * 100;
+  this.constConv = 25482:int
+  # 89: levelRaw = (int)level;
+  this.levelRaw = this.level
+  # 90: cmdRaw = (int)command * 100 + (int)JalCmd.NightOff;
+  this.cmdRaw = (add.int (mul.int int(this.command) 100:int) 6:int)
+  # 91: fromInt = (JalCmd)(iin % 7);
+  this.fromInt = byte((rem.int iin 7:int))
+  # 92: isHigh = (Level)iin == Level.High;
+  this.isHigh = (eq.bool iin 10:int)
+  # 93: ordered = Level.Low < Level.High && fromInt >= JalCmd.None;
+  this.ordered = (ge.bool this.fromInt 0:byte)

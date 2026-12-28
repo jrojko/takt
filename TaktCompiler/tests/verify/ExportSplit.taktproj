@@ -1,0 +1,13 @@
+{
+  "name": "ExportSplit",
+  "target": "F2",
+  "sources": ["ExportSplit.takt"],
+  "export": {
+    "strategy": "split",
+    "segments": [
+      { "name": "fast", "period": 100 },
+      { "name": "slow", "period": 1000 },
+      { "name": "every", "period": 0 }
+    ]
+  }
+}

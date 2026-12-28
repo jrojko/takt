@@ -1,0 +1,13 @@
+{
+  "globals": [
+    { "name": "EXISTINGALARMSTATE", "type": "BOOL", "access": "readwrite" },
+    { "name": "SETPOINT_RO",        "type": "INT",  "access": "read" },
+    { "name": "BIGVALUE",           "type": "LREAL" },
+    { "name": "WIDEWORD",           "type": "LWORD" }
+  ],
+  "io": [
+    { "path": "Pracovna.TlacitkoHlavni", "symbol": "PRACOVNA_TLACITKO", "type": "BOOL", "access": "read" },
+    { "path": "Pracovna.ReleSvetlo",     "symbol": "PRACOVNA_RELE",     "type": "BOOL", "access": "readwrite" },
+    { "path": "Pracovna.Teplota",        "symbol": "PRACOVNA_TEPLOTA",  "type": "REAL", "access": "read" }
+  ]
+}

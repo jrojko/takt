@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.switch",
+  "attribute": "Switch",
+  "haDomain": "switch",
+  "name": "Přepínač",
+  "properties": {
+    "IsOn": {
+      "type": "bool"
+    }
+  },
+  "commands": {
+    "TurnOn": {
+      "write": {
+        "property": "IsOn",
+        "value": true
+      }
+    },
+    "TurnOff": {
+      "write": {
+        "property": "IsOn",
+        "value": false
+      }
+    }
+  }
+}

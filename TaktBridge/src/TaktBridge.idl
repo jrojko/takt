@@ -1,0 +1,11 @@
+// Type library embedded in TaktBridge.dll. Mosaic's loader takes the FIRST coclass of the embedded TYPELIB as the
+// CLSID passed to DllGetClassObject. No registry is used.
+import "unknwn.idl";
+[uuid(0fa48658-62f0-4d2c-b788-7a274a771a43), version(1.0), helpstring("Takt Bridge")]
+library TaktBridgeLib {
+    importlib("stdole2.tlb");
+    [object, uuid(deaa54a3-ec3e-4a55-91c8-0492ac518242), helpstring("Marker interface")]
+    interface ITaktBridge : IUnknown { };
+    [uuid(23e28c48-5cd7-4115-b3a4-ba8dc0996e10), helpstring("Takt Bridge")]
+    coclass TaktBridge { [default] interface ITaktBridge; };
+};

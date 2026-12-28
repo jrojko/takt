@@ -1,0 +1,12 @@
+type Meter { int value; }
+type Relay
+{
+    ref Meter meter;
+    void Write() { meter.value = 42; }
+}
+program Audit
+{
+    Meter meter;
+    Relay relay = { meter = &meter };
+    void Takt() { relay.Write(); }
+}

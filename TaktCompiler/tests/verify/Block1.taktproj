@@ -1,0 +1,6 @@
+{
+  "name": "Block1",
+  "target": "F2",
+  "sources": ["Block1.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

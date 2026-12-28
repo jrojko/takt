@@ -1,0 +1,260 @@
+// Simulated I/O. In Mosaic, connect the ports to the imported IO aliases.
+// #region pins
+struct HousePins
+{
+    bool LivingMainButton;
+    bool LivingLampButton;
+    bool LivingLedButton;
+    bool KitchenMainButton;
+    bool KitchenWorktopButton;
+    bool HallButton;
+    bool StairsLowerButton;
+    bool StairsUpperButton;
+    bool AllOff;
+    bool LivingMainLight;
+    bool LivingLampLight;
+    bool LivingLedLight;
+    bool KitchenMainLight;
+    bool KitchenWorktopLight;
+    bool HallLight;
+    bool StairsLight;
+    bool ExitIndicator;
+}
+
+global HousePins pins;
+// #endregion pins
+
+// #region contract
+interface ILight
+{
+    [Aggregate(any)] bool IsOn();
+    void Off();
+    void Takt();
+}
+// #endregion contract
+
+// #region light
+type Light : ILight
+{
+    in bool button;
+    out bool relay;
+
+    bool IsOn() { return relay; }
+    void Off() { relay = false; }
+
+    void Takt()
+    {
+        on rising(button)
+            relay = !relay;
+    }
+}
+// #endregion light
+
+// #region room
+// A room includes its main light and runs its other lights.
+type Room : ILight
+{
+    in bool button;
+    out bool relay;
+    ref ILight[] others;
+    time longPressTime = 1s;
+
+    bool armed;
+    bool pending;
+
+    bool IsOn() { return relay || any(others.IsOn()); }
+
+    void Off()
+    {
+        others.Off();
+        relay = false;
+        armed = false;
+        pending = false;
+    }
+
+    void Takt()
+    {
+        // Secondary lights first: turning off the room takes precedence.
+        others.Takt();
+
+        bool sample = button;
+        bool pressed = rising(sample);
+        bool released = falling(sample);
+        time held = duration(sample);
+
+        if (pressed)
+        {
+            armed = true;
+            pending = !relay && any(others.IsOn());
+            if (!pending) relay = !relay;
+        }
+
+        if (armed && sample && held >= longPressTime)
+            Off();
+
+        if (released)
+        {
+            if (pending) relay = true;
+            pending = false;
+            armed = false;
+        }
+    }
+}
+// #endregion room
+
+// #region timed
+enum LightMode : byte { Off, Timed, Warning, Grace, Permanent }
+
+type TimedLight : ILight
+{
+    in bool button;
+    out bool relay;
+
+    time timeout = 60s;
+    time gracePeriod = 30s;
+    time longPressTime = 1s;
+    bool warningEnabled = true;
+    bool permanentOnLongPress = true;
+
+    LightMode mode;
+    time started;
+    bool armed;
+
+    bool IsOn() { return mode != LightMode.Off; }
+
+    void Off()
+    {
+        mode = LightMode.Off;
+        armed = false;
+        relay = false;
+    }
+
+    void Takt()
+    {
+        bool sample = button;
+        bool pressed = rising(sample);
+        time held = duration(sample);
+
+        if (pressed)
+        {
+            if (mode == LightMode.Warning || mode == LightMode.Grace)
+                mode = LightMode.Permanent;
+            else if (IsOn())
+                Off();
+            else
+            {
+                mode = LightMode.Timed;
+                started = Cycle.Now;
+                armed = true;
+            }
+        }
+
+        if (!sample) armed = false;
+        if (armed && permanentOnLongPress && held >= longPressTime)
+        {
+            mode = LightMode.Permanent;
+            armed = false;
+        }
+
+        if (mode == LightMode.Timed && elapsed(started) >= timeout)
+        {
+            if (warningEnabled) mode = LightMode.Warning;
+            else Off();
+        }
+
+        // Three dark phases, each followed by two seconds of light.
+        signal warning = (delay(1s)
+            then repeat(blink(2s, 1s), 2)
+            then delay(1s) then pulse(2s))
+            while (mode == LightMode.Warning);
+
+        if (mode == LightMode.Warning && warning.Completed)
+        {
+            mode = LightMode.Grace;
+            started = Cycle.Now;
+        }
+
+        if (mode == LightMode.Grace && elapsed(started) >= gracePeriod)
+            Off();
+
+        relay = mode == LightMode.Timed
+             || mode == LightMode.Grace
+             || mode == LightMode.Permanent
+             || (mode == LightMode.Warning && warning);
+    }
+}
+// #endregion timed
+
+// #region installation
+type LightingInstallation
+{
+    ref ILight lights;
+    in bool offButton;
+    out bool indicator;
+
+    bool IsOn() { return lights.IsOn(); }
+
+    void Off()
+    {
+        lights.Off();
+        indicator = false;
+    }
+
+    void Takt()
+    {
+        lights.Takt();
+        if (offButton) Off();
+        indicator = IsOn();
+    }
+}
+// #endregion installation
+
+// #region house
+program House
+{
+    Light livingLamp = {
+        button = pins.LivingLampButton, relay = pins.LivingLampLight
+    };
+    Light livingLed = {
+        button = pins.LivingLedButton, relay = pins.LivingLedLight
+    };
+    Room livingRoom = {
+        button = pins.LivingMainButton, relay = pins.LivingMainLight,
+        others = [&livingLamp, &livingLed]
+    };
+
+    Light kitchenWorktop = {
+        button = pins.KitchenWorktopButton, relay = pins.KitchenWorktopLight
+    };
+    Room kitchen = {
+        button = pins.KitchenMainButton, relay = pins.KitchenMainLight,
+        others = [&kitchenWorktop]
+    };
+
+    TimedLight hall = {
+        button = pins.HallButton, relay = pins.HallLight,
+        timeout = 60s, gracePeriod = 30s
+    };
+    TimedLight stairs = {
+        button = pins.StairsLowerButton || pins.StairsUpperButton,
+        relay = pins.StairsLight,
+        timeout = 45s, gracePeriod = 30s
+    };
+
+    ref ILight[] groundLights = [&livingRoom, &kitchen, &hall];
+    ref ILight groundFloor = &groundLights;
+    ref ILight[] houseLights = [&groundFloor, &stairs];
+
+    LightingInstallation house = {
+        lights = &houseLights,
+        offButton = pins.AllOff,
+        indicator = pins.ExitIndicator
+    };
+
+    [ColdRestart]
+    void Reset() { house.Off(); }
+
+    [Cycle]
+    void Takt() { house.Takt(); }
+}
+// #endregion house

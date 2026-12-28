@@ -1,0 +1,6 @@
+{
+  "name": "ProbeNoFunctions",
+  "target": "F2",
+  "sources": ["ProbeNoFunctions.takt"],
+  "iecSources": ["ProbeNoFunctions_user.st", "ProbeNoFunctions_config.st"]
+}

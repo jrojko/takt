@@ -1,0 +1,49 @@
+; X5: Takt side. Uses the exported type internally (instance bound to globals) through the Takt entry
+; M_LightFB_Takt; member names resolve against the layout the ST compiler made from the adapter.
+#reg bool G_btn2
+#reg bool G_lamp2
+
+; The Takt entry M_LightFB_Takt is defined in the {ASM} block of adapter.st.
+
+#defpou P_Main
+  LightFB office,
+  dint    cycles
+
+#pou P_Main
+P     61
+M_Main_Takt:
+ LINK 0
+ LDX  cycles
+ LD   dint 1
+ ADD
+ WRX  cycles
+ LEAX office
+ CAL  M_LightFB_Takt
+ ULNK
+RET
+E     61
+P     61
+I_Main:
+ LINK 0
+ LEA  G_btn2
+ WRX  office~ref_button
+ LEA  G_lamp2
+ WRX  office~ref_relay
+ ULNK
+RET
+E     61
+#endpou
+
+#reg P_Main __root
+#reg prgMain Main          ; the ST program instance (no MCF: P 0 written here)
+
+P     0
+ LEA  Main
+ CAL  prgMain_L0
+ LEA  __root
+ CAL  M_Main_Takt
+E     0
+P     58
+ LEA  __root
+ CAL  I_Main
+E     58

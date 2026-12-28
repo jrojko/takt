@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.climate",
+  "attribute": "Climate",
+  "haDomain": "climate",
+  "name": "Termostat",
+  "properties": {
+    "HvacMode": {
+      "type": "enum",
+      "options": {
+        "Off": "off",
+        "Heat": "heat",
+        "Cool": "cool",
+        "HeatCool": "heat_cool",
+        "Auto": "auto",
+        "Dry": "dry",
+        "FanOnly": "fan_only"
+      }
+    },
+    "CurrentTemperature": {
+      "type": "number",
+      "unit": "°C",
+      "required": false
+    },
+    "TargetTemperature": {
+      "type": "number",
+      "unit": "°C",
+      "required": false
+    },
+    "TargetTemperatureLow": {
+      "type": "number",
+      "unit": "°C",
+      "required": false
+    },
+    "TargetTemperatureHigh": {
+      "type": "number",
+      "unit": "°C",
+      "required": false
+    }
+  },
+  "commands": {
+    "SetHvacMode": {
+      "parameters": [
+        {
+          "name": "mode",
+          "type": "enum",
+          "options": {
+            "Off": "off",
+            "Heat": "heat",
+            "Cool": "cool",
+            "HeatCool": "heat_cool",
+            "Auto": "auto",
+            "Dry": "dry",
+            "FanOnly": "fan_only"
+          }
+        }
+      ]
+    },
+    "SetTemperature": {
+      "required": false,
+      "parameters": [
+        {
+          "name": "temperature",
+          "type": "number",
+          "unit": "°C"
+        }
+      ],
+      "write": {
+        "property": "TargetTemperature",
+        "parameter": "temperature"
+      }
+    },
+    "SetTemperatureRange": {
+      "required": false,
+      "parameters": [
+        {
+          "name": "low",
+          "type": "number",
+          "unit": "°C"
+        },
+        {
+          "name": "high",
+          "type": "number",
+          "unit": "°C"
+        }
+      ]
+    }
+  },
+  "features": {
+    "targetTemperature": {
+      "members": [
+        "TargetTemperature",
+        "SetTemperature"
+      ]
+    },
+    "targetTemperatureRange": {
+      "members": [
+        "TargetTemperatureLow",
+        "TargetTemperatureHigh",
+        "SetTemperatureRange"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+write_block:
+  fields:
+    block:
+      required: true
+      example: fve
+      selector:
+        text:
+    values:
+      required: true
+      example: '{"PvPower": 1500, "GridPower": -300}'
+      selector:
+        object:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: takt

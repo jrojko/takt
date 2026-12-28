@@ -1,0 +1,6 @@
+{
+  "folders": [
+    { "name": "Mosaic K sample", "path": "TaktWorkbench/test/fixtures" },
+    { "name": "Takt Toggle", "path": "examples/vscode/TaktToggle" }
+  ]
+}

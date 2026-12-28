@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 355" role="img" aria-labelledby="title desc">
+  <title id="title">Timed light with a warning and a grace period</title>
+  <desc id="desc">After a press at time zero, the light is on for sixty seconds. Three warning blinks: it is dark at 60 to 61, 63 to 64 and 66 to 67, with two seconds of light between them. At 69, a grace period of thirty seconds starts; at 99, the light turns off. Logically, the light is active the whole time.</desc>
+  <style>
+    text{font:15px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#173c37}.small{font-size:13px;fill:#496861}.label{font-weight:650}.grid{stroke:#c8d8d1;stroke-width:1;stroke-dasharray:3 4}.out{fill:none;stroke:#a76c16;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.active{fill:none;stroke:#217969;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect x="1" y="1" width="818" height="353" rx="13" fill="#fff" stroke="#d5e4de"/>
+  <text x="22" y="26" class="label">Whole sequence · without another press</text>
+  <rect x="494" y="40" width="57.6" height="116" fill="#fff0cf"/>
+  <rect x="551.6" y="40" width="192" height="116" fill="#e9f4f0"/>
+  <text x="302" y="54" text-anchor="middle" class="small">normal light</text><text x="523" y="54" text-anchor="middle" class="small">9 s</text><text x="648" y="54" text-anchor="middle" class="small">grace period</text>
+  <path class="grid" d="M110 40V157 M494 40V157 M551.6 40V157 M743.6 40V157"/>
+  <text x="22" y="84" class="label">Relay</text><text x="22" y="133" class="label">IsOn()</text>
+  <path class="out" d="M91 104 H110 V76 H494 V104 H500.4 V76 H513.2 V104 H519.6 V76 H532.4 V104 H538.8 V76 H743.6 V104 H787"/>
+  <path class="active" d="M91 151 H110 V123 H743.6 V151 H787"/>
+  <g text-anchor="middle" class="small"><text x="110" y="175">0 s</text><text x="494" y="175">60 s</text><text x="551.6" y="175">69 s</text><text x="743.6" y="175">99 s</text></g>
+  <path d="M494 182 V191 H551.6 V182 M523 191 V204" fill="none" stroke="#a76c16" stroke-width="1.5"/>
+  <text x="22" y="218" class="label">Detail of the warning · enlarged time axis</text>
+  <rect x="110" y="230" width="648" height="75" fill="#fff6e2"/>
+  <path class="grid" d="M110 230V308 M182 230V308 M326 230V308 M398 230V308 M542 230V308 M614 230V308 M758 230V308"/>
+  <g text-anchor="middle" class="small"><text x="146" y="244">dark</text><text x="254" y="244">light</text><text x="362" y="244">dark</text><text x="470" y="244">light</text><text x="578" y="244">dark</text><text x="686" y="244">light</text></g>
+  <text x="22" y="275" class="label">Relay</text><path class="out" d="M91 265 H110 V293 H182 V265 H326 V293 H398 V265 H542 V293 H614 V265 H787"/>
+  <g text-anchor="middle" class="small"><text x="110" y="325">60 s</text><text x="182" y="325">61 s</text><text x="326" y="325">63 s</text><text x="398" y="325">64 s</text><text x="542" y="325">66 s</text><text x="614" y="325">67 s</text><text x="758" y="325">69 s</text></g>
+  <text x="410" y="344" text-anchor="middle" class="small">Nominal times; then transitions and the PLC cycle add quantization.</text>
+</svg>

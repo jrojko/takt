@@ -1,0 +1,6 @@
+{
+  "name": "ProbeRealNaN",
+  "target": "F2",
+  "realComparisons": "platform",
+  "sources": ["ProbeRealNaN.takt"]
+}

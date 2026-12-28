@@ -1,0 +1,21 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "outDir": "../out",
+    "strict": false,
+    "noUnusedLocals": false,
+    "sourceMap": false,
+    "resolveJsonModule": true,
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ]
+  },
+  "include": [
+    "**/*.ts",
+    "../src/webview/*.ts"
+  ],
+  "exclude": []
+}

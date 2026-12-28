@@ -1,0 +1,186 @@
+module Types
+root Main entry Main.Takt init Main.<init>
+
+global int in1
+global float fin
+global retain int keep
+global bool[8] bits
+
+interface ICounter
+  [0] Bump(int by) : void
+  [1] Value() : int
+
+struct Counter
+  int n
+
+struct Probe
+  ref Counter direct
+  iref ICounter any
+  ref int[2] watched
+  int sum
+  int seen
+
+struct Main
+  Counter c1
+  Counter c2
+  Counter[3] many
+  int[5] values
+  float[3] samples
+  bool[4] flags
+  short s
+  ushort us
+  byte b
+  int x
+  int y
+  Probe probe
+  int total
+  int idxSum
+  float avg
+  float scaled
+  int sExt
+  int usSum
+  int bSum
+  bool bitsAll
+  int flagCount
+  time t2
+  bool invalid
+  int order
+  int cycles
+
+method virtual Counter.Bump(int by) : void params ICounter.Bump
+  local int by
+  %by = param:by
+  # 14: void Bump(int by) { n = n + by; }
+  this.n = (add.int this.n %by)
+
+method virtual Counter.Value() : int params ICounter.Value
+  # 15: int Value() { return n; }
+  return this.n
+
+method Probe.Takt() : void
+  local int __i0
+  # 28: direct.Bump(1);
+  call Counter.Bump(*this.direct; 1:int)
+  # 29: any.Bump(10);
+  icall ICounter.Bump[0](this.any; 10:int)
+  # 30: seen = any.Value();
+  this.seen = icall ICounter.Value[1](this.any)
+  # 31: sum = 0;
+  this.sum = 0:int
+  # 32: foreach (ref int w in watched) sum = sum + w;
+  %__i0 = 0:int
+ L0:
+  ifnot (lt.bool %__i0 2:int) goto L2
+  this.sum = (add.int this.sum *this.watched[%__i0])
+ L1:
+  %__i0 = (add.int %__i0 1:int)
+  goto L0
+ L2:
+
+init Main.<init>() : void
+  this.values[0:int] = 1:int
+  this.values[1:int] = 2:int
+  this.values[2:int] = 3:int
+  this.values[3:int] = 4:int
+  this.values[4:int] = 5:int
+  this.s = -5:short
+  this.us = 65000:ushort
+  this.b = 200:byte
+  this.x = 7:int
+  this.y = 8:int
+  this.probe.direct = &this.c1
+  this.probe.any.this = &this.c2
+  this.probe.any.m_Bump = label(Counter.Bump)
+  this.probe.any.m_Value = label(Counter.Value)
+  this.probe.watched[0:int] = &this.x
+  this.probe.watched[1:int] = &this.y
+
+method Main.Takt() : void
+  local int __i0
+  local int i
+  local ref Counter __t1
+  local int __i2
+  local float __t3
+  # 66: cycles = cycles + 1;
+  this.cycles = (add.int this.cycles 1:int)
+  # 67: probe.Takt();
+  call Probe.Takt(this.probe)
+  # 68: total = 0;
+  this.total = 0:int
+  # 69: foreach (int v in values) total = total + v;
+  %__i0 = 0:int
+ L0:
+  ifnot (lt.bool %__i0 5:int) goto L2
+  this.total = (add.int this.total this.values[%__i0])
+ L1:
+  %__i0 = (add.int %__i0 1:int)
+  goto L0
+ L2:
+  # 70: values[in1 % 5] = values[in1 % 5] + 0;
+  this.values[(rem.int in1 5:int)] = this.values[(rem.int in1 5:int)]
+  # 71: idxSum = values[in1 % 5] * 10;
+  this.idxSum = (mul.int this.values[(rem.int in1 5:int)] 10:int)
+  # 72: for (int i = 0; i < 3; i = i + 1) { many[i].Bump(i + 1); }
+  %i = 0:int
+ L3:
+  ifnot (lt.bool %i 3:int) goto L5
+  %__t1 = &this.many[%i]
+  call Counter.Bump(*%__t1; (add.int %i 1:int))
+ L4:
+  %i = (add.int %i 1:int)
+  goto L3
+ L5:
+  # 73: samples[0] = fin;
+  this.samples[0:int] = fin
+  # 74: samples[1] = fin * 2.0;
+  this.samples[1:int] = (mul.float fin 2:float)
+  # 75: samples[2] = 1.5;
+  this.samples[2:int] = 1.5:float
+  # 76: avg = (samples[0] + samples[1] + samples[2]) / 3.0;
+  this.avg = (div.float (add.float (add.float this.samples[0:int] this.samples[1:int]) this.samples[2:int]) 3:float)
+  # 77: scaled = s;
+  this.scaled = (float)(this.s)
+  # 78: sExt = s * 1000;
+  this.sExt = (int)((mul.short this.s 1000:short))
+  # 79: usSum = us + 1000;
+  this.usSum = (int)((add.ushort this.us 1000:ushort))
+  # 80: bSum = b + b;
+  this.bSum = (int)((add.byte this.b this.b))
+  # 81: bits[in1 % 8] = true;
+  bits[(rem.int in1 8:int)] = true:bool
+  # 82: bitsAll = bits[0] && bits[1];
+  this.bitsAll = (and.bool bits[0:int] bits[1:int])
+  # 83: flags[in1 % 4] = true;
+  this.flags[(rem.int in1 4:int)] = true:bool
+  # 84: flagCount = 0;
+  this.flagCount = 0:int
+  # 85: foreach (bool f in flags) { if (f) flagCount = flagCount + 1; }
+  %__i2 = 0:int
+ L6:
+  ifnot (lt.bool %__i2 4:int) goto L8
+  ifnot this.flags[%__i2] goto L9
+  this.flagCount = (add.int this.flagCount 1:int)
+ L9:
+ L7:
+  %__i2 = (add.int %__i2 1:int)
+  goto L6
+ L8:
+  # 86: t2 = 1s + 500ms;
+  this.t2 = 1500:time
+  # 87: invalid = !fin.IsFinite;
+  %__t3 = fin
+  this.invalid = (not (isfinite %__t3))
+  # 88: keep = keep + 1;
+  keep = (add.int keep 1:int)
+  # 89: order = 0;
+  this.order = 0:int
+  # 90: Step(1);
+  call Main.Step(this; 1:int)
+  # 91: Step(2);
+  call Main.Step(this; 2:int)
+  # 92: Step(3);
+  call Main.Step(this; 3:int)
+
+method Main.Step(int k) : void
+  # 95: void Step(int k) { order = order * 10 + k; }
+  this.order = (add.int (mul.int this.order 10:int) param:k)

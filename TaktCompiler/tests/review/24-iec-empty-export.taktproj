@@ -1,0 +1,6 @@
+{
+  "name": "iec_empty_export",
+  "sources": ["24-iec-empty-type.takt"],
+  "iecSources": ["24-iec-empty-user.st"],
+  "iecPrograms": ["AuditSt"]
+}

@@ -1,0 +1,44 @@
+// First verification program of the xPRO backend (milestone C, see docs/xpro-backend-plan.md).
+// Physical I/O is replaced by globals so that an automated test can drive the
+// "button" and observe the "lamp" through EPSNET without any I/O configuration.
+
+global bool button;   // written by the test
+global bool lamp;     // read by the test
+global int  presses;  // read by the test
+
+type Toggle
+{
+    in bool input;     // reference to a bool bit (D-003)
+    out bool output;
+    bool state;
+    bool previous;
+    int count;
+
+    void Takt()
+    {
+        if (input && !previous)
+        {
+            state = !state;
+            count = count + 1;
+        }
+        previous = input;
+        output = state;
+    }
+}
+
+program Main
+{
+    Toggle toggle = {
+        input = button,
+        output = lamp
+    };
+
+    int cycles;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        toggle.Takt();
+        presses = toggle.count;
+    }
+}

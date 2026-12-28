@@ -1,0 +1,14 @@
+﻿// Project1 for the CP-1001 in Takt as a library: Takt has no `program`, only an exported type.
+// The instance is called by the ST program prgMain (prgMain.ST), which the task FreeWheeling in Project1TaktLib.mcf runs.
+
+[IecExport]
+type InputCopy
+{
+    in bool input;
+    out bool output;
+
+    void Takt()
+    {
+        output = input;
+    }
+}

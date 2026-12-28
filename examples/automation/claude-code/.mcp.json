@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "mosaic": {
+      "type": "stdio",
+      "command": "C:\\Takt\\TaktAutomation\\out\\publish\\TaktAutomation.exe",
+      "args": ["mcp"],
+      "env": {}
+    }
+  }
+}

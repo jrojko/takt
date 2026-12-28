@@ -1,0 +1,6 @@
+{
+  "name": "Bits",
+  "target": "F2",
+  "sources": ["Bits.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

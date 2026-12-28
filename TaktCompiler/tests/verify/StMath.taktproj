@@ -1,0 +1,6 @@
+{
+  "name": "StMath",
+  "target": "F2",
+  "sources": ["StMath.takt"],
+  "iecSources": ["StMath_user.st"]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "WebView",
+  "target": "F2",
+  "sources": ["WebView.takt"],
+  "webViews": ["web/WebView.webview.json"]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "CycleTime",
+  "target": "F2",
+  "sources": ["CycleTime.takt"]
+}

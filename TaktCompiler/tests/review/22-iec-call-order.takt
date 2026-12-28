@@ -1,0 +1,29 @@
+program Audit
+{
+    CTU[2] counters;
+    int index;
+    time duration = 10ms;
+    bool done;
+    [Public] time total;
+    [Public] bool firstInput;
+    [Public] bool secondInput;
+    [Public] bool resetInput;
+    [Public] short firstPreset;
+    [Public] short secondPreset;
+
+    time ChangeDuration() { duration = 20ms; return 1ms; }
+    short ChangeIndex() { index = 1; return 9; }
+
+    void Takt()
+    {
+        if (done) return;
+        total = ADD_TIME(IN2: duration, IN1: ChangeDuration());
+        counters[index](CU: true, R: counters[0].CU, PV: ChangeIndex());
+        firstInput = counters[0].CU;
+        secondInput = counters[1].CU;
+        resetInput = counters[0].R;
+        firstPreset = counters[0].PV;
+        secondPreset = counters[1].PV;
+        done = true;
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "IoImport",
+  "target": "F2",
+  "sources": ["IoImport.takt"],
+  "ioConfig": "../Takt.Tests/TestData/ioconfig/IOConfigurator",
+  "iecSources": ["IoImport_config.st"]
+}

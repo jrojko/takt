@@ -1,0 +1,20 @@
+{
+  "program": { "prefix": "program", "body": ["program ${1:Name} {", "\tvoid Takt() {", "\t\t$0", "\t}", "}"], "description": "Takt program" },
+  "function": { "prefix": "function", "body": ["${1:void} ${2:Name}(${3}) {", "\t$0", "}"], "description": "Takt function" },
+  "pulse": { "prefix": "pulse", "body": ["${1:output} = pulse(${2:2s}) triggered rising(${3:request});$0"], "description": "Timed pulse started by an edge" },
+  "blink": { "prefix": "blink", "body": ["${1:lamp} = blink(${2:500ms}) while ${3:condition};$0"], "description": "Blinking while a condition holds" },
+  "delaythen": { "prefix": "delaythen", "body": ["${1:output} = (delay(${2:1s}) then pulse(${3:2s})) triggered rising(${4:request});$0"], "description": "A sequence started by an edge" },
+  "hold": { "prefix": "hold", "body": ["${1:output} = hold(${2:input}, ${3:30s});$0"], "description": "Keeps the output after its input falls" },
+  "elapsed": { "prefix": "elapsed", "body": ["if (elapsed(${1:started}) >= ${2:4s}) {", "\t$0", "}"], "description": "Time passed since a stored Cycle.Now" },
+  "signal": { "prefix": "signal", "body": ["signal ${1:w} = ${2:pulse(2s) triggered rising(request)};$0"], "description": "A reactive expression whose activity and completion can be read" },
+  "event": { "prefix": "event", "body": ["event ${1:Changed}(${2:int value});$0"], "description": "A synchronous event of a component, program or interface" },
+  "eventbool": { "prefix": "eventbool", "body": ["event bool ${1:Pressed}();$0"], "description": "A consumable event: the first handler that returns true stops it" },
+  "emit": { "prefix": "emit", "body": ["emit ${1:Changed}(${2});$0"], "description": "Raises an event of the current component" },
+  "aggregate": { "prefix": "aggregate", "body": ["[Aggregate(${1|any,all,min,max,sum|})] ${2:bool} ${3:IsOn}();$0"], "description": "How a group used as one component combines the results of an interface method" },
+  "refgroup": { "prefix": "refgroup", "body": ["ref ${1:ILighting}[] ${2:group} = [&${3:first}, &${4:second}];$0"], "description": "A static group of references in the root program" },
+  "ongroup": { "prefix": "ongroup", "body": ["on ${1:instances}[int ${2:index}].${3:Changed}(${4:bool state}) {", "\t$0", "}"], "description": "One handler subscribed to every instance of an array, with the position of the sender" },
+  "onevent": { "prefix": "onevent", "body": ["on ${1:instance}.${2:Changed} {", "\t$0", "}"], "description": "An event handler of the root program; the path may use ref members" },
+  "onrepeat": { "prefix": "onrepeat", "body": ["on repeat(every(${1:10s}), ${2:3}) {", "\t$0", "}"], "description": "A limited number of events" },
+  "if": { "prefix": "if", "body": ["if (${1:condition}) {", "\t$0", "}"], "description": "Conditional block" },
+  "for": { "prefix": "for", "body": ["for (${1:int} ${2:i} = ${3:0}; ${2:i} < ${4:count}; ${2:i} = ${2:i} + 1) {", "\t$0", "}"], "description": "For loop" }
+}

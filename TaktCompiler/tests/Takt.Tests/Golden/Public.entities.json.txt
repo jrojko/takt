@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "revision": "test",
+  "controller_id": "takt_public_test",
+  "name": "Takt Public test",
+  "entities": [
+    {
+      "id": "office_main",
+      "name": "Pracovna",
+      "platform": "light",
+      "symbol": "House.office.state",
+      "command_symbol": "House.office.state"
+    },
+    {
+      "id": "alarm",
+      "name": "Alarm",
+      "platform": "binary_sensor",
+      "symbol": "House.alarmActive"
+    },
+    {
+      "id": "living_temperature",
+      "name": "Teplota obývák",
+      "platform": "sensor",
+      "symbol": "House.temperature",
+      "unit": "°C",
+      "device_class": "temperature",
+      "state_class": "measurement"
+    },
+    {
+      "id": "away_mode",
+      "name": "Režim nepřítomnosti",
+      "platform": "switch",
+      "symbol": "House.awayMode",
+      "command_symbol": "House.awayMode"
+    },
+    {
+      "id": "all_off",
+      "name": "Zhasnout vše",
+      "platform": "button",
+      "symbol": "House.allOff",
+      "command_symbol": "House.allOff"
+    }
+  ]
+}

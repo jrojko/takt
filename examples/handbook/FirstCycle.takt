@@ -1,0 +1,12 @@
+global bool button;
+global bool lamp;
+
+program
+{
+    [Cycle]
+    void Takt()
+    {
+        if (rising(button))
+            lamp = !lamp;
+    }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Types",
+  "target": "F2",
+  "sources": ["Types.takt"]
+}

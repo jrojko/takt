@@ -1,0 +1,317 @@
+CompilationUnit  @4:1-112:2
+  Using StdLib  @4:1-4:14
+  Using Home.Devices  @5:1-5:20
+  Namespace Home.Devices  @26:1-112:2
+    Using StdLib  @28:5-28:18
+    Enum Mode  @30:5-30:45
+      Item Off  @30:17-30:20
+      Item Manual = 1  @30:22-30:32
+      Item Auto = 2  @30:34-30:42
+    Interface ISwitchable  @32:5-37:6
+      Signature bool IsOn()  @34:9-34:20
+      Signature void Off()  @35:9-35:19
+      Signature void Set(bool on, int level)  @36:9-36:37
+    Type Dimmer : ISwitchable, Home.Devices.IOther  @39:5-95:6
+      Attribute Public  @39:6-39:12
+      Attribute PublicApi  @39:14-39:23
+      Attribute HaLight  @40:6-40:70
+        Arg Name  @40:14-40:31
+          Literal string "Pracovna"  @40:21-40:31
+        Arg Id  @40:33-40:51
+          Literal string "office-main"  @40:38-40:51
+        Arg Dimmable  @40:53-40:69
+          Literal bool false  @40:64-40:69
+      Port in bool button  @43:9-43:24
+      Port out bool relay  @44:9-44:24
+      Port ref int shared  @45:9-45:24
+      Port in float[4] setpoints  @46:9-46:31
+      Port ref ISwitchable[] peers  @47:9-47:33
+      Field bool state  @49:9-49:20
+      Field int level  @50:9-50:25
+        Literal integer 100  @50:21-50:24
+      Field float gain  @51:9-51:26
+        Literal real 0.5  @51:22-51:25
+      Field time debounce  @52:9-52:30
+        Literal time 50ms (50ms)  @52:25-52:29
+      Field int[8] samples  @53:9-53:24
+      Field TON timer  @54:9-54:19
+      Field string label  @55:9-55:76
+        Literal string "a \"quoted\" \\ text\twith\nescapes – UTF-8 je ok"  @55:24-55:75
+      Method  @57:9-57:38
+        Signature bool IsOn()  @57:9-57:20
+        Block  @57:21-57:38
+          Return  @57:23-57:36
+            Name state  @57:30-57:35
+      Method  @58:9-58:38
+        Signature void Off()  @58:9-58:19
+        Block  @58:20-58:38
+          ExprStmt  @58:22-58:36
+            Assign  @58:22-58:35
+              Name state  @58:22-58:27
+              Literal bool false  @58:30-58:35
+      Method  @59:9-59:64
+        Signature void Set(bool on, int lvl)  @59:9-59:35
+        Block  @59:36-59:64
+          ExprStmt  @59:38-59:49
+            Assign  @59:38-59:48
+              Name state  @59:38-59:43
+              Name on  @59:46-59:48
+          ExprStmt  @59:50-59:62
+            Assign  @59:50-59:61
+              Name level  @59:50-59:55
+              Name lvl  @59:58-59:61
+      Method  @61:9-94:10
+        Signature void Takt()  @61:9-61:20
+        Block  @62:9-94:10
+          ExprStmt  @63:13-63:42
+            Call (2 args)  @63:13-63:41
+              Name timer  @63:13-63:18
+              Arg IN:  @63:19-63:29
+                Name button  @63:23-63:29
+              Arg PT:  @63:31-63:40
+                Literal time 500ms (500ms)  @63:35-63:40
+          If  @64:13-64:73
+            cond:
+              Binary LogicalAnd  @64:17-64:34
+                Member .Q  @64:17-64:24
+                  Name timer  @64:17-64:22
+                Unary Not  @64:28-64:34
+                  Name state  @64:29-64:34
+            then:
+              Block  @64:36-64:53
+                ExprStmt  @64:38-64:51
+                  Assign  @64:38-64:50
+                    Name state  @64:38-64:43
+                    Literal bool true  @64:46-64:50
+            else:
+              ExprStmt  @64:59-64:73
+                Assign  @64:59-64:72
+                  Name state  @64:59-64:64
+                  Literal bool false  @64:67-64:72
+          Local int sum  @66:13-66:25
+            Literal integer 0  @66:23-66:24
+          For  @67:13-71:14
+            init:
+              Local int i  @67:18-67:27
+                Literal integer 0  @67:26-67:27
+            cond:
+              Binary Less  @67:29-67:34
+                Name i  @67:29-67:30
+                Literal integer 8  @67:33-67:34
+            iter:
+              Assign  @67:36-67:45
+                Name i  @67:36-67:37
+                Binary Add  @67:40-67:45
+                  Name i  @67:40-67:41
+                  Literal integer 1  @67:44-67:45
+            body:
+              Block  @68:13-71:14
+                If  @69:17-69:46
+                  cond:
+                    Binary Less  @69:21-69:35
+                      Index  @69:21-69:31
+                        Name samples  @69:21-69:28
+                        Name i  @69:29-69:30
+                      Literal integer 0  @69:34-69:35
+                  then:
+                    Continue  @69:37-69:46
+                ExprStmt  @70:17-70:62
+                  Assign  @70:17-70:61
+                    Name sum  @70:17-70:20
+                    Binary Subtract  @70:23-70:61
+                      Binary Add  @70:23-70:43
+                        Name sum  @70:23-70:26
+                        Binary Multiply  @70:29-70:43
+                          Index  @70:29-70:39
+                            Name samples  @70:29-70:36
+                            Name i  @70:37-70:38
+                          Literal integer 2  @70:42-70:43
+                      Binary Remainder  @70:47-70:61
+                        Binary Divide  @70:47-70:56
+                          Name level  @70:47-70:52
+                          Literal integer 4  @70:55-70:56
+                        Literal integer 3  @70:60-70:61
+          For  @73:13-73:28
+            body:
+              Break  @73:22-73:28
+          For  @74:13-74:84
+            init:
+              Assign  @74:18-74:25
+                Name sum  @74:18-74:21
+                Literal integer 0  @74:24-74:25
+              Assign  @74:27-74:36
+                Name level  @74:27-74:32
+                Literal integer 1  @74:35-74:36
+            iter:
+              Assign  @74:40-74:53
+                Name sum  @74:40-74:43
+                Binary Add  @74:46-74:53
+                  Name sum  @74:46-74:49
+                  Literal integer 1  @74:52-74:53
+              Assign  @74:55-74:72
+                Name level  @74:55-74:60
+                Binary Multiply  @74:63-74:72
+                  Name level  @74:63-74:68
+                  Literal integer 2  @74:71-74:72
+            body:
+              Block  @74:74-74:84
+                Break  @74:76-74:82
+          While  @76:13-79:14
+            cond:
+              Binary LogicalAnd  @76:20-76:58
+                Binary Greater  @76:20-76:29
+                  Name level  @76:20-76:25
+                  Literal integer 0  @76:28-76:29
+                Binary LogicalOr  @76:34-76:58
+                  Binary GreaterOrEqual  @76:34-76:43
+                    Name sum  @76:34-76:37
+                    Literal integer 10  @76:41-76:43
+                  Binary LessOrEqual  @76:47-76:58
+                    Name level  @76:47-76:52
+                    Unary Minus  @76:56-76:58
+                      Literal integer 5  @76:57-76:58
+            body:
+              Block  @77:13-79:14
+                ExprStmt  @78:17-78:35
+                  Assign  @78:17-78:34
+                    Name level  @78:17-78:22
+                    Binary Subtract  @78:25-78:34
+                      Name level  @78:25-78:30
+                      Literal integer 1  @78:33-78:34
+          Foreach int s  @81:13-81:54
+            in:
+              Name samples  @81:31-81:38
+            body:
+              ExprStmt  @81:40-81:54
+                Assign  @81:40-81:53
+                  Name sum  @81:40-81:43
+                  Binary Add  @81:46-81:53
+                    Name sum  @81:46-81:49
+                    Name s  @81:52-81:53
+          Foreach ref ISwitchable p  @82:13-82:58
+            in:
+              Name peers  @82:43-82:48
+            body:
+              ExprStmt  @82:50-82:58
+                Call (0 args)  @82:50-82:57
+                  Member .Off  @82:50-82:55
+                    Name p  @82:50-82:51
+          Local ref int alias  @84:13-84:37
+            Unary AddressOf  @84:29-84:36
+              Name shared  @84:30-84:36
+          ExprStmt  @85:13-85:28
+            Assign  @85:13-85:27
+              Name alias  @85:13-85:18
+              Unary Plus  @85:21-85:27
+                Name alias  @85:22-85:27
+          ExprStmt  @86:13-86:52
+            Call (4 args)  @86:13-86:51
+              Name Swap  @86:13-86:17
+              Arg ref  @86:18-86:25
+                Name sum  @86:22-86:25
+              Arg ref  @86:27-86:36
+                Name level  @86:31-86:36
+              Arg out  @86:38-86:47
+                Name state  @86:42-86:47
+              Arg  @86:49-86:50
+                Literal integer 1  @86:49-86:50
+          ExprStmt  @87:13-87:38
+            Assign  @87:13-87:37
+              Name relay  @87:13-87:18
+              Binary Equal  @87:21-87:37
+                Binary NotEqual  @87:21-87:29
+                  Name sum  @87:21-87:24
+                  Literal integer 0  @87:28-87:29
+                Literal bool true  @87:33-87:37
+          ExprStmt  @88:13-88:40
+            Assign  @88:13-88:39
+              Name debounce  @88:13-88:21
+              Binary Add  @88:24-88:39
+                Binary Add  @88:24-88:34
+                  Literal time 5000ms (5s)  @88:24-88:26
+                  Literal time 600000ms (10min)  @88:29-88:34
+                Literal time 7200000ms (2h)  @88:37-88:39
+          ExprStmt  @89:13-89:25
+            Assign  @89:13-89:24
+              Name gain  @89:13-89:17
+              Literal real 3.25  @89:20-89:24
+          Block  @90:13-92:14
+            Local bool nested  @91:17-91:49
+              Unary Not  @91:31-91:48
+                Binary Equal  @91:33-91:47
+                  Name state  @91:33-91:38
+                  Literal bool false  @91:42-91:47
+          Return  @93:13-93:20
+    Program House  @97:5-111:6
+      Field Dimmer office  @99:9-106:11
+        Attribute HaLight  @99:10-99:56
+          Arg Name  @99:18-99:35
+            Literal string "Pracovna"  @99:25-99:35
+          Arg Id  @99:37-99:55
+            Literal string "office-main"  @99:42-99:55
+        ObjectInit  @100:25-106:10
+          Member button =  @101:13-101:48
+            Member .TlacitkoHlavni  @101:22-101:48
+              Member .Pracovna  @101:22-101:33
+                Name IO  @101:22-101:24
+          Member relay =  @102:13-102:43
+            Member .ReleSvetlo  @102:21-102:43
+              Member .Pracovna  @102:21-102:32
+                Name IO  @102:21-102:23
+          Member shared =  @103:13-103:33
+            Name sharedLevel  @103:22-103:33
+          Member setpoints =  @104:13-104:45
+            ArrayInit [4]  @104:25-104:45
+              Literal real 1  @104:26-104:29
+              Literal real 2  @104:31-104:34
+              Literal real 3  @104:36-104:39
+              Literal real 4  @104:41-104:44
+          Member peers =  @105:13-105:39
+            ArrayInit [2]  @105:21-105:39
+              Unary AddressOf  @105:22-105:29
+                Name office  @105:23-105:29
+              Unary AddressOf  @105:31-105:37
+                Name other  @105:32-105:37
+      Field int sharedLevel  @108:9-108:25
+      Method  @110:9-110:39
+        Signature void Takt()  @110:9-110:20
+        Block  @110:21-110:39
+          ExprStmt  @110:23-110:37
+            Call (0 args)  @110:23-110:36
+              Member .Takt  @110:23-110:34
+                Name office  @110:23-110:29
+  Global bool emergencyStop  @7:1-7:27
+  Global retain int restartCount  @8:1-8:36
+    Literal integer 0  @8:34-8:35
+  Extern bool ExistingAlarmState  @9:1-9:32
+  Function  @11:1-16:2
+    Attribute IecExport  @11:2-11:11
+    Signature int Max(int a, int b)  @12:1-12:22
+    Block  @13:1-16:2
+      If  @14:5-14:25
+        cond:
+          Binary Greater  @14:9-14:14
+            Name a  @14:9-14:10
+            Name b  @14:13-14:14
+        then:
+          Return  @14:16-14:25
+            Name a  @14:23-14:24
+      Return  @15:5-15:14
+        Name b  @15:12-15:13
+  Function  @18:1-24:2
+    Signature void Swap(ref int a, ref int b, out bool swapped, in int unused)  @18:1-18:65
+    Block  @19:1-24:2
+      Local int t  @20:5-20:15
+        Name a  @20:13-20:14
+      ExprStmt  @21:5-21:11
+        Assign  @21:5-21:10
+          Name a  @21:5-21:6
+          Name b  @21:9-21:10
+      ExprStmt  @22:5-22:11
+        Assign  @22:5-22:10
+          Name b  @22:5-22:6
+          Name t  @22:9-22:10
+      ExprStmt  @23:5-23:20
+        Assign  @23:5-23:19
+          Name swapped  @23:5-23:12
+          Literal bool true  @23:15-23:19

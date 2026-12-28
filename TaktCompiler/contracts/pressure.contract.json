@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.pressure",
+  "attribute": "Pressure",
+  "haDomain": "sensor",
+  "name": "Tlak",
+  "deviceClass": "pressure",
+  "stateClass": "measurement",
+  "properties": {
+    "Value": {
+      "type": "number",
+      "unit": "hPa"
+    }
+  }
+}

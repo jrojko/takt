@@ -1,0 +1,4 @@
+LIBRARY TaktBridge
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

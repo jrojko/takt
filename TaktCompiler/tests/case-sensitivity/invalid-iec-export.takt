@@ -1,0 +1,11 @@
+[IecExport]
+type Motor
+{
+    void Takt() { }
+}
+
+[IecExport]
+type motor
+{
+    void Takt() { }
+}

@@ -1,0 +1,19 @@
+﻿type Toggle
+{
+    bool previous;
+    bool state;
+    uint count;
+    uint cycles;
+
+    bool Takt(bool button)
+    {
+        cycles = cycles + 1;
+        if (button && !previous)
+        {
+            state = !state;
+            count = count + 1;
+        }
+        previous = button;
+        return state;
+    }
+}

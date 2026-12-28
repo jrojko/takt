@@ -1,0 +1,36 @@
+module StBlocks
+root Main entry Main.Takt init Main.<init>
+
+global bool run
+global int limitIn
+global int argIn
+global int total
+global bool hit
+global int scaledPos
+global int scaledNamed
+
+struct Main
+  iec Accum acc
+  iec Accum[2] more
+  int second
+
+init Main.<init>() : void
+  iec-init Accum this.acc
+  iec-init Accum this.more[0:int]
+  iec-init Accum this.more[1:int]
+
+method Main.Takt() : void
+  # 18: acc(run_: run, top: limitIn);          // stepBy is not given: its initial value 1 applies
+  iec Accum this.acc(run_: run, top: limitIn)
+  # 19: total = acc.total;
+  total = this.acc.total
+  # 20: hit = acc.hit;
+  hit = this.acc.hit
+  # 21: more[1](run_: run, stepBy: 5, top: 100);
+  iec Accum this.more[1:int](run_: run, stepBy: 5:int, top: 100:int)
+  # 22: second = more[1].total;
+  this.second = this.more[1:int].total
+  # 23: scaledPos = Scale(argIn, 3);
+  scaledPos = iec Scale(x: argIn, k: 3:int)
+  # 24: scaledNamed = Scale(k: 2, x: argIn);
+  scaledNamed = iec Scale(x: argIn, k: 2:int)

@@ -1,0 +1,109 @@
+// Runtime test (tests/Integration/test_doubles.py): double = IEC LREAL (D-053, experiment X16) - 64-bit IEEE 754, two
+// levels of the operand stack, instructions ADDF SUDF MUDF DIDF CSGD, comparisons EQDF LTDF GTDF, conversions FDF DFF
+// ILDF ULDF IDFL UDFL, and all six comparisons with NaN (D-062: IEEE 754 results on F2 and K).
+
+global double gTenth = 0.1;                 // exact double 0.1 (not the REAL 0.1)
+global double gHuge = -1.5e300;             // beyond the REAL range
+global double gTiny = 1E-300;
+global double gIn;                          // test input
+global int    gI;                           // test input
+global float  gF;                           // test input
+global string gS;                           // test input
+global double gLeft;                        // test input: operands compared with each other, written as bit patterns
+global double gRight;                       // test input
+
+[Public]
+global double published = 2.5e-3;
+
+[HaSensor(Name = "Energie", Id = "energy", Unit = "kWh", DeviceClass = "energy", StateClass = "total_increasing")]
+global double energy;
+
+struct Sample
+{
+    double value = 1.25;
+    double[2] pair = [0.5, -0.25];
+}
+
+program Main
+{
+    double sum;                             // 0.1 + 0.2 at run time = 0.30000000000000004
+    double third = 1.0 / 3.0;               // folded in double
+    double neg;                             // -gIn
+    double mixed;                           // gI (int) + gF (float) + 0.5, widened to double
+    double product;                         // gHuge * 2 * gTiny: through 3e300, beyond the REAL range
+    double diff;
+    bool   less;
+    bool   equal;
+    bool   greaterOrEqual;
+    float  narrowed;                        // (float)gIn
+    int    truncPos;                        // (int)gIn for gIn = 1.7
+    int    truncNeg;                        // (int)(-gIn)
+    uint   asUint;                          // (uint)(gIn * 1000)
+    short  asShort;                         // (short)(gIn * 100000)
+    double fromUint;                        // (double)(4000000000u)
+    string text;                            // (string)gIn
+    double parsed;                          // (double)gS
+    double[4] arr = [1.0, 2.0, 3.0, 4.0];
+    double total;                           // foreach over arr
+    double picked;                          // arr[gI % 4]
+    Sample sample;
+    double viaStruct;
+    double fromFunction;
+    double viaRef = 10.0;
+    double localResult;
+    bool   cmpEq;                           // gLeft == gRight; variables, so nothing is folded
+    bool   cmpNe;
+    bool   cmpLt;
+    bool   cmpGt;
+    bool   cmpLe;
+    bool   cmpGe;
+
+    void Takt()
+    {
+        sum = gTenth + 0.2;
+        neg = -gIn;
+        double wide = gI;                   // int widens to double
+        mixed = wide + gF + 0.5;            // float widens to double
+        product = gHuge * 2.0 * gTiny;
+        diff = gIn - 0.5;
+        less = gIn < gTenth;
+        equal = sum == 0.30000000000000004;
+        greaterOrEqual = gIn >= 1.7;
+        cmpEq = gLeft == gRight;
+        cmpNe = gLeft != gRight;
+        cmpLt = gLeft < gRight;
+        cmpGt = gLeft > gRight;
+        cmpLe = gLeft <= gRight;
+        cmpGe = gLeft >= gRight;
+        narrowed = (float)gIn;
+        truncPos = (int)gIn;
+        truncNeg = (int)(-gIn);
+        asUint = (uint)(gIn * 1000.0);
+        asShort = (short)(gIn * 100000.0);
+        fromUint = (double)4000000000;
+        text = (string)gIn;
+        parsed = (double)gS;
+        total = 0.0;
+        foreach (double x in arr) total = total + x;
+        picked = arr[gI % 4];
+        arr[gI % 4] = gIn * 10.0;
+        sample.pair[1] = -0.25 * gIn;
+        viaStruct = sample.value + sample.pair[0] + sample.pair[1];
+        fromFunction = Half(gIn + 1.0);
+        Scale(ref viaRef, 0.5);
+        localResult = Local(gIn);
+        published = published + 1.0;
+        energy = gIn * 2.0;
+    }
+
+    double Half(double x) { return x / 2.0; }
+
+    void Scale(ref double v, double factor) { v = v * factor; if (v < 1.0) v = 10.0; }
+
+    double Local(double x)
+    {
+        double y = x * x;
+        double[2] tmp = [0.25, 0.75];
+        return y + tmp[1];
+    }
+}

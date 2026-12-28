@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.illuminance",
+  "attribute": "Illuminance",
+  "haDomain": "sensor",
+  "name": "Osvětlenost",
+  "deviceClass": "illuminance",
+  "stateClass": "measurement",
+  "properties": {
+    "Value": {
+      "type": "number",
+      "unit": "lx"
+    }
+  }
+}

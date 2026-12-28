@@ -1,0 +1,10 @@
+(*` {CSY}Testovací knihovna{ENU}Library : ToStringLib{} 1.3 *)
+(* Test data of Takt.Tests, written for this repository: only the interfaces the tests bind to, no implementation.
+   The names and signatures follow IEC 61131-3 and the public interface of the library with the same name. *)
+
+__DECL FUNCTION DINT_TO_STRINGF : string
+  VAR_INPUT
+    in               : dint;
+    format           : string [80];
+  END_VAR
+END_FUNCTION

@@ -1,0 +1,111 @@
+// Runtime test (tests/Integration/test_strings.py): string[N] (D-050, experiment X14) - IEC STRING[N] of Mosaic: at most
+// N characters (the terminating zero is hidden), CP1250. Inputs come from globals so that nothing is folded at compile time.
+
+global int        nIn;                     // test input
+global float      fIn;                     // test input
+global string[20] gName = "Foxtrot";       // global with an initial value
+global string     sIn;                     // string = string[80]; test input written by the test
+
+struct Msg
+{
+    string[16] text = "init";              // string field with a default
+    int code;
+}
+
+program Main
+{
+    string[10] small;
+    string[40] greeting;
+    string[5]  cut;                        // assignment truncates to 5 characters
+    string     numText;
+    string     realText;
+    int        len;
+    int        pos;
+    int        notFound;
+    int        parsed;
+    bool       eq;
+    bool       ne;
+    bool       lt;
+    bool       ge;
+    string[20] left;
+    string[20] right;
+    string[20] mid;
+    string[20] ins;
+    string[20] del;
+    string[20] rep;
+    string[20] self;                       // s = s.Left(…) reads its own target
+    Msg        msg;
+    Msg        msgCopy;
+    string[20] viaOut;
+    string[20] viaValue;
+    string     upper;                      // ConvertLib STRING_TO_UPPER (VAR_IN_OUT string[80])
+    int        upperLen;
+    int        exParsed;                   // ConvertLib STRING_TO_INT_EX (input string[80])
+    string     formatted;                  // ToStringLib DINT_TO_STRINGF (function result string)
+    string[3]  local3;
+    bool       czech;
+    string[20] czText;                     // CP1250 bytes
+
+    void Takt()
+    {
+        small = "Ahoj";
+        greeting = small + ", " + gName + "!";         // concatenation, global
+        cut = greeting;                                // truncated
+        len = greeting.Length;
+        pos = greeting.IndexOf("Fox");
+        notFound = greeting.IndexOf("xyz");
+        numText = (string)nIn;                         // INT_TO_STRING
+        realText = (string)fIn;
+        parsed = (int)sIn;                             // STRING_TO_DINT of a string written by the test
+
+        eq = small == "Ahoj";
+        ne = small != gName;
+        lt = "Abc" < small;
+        ge = gName >= "Foxtrot";
+
+        left = greeting.Left(4);
+        right = greeting.Right(8);
+        mid = greeting.Substring(6, 3);                     // 3 bytes from index 6
+        ins = small.Insert(2, "XY");                  // before byte at index 2
+        del = greeting.Remove(0, 2);                  // 2 bytes from index 0
+        rep = small.Replace(1, 2, "**");              // 2 bytes from index 1
+        self = "abcdef";
+        self = self.Left(3) + "-" + self;      // the old value is read before the target is built
+
+        msg.code = nIn;
+        msg.text = msg.text + "/" + numText;
+        msgCopy = msg;                                 // struct with a string field copied as a block
+
+        Greet(gName, out viaOut);
+        viaValue = Echo(greeting);
+        // Explicit interop coverage; these calls are not Takt built-ins.
+        upper = greeting;
+        upperLen = STRING_TO_UPPER(ref upper);
+        exParsed = STRING_TO_INT_EX("  321");
+        formatted = DINT_TO_STRINGF(nIn, "%d");
+
+        local3 = Local();
+        czech = "Žluťoučký kůň" == "Žluťoučký kůň";
+        czText = "Žluťoučký kůň";
+    }
+
+    void Greet(string[10] who, out string[20] result)  // value parameter truncated to 10, out parameter
+    {
+        result = "Hi " + who;
+    }
+
+    int echoes;
+    string[20] Echo(string[20] text)
+    {
+        echoes = echoes + 1;
+        return text;
+    }
+
+    string[3] Local()
+    {
+        string[8] t;                                   // a local string starts empty
+        int before = t.Length;
+        t = "xyz";
+        return (string)before + t.Left(2);
+    }
+}

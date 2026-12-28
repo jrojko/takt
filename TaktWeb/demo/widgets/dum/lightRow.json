@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../runtime/schema.json#/$defs/widget",
+  "title": "Řádek světla",
+  "representation": "row",
+  "inputs": {
+    "device": {
+      "type": "component",
+      "profile": "light"
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "body": {
+    "type": "row",
+    "layout": "device-row",
+    "children": [
+      {
+        "type": "text",
+        "text": {
+          "ref": "input",
+          "key": "name"
+        },
+        "style": "strong"
+      },
+      {
+        "type": "indicator",
+        "value": {
+          "ref": "property",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "on"
+        },
+        "on": "Zapnuto",
+        "off": "Vypnuto"
+      },
+      {
+        "type": "field",
+        "label": "Ovládání světla",
+        "kind": "boolean",
+        "value": {
+          "ref": "property",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "on"
+        },
+        "action": {
+          "kind": "write",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "on",
+          "value": {
+            "ref": "event"
+          }
+        }
+      }
+    ]
+  }
+}

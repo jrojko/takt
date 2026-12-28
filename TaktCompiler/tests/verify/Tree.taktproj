@@ -1,0 +1,5 @@
+{
+  "name": "Tree",
+  "target": "F2",
+  "sources": ["Tree.takt"]
+}

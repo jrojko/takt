@@ -1,0 +1,61 @@
+﻿// Testovací projekt Web Designeru: katalog s referenčním počtem zařízení domu.
+// Sestavení: takt build DumDesigner.taktproj (vytvoří out/DumDesigner.export.json).
+
+[Device("light")]
+type Light
+{
+    bool isOn;
+
+    [Control("on")]
+    bool On { get => isOn; set => isOn = value; }
+}
+
+[Device("light")]
+type DimLight
+{
+    bool isOn;
+    byte level = 100;
+
+    [Control("on")]
+    bool On { get => isOn; set => isOn = value; }
+
+    [Control("brightness", Min = 1, Max = 100, Unit = "%")]
+    byte Brightness { get => level; set => level = value; }
+}
+
+[Device("cover")]
+type Blind
+{
+    short pos;
+    short tiltPos;
+
+    [Status("position", Min = 0, Max = 100, Unit = "%")]
+    short Position { get => pos; }
+
+    [Control("tilt", Min = 0, Max = 100, Unit = "%")]
+    short Tilt { get => tiltPos; set => tiltPos = value; }
+
+    [Command("open")]
+    void Open() { pos = 100; }
+
+    [Command("close")]
+    void Close() { pos = 0; }
+
+    [Command("stop")]
+    void Stop() { }
+
+    [Command("set_position")]
+    void SetPosition(short position, short tilt) { pos = position; tiltPos = tilt; }
+}
+
+program Dum
+{
+    [Web] Light[60] svetla;
+    [Web] Blind[30] zaluzie;
+    [Web(Name = "Obývák stmívání", Id = "obyvak")] DimLight obyvak;
+    [Web(Name = "Terasa stmívání", Id = "terasa")] DimLight terasa;
+
+    void Takt()
+    {
+    }
+}

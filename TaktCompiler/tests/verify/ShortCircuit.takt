@@ -1,0 +1,40 @@
+// Short-circuit evaluation (tests/Integration/test_shortcircuit.py, D-035): the right side of && / || runs only when
+// the left side does not decide the result - calls, range-checked elements and divisions included.
+
+global bool a;                          // test inputs (written over EPSNET)
+global bool b;
+global int i;
+global int divisor;
+
+program Sc
+{
+    int cycles;
+    int calls;                          // Count() calls in the last cycle
+    int callsG;                         // G() calls in the last cycle
+    bool rAnd;
+    bool rOr;
+    bool rNested;
+    bool rIf;
+    bool rIdx;
+    bool rDiv;
+    int loops;
+    int[4] v = [1, 2, 3, 4];
+
+    bool Count(bool value) { calls = calls + 1; return value; }
+    bool G(bool value) { callsG = callsG + 1; return value; }
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        calls = 0;
+        callsG = 0;
+        rAnd = a && Count(b);
+        rOr = a || Count(b);
+        rNested = a && (Count(b) || G(true));
+        if (a && Count(true)) rIf = true; else rIf = false;
+        loops = 0;
+        while (loops < 3 && Count(true)) loops = loops + 1;
+        rIdx = i >= 0 && i < 4 && v[i] > 2;   // i = 4 must not reach the range check
+        rDiv = divisor != 0 && 100 / divisor > 10;
+    }
+}

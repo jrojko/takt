@@ -1,0 +1,49 @@
+@page {
+  size: A4;
+  margin: 18mm 18mm 18mm;
+  @top-left { content: 'TAKT  /  TECHNICAL HANDBOOK'; color: #42635c; font: 8pt system-ui; }
+  @bottom-right { content: counter(page) ' / ' counter(pages); color: #42635c; font: 9pt system-ui; }
+}
+@page czech {
+  @top-left { content: 'TAKT  /  TECHNICKÁ PŘÍRUČKA'; color: #42635c; font: 8pt system-ui; }
+}
+@media print {
+  html[lang='cs'] body { page: czech; }
+  html, body { background: white !important; color: #172620 !important; font: 10.5pt/1.53 system-ui, sans-serif; }
+  .header, .sidebar, .sidebar-pane, .right-sidebar-container, .pagination-links, footer, .mobile-preferences,
+  starlight-menu-button, mobile-starlight-toc, .sl-anchor-link, .copy, .takt-actions, .print-controls, .skip-link {
+    display:none !important;
+  }
+  .main-frame, .main-pane, .content-panel, .sl-container {
+    width:auto !important; max-width:none !important; margin:0 !important; padding:0 !important; border:0 !important;
+  }
+  .page { display:block !important; }
+  main { padding:0 !important; }
+  h1, h2, h3 { color:#122e28 !important; break-after:avoid; }
+  h1 { font-size:24pt !important; margin: 0 0 5mm; }
+  h2 { font-size:15pt !important; }
+  a { color:#174e42 !important; }
+  p, li { orphans: 3; widows: 3; }
+  figure, img, pre, blockquote, tr, .starlight-aside { break-inside:avoid; }
+  table { display:table !important; width:100%; font-size:9.5pt; border-collapse:collapse; }
+  /* Break a word in a cell only when it does not fit on a line of its own. */
+  th, td, th code, td code { overflow-wrap:break-word !important; }
+  thead { display:table-header-group; }
+  th, td { border:1px solid #bacac5 !important; padding:.4em .6em !important; }
+  .expressive-code, .expressive-code .frame, pre {
+    background:#f0f6f3 !important; color:#182f28 !important; box-shadow:none !important;
+  }
+  .expressive-code pre, .expressive-code pre code, .expressive-code .ec-line, pre, pre code {
+    overflow:visible !important; white-space: pre-wrap !important; font-size:8.5pt !important;
+  }
+  .expressive-code .ec-line span { color:#162c25 !important; }
+  img { max-width:100%; }
+  .book-kicker { break-after:avoid; }
+  .book-chapter + .book-chapter { padding-top:2mm; border-top: 1px solid #c9dcd4; }
+  .book .sl-markdown-content .sl-heading-wrapper { break-after:avoid; }
+  .book .sl-markdown-content .sl-heading-wrapper.level-h2 { margin-top:1.25rem; }
+  .book .sl-markdown-content { font-size:10.5pt; }
+  .takt-hero { background:#fff !important; color:#172620 !important; border:none; padding:0; }
+  .takt-hero p { color:#172620 !important; }
+  .takt-example { display:none; }
+}

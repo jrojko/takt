@@ -1,0 +1,262 @@
+{
+  "schema_version": 2,
+  "revision": "5510b2c3",
+  "controller_id": "exportfull",
+  "name": "ExportFull",
+  "plc": {
+    "revision": {
+      "symbol": "TaktRevision",
+      "register": "R",
+      "address": 255,
+      "type": "UDINT"
+    }
+  },
+  "segments": [
+    {
+      "name": "fast",
+      "period": 100,
+      "address": 1,
+      "size": 50,
+      "mark_address": 1,
+      "data_address": 9,
+      "data_length": 42
+    },
+    {
+      "name": "slow",
+      "period": 1000,
+      "address": 51,
+      "size": 24,
+      "mark_address": 51,
+      "data_address": 59,
+      "data_length": 16
+    }
+  ],
+  "reads": [
+    {
+      "register": "R",
+      "address": 1,
+      "length": 74,
+      "segments": [
+        "fast",
+        "slow"
+      ]
+    }
+  ],
+  "max_read": 246,
+  "max_frames_per_datagram": 5,
+  "devices": [
+    {
+      "id": "pracovna",
+      "name": "Pracovna",
+      "platform": "light",
+      "device_class": null,
+      "path": "House.pracovna",
+      "profile": "light",
+      "properties": {
+        "on": {
+          "type": "BOOL",
+          "value": "bool",
+          "segment": "fast",
+          "address": 15,
+          "bit": 0,
+          "size": 1,
+          "read": true,
+          "write": true,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "command": 3,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        "brightness": {
+          "type": "USINT",
+          "value": "integer",
+          "segment": "fast",
+          "address": 16,
+          "bit": null,
+          "size": 1,
+          "read": true,
+          "write": true,
+          "unit": null,
+          "min": null,
+          "max": 100,
+          "command": 4,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        }
+      },
+      "commands": {}
+    },
+    {
+      "id": "zaluzie",
+      "name": "Žaluzie",
+      "platform": "cover",
+      "device_class": null,
+      "path": "House.zaluzie",
+      "profile": "cover",
+      "properties": {
+        "position": {
+          "type": "INT",
+          "value": "integer",
+          "segment": "slow",
+          "address": 69,
+          "bit": null,
+          "size": 2,
+          "read": true,
+          "write": false,
+          "unit": null,
+          "min": 0,
+          "max": 1000,
+          "command": null,
+          "parameters": null
+        },
+        "tilt": {
+          "type": "DINT",
+          "value": "integer",
+          "segment": "slow",
+          "address": 71,
+          "bit": null,
+          "size": 4,
+          "read": true,
+          "write": false,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "command": null,
+          "parameters": null
+        }
+      },
+      "commands": {
+        "open": {
+          "command": 10,
+          "parameters": []
+        },
+        "close": {
+          "command": 11,
+          "parameters": []
+        },
+        "stop": {
+          "command": 12,
+          "parameters": []
+        },
+        "set_position": {
+          "command": 13,
+          "parameters": [
+            {
+              "name": "position",
+              "type": "INT",
+              "value": "integer",
+              "min": 0,
+              "max": 1000
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mailbox": {
+    "register": "R",
+    "address": 75,
+    "size": 60,
+    "arguments": 1,
+    "members": {
+      "ack": {
+        "address": 75,
+        "type": "UINT"
+      },
+      "result": {
+        "address": 77,
+        "type": "UINT"
+      },
+      "boot": {
+        "address": 79,
+        "type": "UDINT"
+      },
+      "ticket": {
+        "address": 83,
+        "type": "UDINT"
+      },
+      "owner": {
+        "address": 87,
+        "type": "UDINT"
+      },
+      "since": {
+        "address": 91,
+        "type": "UDINT"
+      },
+      "ackTicket": {
+        "address": 95,
+        "type": "UDINT"
+      },
+      "ackToken": {
+        "address": 99,
+        "type": "UDINT"
+      },
+      "claim": {
+        "address": 103,
+        "type": "UDINT"
+      },
+      "epoch": {
+        "address": 107,
+        "type": "UDINT"
+      },
+      "grant": {
+        "address": 111,
+        "type": "UDINT"
+      },
+      "token": {
+        "address": 115,
+        "type": "UDINT"
+      },
+      "rev": {
+        "address": 119,
+        "type": "UDINT"
+      },
+      "cmd": {
+        "address": 123,
+        "type": "UINT"
+      },
+      "arg1": {
+        "address": 125,
+        "type": "LREAL"
+      },
+      "seq": {
+        "address": 133,
+        "type": "UINT"
+      }
+    },
+    "protocol": 2
+  },
+  "results": {
+    "none": 0,
+    "ok": 1,
+    "revision": 2,
+    "unknown": 3,
+    "argument": 4,
+    "range": 5,
+    "value": 6
+  },
+  "entities": [
+    {
+      "id": "s307",
+      "name": "S307",
+      "platform": "binary_sensor",
+      "symbol": "S307"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.battery_level",
+  "attribute": "BatteryLevel",
+  "haDomain": "sensor",
+  "name": "Stav baterie",
+  "deviceClass": "battery",
+  "stateClass": "measurement",
+  "properties": {
+    "Value": {
+      "type": "number",
+      "unit": "%"
+    }
+  }
+}

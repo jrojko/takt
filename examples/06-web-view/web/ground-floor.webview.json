@@ -1,0 +1,55 @@
+{
+  // Description of a web page (D-041). The compiler reads name, command, groups and the symbols; it only copies "ui" to web_ground_floor.web.json.
+  "name": "web_ground_floor",             // name of the published structure and of the file: web_ground_floor.lights, …, web_ground_floor.web.json
+  "command": "web_cmd",              // command channel (UINT, PUBLIC); the program clears it when done
+  "ui": { "title": "Ground floor" },
+  "groups": [
+    {
+      // lights: the state goes to a bit field, commands on/off = commandBase + n*16 + 1 / + 2 (n from 1)
+      "name": "lights",
+      "kind": "lights",
+      "commandBase": 4096,
+      "items": [
+        { "symbol": "GroundFloor.hall", "ui": { "room": "hall" } },
+        { "symbol": "GroundFloor.kitchen", "ui": { "room": "kitchen" } },
+        { "symbol": "GroundFloor.porch", "ui": { "room": "porch" } }
+      ]
+    },
+    {
+      // bit states: bit n = the n-th item; more than 32 items -> further fields windows2, windows3, …
+      "name": "windows",
+      "kind": "bits",
+      "items": [
+        { "symbol": "GroundFloor.windows[0]", "ui": { "x": 40, "y": 120 } },
+        { "symbol": "GroundFloor.windows[1]", "ui": { "x": 80, "y": 120 } },
+        { "symbol": "GroundFloor.windows[2]", "ui": { "x": 120, "y": 120 } },
+        { "symbol": "GroundFloor.windows[3]", "ui": { "x": 40, "y": 220 } },
+        { "symbol": "GroundFloor.windows[4]", "ui": { "x": 80, "y": 220 } },
+        { "symbol": "GroundFloor.windows[5]", "ui": { "x": 120, "y": 220 } }
+      ]
+    },
+    {
+      "name": "alarm",
+      "kind": "bits",
+      "items": [ { "symbol": "alarm" } ]
+    },
+    {
+      // blind commands: codes commandBase + n*16 + 0..15; the member cmd receives code - (commandBase + n*16)
+      // "state" = a state field of the item itself (the value of a symbol); "field" names it (otherwise blinds<n>)
+      "name": "blinds",
+      "kind": "commands",
+      "commandBase": 0,
+      "commandMember": "cmd",
+      "items": [
+        { "symbol": "GroundFloor.z101", "state": "GroundFloor.z101.position", "field": "z101" },
+        { "symbol": "GroundFloor.z102", "state": "GroundFloor.z102.position", "field": "z102" }
+      ]
+    },
+    {
+      // one value without a change
+      "name": "cycles",
+      "kind": "field",
+      "symbol": "GroundFloor.cycles"
+    }
+  ]
+}

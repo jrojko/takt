@@ -1,0 +1,30 @@
+// N8, variant of tests/verify/Retain.takt for Run-Retention.ps1: some retained variables are gone, some are no longer retained
+// What a warm upload of this program does with the retained values is not known beforehand; the run only records it.
+struct Sample
+{
+    int count;
+    bool flag;
+    time elapsed;
+}
+
+// keepInt, keepArray and keepSample are removed
+global bool keepFlag;                   // 'retain' removed
+global float keepFloat;                 // 'retain' removed
+global string[16] keepText;             // 'retain' removed
+global retain time keepTime;            // unchanged
+global retain bool[10] keepBits;        // unchanged
+global retain Sample[2] keepSamples;    // unchanged
+
+global int plainInt;            // control: an ordinary global
+global int retainVariant;       // proves that this program runs
+
+program Main
+{
+    int cycles;
+
+    void Takt()
+    {
+        retainVariant = 4;
+        cycles = cycles + 1;
+    }
+}

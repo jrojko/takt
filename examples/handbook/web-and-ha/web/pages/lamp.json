@@ -1,0 +1,30 @@
+{
+  "id": "lamp",
+  "title": "Kitchen lamp",
+  "description": "A switch for the test lamp",
+  "header": "full",
+  "body": {
+    "type": "column",
+    "children": [
+      {
+        "type": "field",
+        "kind": "boolean",
+        "label": "Kitchen lamp",
+        "showLabel": true,
+        "value": {
+          "ref": "property",
+          "device": "contract:lamp:",
+          "property": "Value"
+        },
+        "action": {
+          "kind": "write",
+          "device": "contract:lamp:",
+          "property": "Value",
+          "value": {
+            "ref": "event"
+          }
+        }
+      }
+    ]
+  }
+}

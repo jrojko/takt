@@ -1,0 +1,42 @@
+module Toggle
+root Main entry Main.Takt init Main.<init>
+
+global bool button
+global bool lamp
+global int presses
+
+struct Toggle
+  ref bool input
+  ref bool output
+  bool state
+  bool previous
+  int count
+
+struct Main
+  Toggle toggle
+  int cycles
+
+method Toggle.Takt() : void
+  # 19: if (input && !previous)
+  ifnot (and.bool *this.input (not this.previous)) goto L0
+  # 21: state = !state;
+  this.state = (not this.state)
+  # 22: count = count + 1;
+  this.count = (add.int this.count 1:int)
+ L0:
+  # 24: previous = input;
+  this.previous = *this.input
+  # 25: output = state;
+  *this.output = this.state
+
+init Main.<init>() : void
+  this.toggle.input = &button
+  this.toggle.output = &lamp
+
+method Main.Takt() : void
+  # 40: cycles = cycles + 1;
+  this.cycles = (add.int this.cycles 1:int)
+  # 41: toggle.Takt();
+  call Toggle.Takt(this.toggle)
+  # 42: presses = toggle.count;
+  presses = this.toggle.count

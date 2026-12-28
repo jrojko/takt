@@ -1,0 +1,43 @@
+{
+  "id": "limit",
+  "title": "Live Takt demo • CP-1001",
+  "header": "full",
+  "body": {
+    "type": "column",
+    "children": [
+      {
+        "type": "field",
+        "kind": "number",
+        "label": "Test limit",
+        "showLabel": true,
+        "min": 5,
+        "max": 100,
+        "step": 5,
+        "value": {
+          "ref": "property",
+          "device": "contract:limit:",
+          "property": "Value"
+        },
+        "action": {
+          "kind": "write",
+          "device": "contract:limit:",
+          "property": "Value",
+          "value": {
+            "ref": "event"
+          }
+        }
+      },
+      {
+        "type": "button",
+        "label": "Set the limit to 25",
+        "action": {
+          "kind": "write",
+          "device": "contract:limit:",
+          "property": "Value",
+          "value": 25
+        }
+      }
+    ]
+  },
+  "description": "Change the test limit in steps of five. You will also see the new value in Home Assistant in the ContractDemo entry."
+}

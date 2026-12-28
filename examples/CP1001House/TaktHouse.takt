@@ -1,0 +1,173 @@
+﻿interface ILamp { float Watts(); }
+
+[Device, Light]
+type RelayLamp : ILamp
+{
+    [Bind("IsOn")]
+    bool IsOn;
+    float Watts() { return IsOn ? 9.0 : 0.0; }
+}
+
+[Cover(DeviceClass = "blind")]
+type Blind
+{
+    byte position = 65;
+    byte target = 65;
+    bool locked;
+
+    bool IsClosed => position == 0;
+    byte Position => position;
+    bool IsOpening => position < target;
+    bool IsClosing => position > target;
+
+    void Open() { target = 100; }
+    void Close() { SetPosition(0); }
+    void Stop() { if (!locked) target = position; }
+
+    void SetPosition(byte position)
+    {
+        if (!locked) target = position > 100 ? 100 : position;
+    }
+
+    void Travel(bool wind)
+    {
+        locked = wind;
+        if (locked) target = 100;
+        if (position < target)
+            position = ((int)target - (int)position <= 5) ? target : (byte)((int)position + 5);
+        else if (position > target)
+            position = ((int)position - (int)target <= 5) ? target : (byte)((int)position - 5);
+    }
+}
+
+enum HeatingMode : byte { Off = 0, Heat = 1 }
+
+[Climate]
+type Thermostat
+{
+    HeatingMode mode = HeatingMode.Heat;
+    float measured = 20.0;
+    float target = 21.0;
+    bool heat;
+
+    HeatingMode HvacMode => mode;
+    [Slow]
+    float CurrentTemperature => measured;
+    [Bind("TargetTemperature", Min = 16, Max = 24, Step = 0.5)]
+    float TargetTemperature => target;
+
+    void SetHvacMode(HeatingMode requested) { mode = requested; }
+    void SetTemperature(float temperature)
+    {
+        if (temperature < 16.0) temperature = 16.0;
+        if (temperature > 24.0) temperature = 24.0;
+        target = temperature;
+    }
+
+    void Sample(float outside, float sunlight)
+    {
+        if (mode == HeatingMode.Off) heat = false;
+        else if (measured < target - 0.25) heat = true;
+        else if (measured > target + 0.25) heat = false;
+        // A one-second step represents a faster thermal response for the demo.
+        measured = measured + (outside - measured) * 0.002 + sunlight + (heat ? 0.085 : 0.0);
+    }
+}
+
+[Device, Light(Name = "Ceiling light")]
+type Room : ILamp
+{
+    [Bind("IsOn")]
+    bool IsOn;
+    [Bind("Brightness")]
+    byte Brightness = 160;
+    [Entity(Name = "Blind")]
+    Blind blind;
+    [Entity(Name = "Thermostat")]
+    Thermostat heating;
+    [Sensor(Name = "Heating active")]
+    bool HeatingActive => heating.heat;
+
+    float Watts() { return IsOn ? (float)Brightness * 0.12 : 0.0; }
+
+    void Sample(float outside, float daylight)
+    {
+        heating.Sample(outside, daylight * (float)blind.position / 40000000.0);
+    }
+}
+
+[Device]
+type Weather
+{
+    [Temperature(Name = "Outdoor temperature"), Slow]
+    float outside = 12.0;
+    [Illuminance(Name = "Illuminance"), Slow]
+    float daylight = 3200.0;
+    [WindSpeed(Name = "Wind"), Slow]
+    float wind = 4.0;
+    [Switch(Name = "Simulate strong wind")]
+    bool gust;
+    [Sensor(Name = "Wind protection", DeviceClass = "safety")]
+    bool Protected => gust || wind >= 12.0;
+    int phase;
+
+    void Sample()
+    {
+        phase = (phase + 1) % 120;
+        int day = phase <= 60 ? phase : 120 - phase;
+        outside = 10.0 + (float)day * 0.09;
+        daylight = 900.0 + (float)day * 140.0;
+        wind = gust ? 16.0 : 3.0 + (float)(phase % 13) * 0.25;
+    }
+}
+
+[Device]
+type Meter
+{
+    [Power(Name = "House power"), Slow]
+    float power = 48.0;
+    [Energy(Name = "Consumption since start"), Slow]
+    float energy;
+
+    void Sample(float lights, bool livingHeat, bool bedroomHeat)
+    {
+        power = 48.0 + lights + (livingHeat ? 520.0 : 0.0) + (bedroomHeat ? 360.0 : 0.0);
+        energy = energy + power / 3600000.0;
+    }
+}
+
+program TaktHouse
+{
+    [Expose("living", Name = "Living room", Area = "Living room"), Split]
+    Room living;
+    [Expose("bedroom", Name = "Bedroom", Area = "Bedroom"), Full]
+    Room bedroom;
+    [Expose("hall", Name = "Hall light", Area = "Hall"), Split]
+    RelayLamp hall;
+    [Expose("terrace", Name = "Terrace light", Area = "Terrace"), Split]
+    RelayLamp terrace;
+    [Expose("weather", Name = "Weather", Area = "Terrace"), Split]
+    Weather weather;
+    [Expose("meter", Name = "Electricity meter"), Split]
+    Meter meter;
+
+    [Expose("all-lights", Name = "All lights")]
+    ref ILamp[] allLights = [&living, &bedroom, &hall, &terrace];
+
+    void Takt()
+    {
+        on every(200ms)
+        {
+            living.blind.Travel(weather.Protected);
+            bedroom.blind.Travel(weather.Protected);
+        }
+        on every(1s)
+        {
+            weather.Sample();
+            living.Sample(weather.outside, weather.daylight);
+            bedroom.Sample(weather.outside - 1.0, weather.daylight * 0.55);
+            meter.Sample(living.Watts() + bedroom.Watts() + hall.Watts() + terrace.Watts(),
+                living.heating.heat, bedroom.heating.heat);
+        }
+    }
+}

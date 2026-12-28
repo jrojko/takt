@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blinds and lights – export pilot</title>
+<!--
+  Page of blinds and lights of the Takt export pilot.
+  Data and commands go through the bindings in TKBIND.JS (takt mosaic-verify) like on PILOT.HTM: reading the templates TKD<n>.XML,
+  commands by POST to TKCMD.XML. The placement in the floor plan is in PLAN (BLINDS.JS) by the device ids from TKBIND.JS.
+  ?demo = a preview without a PLC (simulated data, the same bindings).
+-->
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f9fafb; --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb;
+    --accent: #2563eb; --accent-ink: #ffffff; --slat: #4b5563; --slat-light: #9ca3af;
+    --bad: #dc2626; --ok: #16a34a; --warn: #d97706; --sel: #2563eb; --room: #f3f4f6; --garden: #dcfce7;
+    --btn: #f3f4f6; --btn-hover: #e5e7eb; --sky1: #dbeafe; --sky2: #eff6ff; --wall: #374151;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111827; --panel: #1f2937; --ink: #f3f4f6; --muted: #9ca3af; --line: #374151;
+      --accent: #3b82f6; --slat: #cbd5e1; --slat-light: #64748b; --btn: #374151; --btn-hover: #4b5563;
+      --sky1: #1e3a5f; --sky2: #172554; --room: #1f2937; --garden: #14532d; --wall: #9ca3af;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); min-height: 100vh; }
+  #menu { background: #e5e5e5; padding: 12px 0; }
+  #menu a { display: block; padding: 6px 20px; font: bold 22px/1.3 Verdana, Arial, sans-serif;
+            color: #000; text-decoration: none; white-space: nowrap; }
+  #menu a:hover, #menu a.cur { color: #0080ff; }
+  @media (prefers-color-scheme: dark) { #menu { background: #0b1220; } #menu a { color: #e5e7eb; } }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    #menu { display: flex; flex-wrap: wrap; padding: 4px 8px; }
+    #menu a { font-size: 15px; padding: 6px 10px; }
+  }
+  header { display: flex; align-items: center; gap: 12px; padding: 6px 12px;
+           background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 18px; margin: 0; font-weight: 600; }
+  .conn { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .conn a { color: var(--accent); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+  .dot.ok { background: var(--ok); } .dot.err { background: var(--bad); }
+  #banner { display: none; padding: 8px 12px; color: #fff; background: var(--bad); font-size: 14px; }
+  #banner.show { display: block; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 8px; padding: 8px; align-items: start;
+         max-width: 1200px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  #plan { width: 100%; height: auto; display: block; }
+  #plan.stale { opacity: .4; }
+  .room { fill: var(--room); stroke: var(--wall); stroke-width: 3; }
+  .garden { fill: var(--garden); stroke: none; }
+  .rname { font-size: 13px; fill: var(--muted); }
+  .glass { fill: var(--sky1); stroke: var(--wall); stroke-width: 1; }
+  .blind, .light { cursor: pointer; }
+  .blind .hit, .light .hit { fill: transparent; }
+  .blind .slat { fill: var(--slat); }
+  .blind .halo, .light .halo { fill: none; stroke: var(--sel); stroke-width: 2.5; display: none; }
+  .blind.sel .halo, .light.sel .halo { display: inline; }
+  .blind .arrow { fill: var(--accent); display: none; }
+  .blind.up .a-up, .blind.down .a-down { display: inline; animation: blink 1s steps(2) infinite; }
+  .blind .tag { font-size: 11px; fill: var(--muted); }
+  @keyframes blink { 50% { opacity: .2; } }
+  .light .bulb { fill: #ffffff; stroke: #9ca3af; stroke-width: 1.5; }
+  .light .ray { stroke: #eab308; stroke-width: 1.6; stroke-linecap: round; display: none; }
+  .light.on .bulb { fill: #fde047; stroke: #ca8a04; filter: drop-shadow(0 0 4px #facc15); }
+  .light.on .ray { display: inline; }
+  .light.nodata .bulb, .blind.nodata .slat { opacity: .35; }
+  /* panel */
+  #panel .hint { color: var(--muted); font-size: 14px; padding: 18px 4px; text-align: center; }
+  #panel .detail { display: none; gap: 8px; justify-items: center; }
+  #panel.blind-sel .bdetail, #panel.light-sel .ldetail { display: grid; }
+  #panel.blind-sel .hint, #panel.light-sel .hint { display: none; }
+  #panel h2 { margin: 0; font-size: 16px; text-align: center; }
+  .chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--btn); white-space: nowrap; }
+  .chip.move { background: #dbeafe; color: #1e40af; } .chip.on { background: #fef3c7; color: #92400e; }
+  .chip.open { background: #dcfce7; color: #166534; } .chip.off { background: #f3f4f6; color: #374151; }
+  #front { width: 130px; height: 170px; }
+  .muted { color: var(--muted); font-size: 12px; min-height: 16px; text-align: center; }
+  .ctrl { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; width: 100%; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--btn); color: var(--ink);
+           border-radius: 10px; padding: 9px 6px; cursor: pointer; }
+  button:hover { background: var(--btn-hover); }
+  button:active { transform: translateY(1px); }
+  button.big { font-size: 18px; padding: 8px 6px; }
+  button.cur { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button:disabled, input:disabled { opacity: .45; cursor: not-allowed; }
+  .slider { width: 100%; }
+  .slider label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  .slider label b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .msg { font-size: 13px; color: var(--muted); min-height: 18px; margin-top: 8px; text-align: center; }
+  .msg.ok { color: var(--ok); } .msg.bad { color: var(--bad); }
+  footer { color: var(--muted); font-size: 12px; padding: 0 12px 12px; text-align: center; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav id="menu" aria-label="Page menu">
+  <a href="BLINDS.HTM" class="cur">BLINDS</a>
+  <a href="PILOT.HTM">OVERVIEW</a>
+</nav>
+<div>
+<header>
+  <h1>Blinds and lights</h1>
+  <div class="conn"><span class="dot" id="dot"></span><span id="conn">connecting…</span></div>
+</header>
+<div id="banner"></div>
+<main>
+  <section class="card">
+    <svg id="plan" viewBox="0 0 560 420" role="img" aria-label="Plan of the house with blinds and lights"></svg>
+  </section>
+  <aside class="card" id="panel">
+    <div class="hint">Click a blind or a light in the floor plan.</div>
+    <div class="detail bdetail">
+      <h2 id="b-name">–</h2>
+      <span class="chip" id="b-state">–</span>
+      <svg id="front" viewBox="0 0 130 170" aria-label="View of a window with a blind"></svg>
+      <div class="muted" id="b-nums">&nbsp;</div>
+      <div class="ctrl">
+        <button class="big" id="b-up" title="Open (stops it when moving)">&#9650;</button>
+        <button id="b-stop" title="Stop">Stop</button>
+        <button class="big" id="b-down" title="Close (stops it when moving)">&#9660;</button>
+      </div>
+      <div class="slider"><label>Position <b id="b-pos-v">–</b></label><input type="range" id="b-pos" min="0" max="100" step="1"></div>
+      <div class="slider"><label>Slats <b id="b-tilt-v">–</b></label><input type="range" id="b-tilt" min="0" max="100" step="1"></div>
+    </div>
+    <div class="detail ldetail">
+      <h2 id="l-name">–</h2>
+      <span class="chip" id="l-state">–</span>
+      <div class="two">
+        <button id="l-on">Turn on</button>
+        <button id="l-off">Turn off</button>
+      </div>
+      <div class="slider" id="l-dim"><label>Brightness <b id="l-level-v">–</b></label><input type="range" id="l-level" min="1" max="100" step="1"></div>
+    </div>
+    <div class="msg" id="msg"></div>
+  </aside>
+</main>
+<footer>The state comes from the PLC memory (Takt export, page revision <span id="rev">?</span>). The result of a command only means that the PLC accepted it.
+  <a href="PILOT.HTM">Technical overview</a></footer>
+</div>
+</div>
+<script src="TKBIND.JS"></script>
+<script src="TKCMD.JS"></script>
+<script src="BLINDS.JS"></script>
+</body>
+</html>

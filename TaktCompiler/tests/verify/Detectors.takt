@@ -1,0 +1,172 @@
+// Runtime test (tests/Integration/test_detectors.py): prev (R01), rising and falling (R02), changed (R03) and once (R07).
+// Every detector below lives inside Sample(), which runs once per rising edge of Step. One step is therefore exactly one
+// sample of each detector, independent of the cycle time and of how fast the test polls. 'Gate' skips some of them.
+global bool Step;
+global int A;               // small values, -9..9
+global bool B;
+global float X;
+global string[12] Word;
+global bool Gate;
+
+global int Steps;
+global int Trace;           // operands of the traced detectors, one digit each
+
+// R01
+global int PrevA;           global float PrevX;      global string[12] PrevWord;
+global bool PrevB;          global int PrevMode;     global bool Up;
+// R02
+global bool Rose;           global bool Fell;        global int RoseHits;    global int FellHits;
+// R03
+global bool ChangedA;       global bool ChangedB;    global bool ChangedX;
+global bool ChangedWord;    global bool ChangedMode; global int ChangedHits;
+// evaluation: skipped places, one evaluation of the operand, loops, instances
+global int GatedPrev;       global bool GatedRose;   global bool GatedChanged;
+global bool AndRose;        global bool OrRose;
+global int SeenPrev;        global bool SeenChanged; global bool SeenRose;
+global int Loop0;           global int Loop1;        global int Loop2;
+global int Meter0;          global int Meter1;       global bool Moved0;     global bool Moved1;
+// R07
+global int Once;            global int OnceSecond;   global int GatedOnce;   global int LoopOnce;
+global int EarlyEntered;    global int EarlyAfter;   global int Visits0;     global int Visits1;
+global int OnceStep;        global int Passes;
+
+enum Mode : byte { Day, Evening, Night }
+
+type Meter
+{
+    int visits;
+
+    int Last(int value) { return prev(value); }
+    bool Moved(int value) { return changed(value); }
+
+    int Visit()
+    {
+        once { visits = visits + 1; }
+        return visits;
+    }
+}
+
+program Detectors
+{
+    Meter[2] meters;
+
+    int Seen(int digit, int value) { Trace = Trace * 10 + digit; return value; }
+    bool SeenBool(int digit, bool value) { Trace = Trace * 10 + digit; return value; }
+
+    void Previous()
+    {
+        PrevA = prev(A);
+        PrevX = prev(X);
+        PrevWord = prev(Word);
+        PrevB = prev(B);
+        PrevMode = (int)(prev((Mode)((byte)((A + 9) % 3))));
+        Up = A > prev(A);
+    }
+
+    void Edges()
+    {
+        Rose = rising(B);
+        Fell = falling(B);
+        on rising(B) RoseHits = RoseHits + 1;
+        on falling(B) FellHits = FellHits + 1;
+    }
+
+    void Changes()
+    {
+        ChangedA = changed(A);
+        ChangedB = changed(B);
+        ChangedX = changed(X);
+        ChangedWord = changed(Word);
+        ChangedMode = changed((Mode)((byte)((A + 9) % 3)));
+        on changed(A) ChangedHits = ChangedHits + 1;
+    }
+
+    void Places()
+    {
+        GatedPrev = -999;
+        GatedRose = false;
+        GatedChanged = false;
+        if (Gate)
+        {
+            GatedPrev = prev(A);
+            GatedRose = rising(B);
+            GatedChanged = changed(A);
+        }
+
+        AndRose = Gate && rising(B);        // sampled only when Gate is true
+        OrRose = Gate || rising(B);         // sampled only when Gate is false
+
+        Trace = 0;
+        SeenPrev = prev(Seen(1, A));
+        SeenChanged = changed(Seen(2, A));
+        SeenRose = rising(SeenBool(3, B));
+
+        for (int i = 0; i < 3; i = i + 1)
+        {
+            int before = prev(A * 10 + i);  // one place: every pass sees the sample of the previous pass
+            if (i == 0) Loop0 = before;
+            else if (i == 1) Loop1 = before;
+            else Loop2 = before;
+        }
+
+        Meter0 = meters[0].Last(A);
+        Moved0 = meters[0].Moved(A);
+        if (Gate)
+        {
+            Meter1 = meters[1].Last(A * 2);
+            Moved1 = meters[1].Moved(A * 2);
+        }
+    }
+
+    void Early()
+    {
+        once
+        {
+            EarlyEntered = EarlyEntered + 1;
+            if (EarlyEntered > 0) return;   // the flag is already set
+        }
+
+        EarlyAfter = EarlyAfter + 1;
+    }
+
+    void Single()
+    {
+        once
+        {
+            Once = Once + 1;
+            OnceStep = Steps + 1;
+        }
+
+        once { OnceSecond = OnceSecond + 1; }
+
+        if (Gate)
+        {
+            once { GatedOnce = 100 + A; }
+        }
+
+        for (int i = 0; i < 3; i = i + 1)
+        {
+            once { LoopOnce = LoopOnce * 10 + i + 1; }
+            Passes = Passes + 1;
+        }
+
+        Early();
+        Visits0 = meters[0].Visit();
+        if (Gate) Visits1 = meters[1].Visit();
+    }
+
+    void Sample()
+    {
+        Previous();
+        Edges();
+        Changes();
+        Places();
+        Single();
+        Steps = Steps + 1;
+    }
+
+    void Takt()
+    {
+        on rising(Step) Sample();
+    }
+}

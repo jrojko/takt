@@ -1,0 +1,5 @@
+{
+  "name": "Case23",
+  "target": "F2",
+  "sources": ["23-argument-stack-depth.takt"]
+}

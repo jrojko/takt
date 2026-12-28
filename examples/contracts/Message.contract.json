@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "house.message",
+  "attribute": "Message",
+  "name": "Message",
+  "properties": {
+    "Value": { "type": "string" }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "ProbeDoubleNaN",
+  "target": "F2",
+  "sources": ["ProbeDoubleNaN.takt"]
+}

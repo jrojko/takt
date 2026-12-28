@@ -1,0 +1,18 @@
+﻿// In the simulator, global variables stand in for the real I/O.
+global bool button;
+global bool lamp;
+global uint presses;
+global uint DemoCycles;
+
+program Main
+{
+    Toggle toggle;
+    int unusedVariable = 0;
+
+    void Takt()
+    {
+        lamp = toggle.Takt(button);
+        DemoCycles = toggle.cycles;
+        presses = toggle.count;
+    }
+}

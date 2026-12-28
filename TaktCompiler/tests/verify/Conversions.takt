@@ -1,0 +1,95 @@
+// Runtime test (tests/Integration/test_conversions.py): sbyte (D-044), explicit conversions T(x) (D-045)
+// and enums (D-046). Inputs come from globals so that nothing is folded at compile time.
+
+global float fin;             // test input, e.g. 2.7 / -2.7
+global int   iin;             // test input, e.g. 300 / -1
+global sbyte sin = -100;      // SINT global
+
+enum JalCmd : byte { None, Up, Down, Stop, Auto, GoTo = 5, NightOff }
+enum Level { Low = -1, Normal, High = 10 }
+
+type Blind
+{
+    in JalCmd cmd;            // enum in-port (USINT underneath)
+    out byte pos;
+    JalCmd last;
+
+    void Takt()
+    {
+        if (cmd == JalCmd.Up && pos < 100) pos = pos + 10;
+        if (cmd == JalCmd.Down && pos > 0) pos = pos - 10;
+        if (cmd != JalCmd.None) last = cmd;
+    }
+}
+
+program Main
+{
+    JalCmd command = JalCmd.Up;
+    byte position;
+    Blind blind = { cmd = command, pos = position };
+
+    // sbyte
+    sbyte s8;
+    int sWide;                // sbyte -> int keeps the sign (EXTB)
+    float sReal;              // sbyte -> float
+    short sShort;             // sbyte -> short implicitly
+    sbyte[3] sArr = [-1, -2, 127];
+    int sArrSum;
+
+    // explicit conversions
+    int fTrunc;               // (int)fin: toward zero
+    uint fU;                  // (uint)fin
+    short fShort;             // (short)fin
+    byte toByte;              // (byte)iin: low 8 bits
+    sbyte toSByte;            // (sbyte)iin
+    ushort toUShort;          // (ushort)iin
+    short toShort;            // (short)iin
+    uint toUInt;              // (uint)iin
+    float iReal;              // (float)iin
+    float uReal;              // (float)uint
+    time tFromInt;            // (time)iin = ms
+    int msFromTime;           // (int)time
+    int constConv;            // folded constants
+
+    // enums
+    Level level;              // default 0 = Normal
+    int levelRaw;
+    int cmdRaw;
+    JalCmd fromInt;
+    bool isHigh;
+    bool ordered;
+    int blindLast;
+
+    void Takt()
+    {
+        blind.Takt();
+        blindLast = (int)blind.last;
+
+        s8 = sin;
+        sWide = s8;
+        sReal = s8;
+        sShort = s8;
+        sArrSum = 0;
+        foreach (sbyte v in sArr) sArrSum = sArrSum + v;
+
+        fTrunc = (int)fin;
+        fU = (uint)(fin * fin);
+        fShort = (short)(fin * 10000.0);
+        toByte = (byte)iin;
+        toSByte = (sbyte)iin;
+        toUShort = (ushort)iin;
+        toShort = (short)(iin * 1000);
+        toUInt = (uint)iin;
+        iReal = (float)iin / 2.0;
+        uReal = (float)toUInt;
+        tFromInt = (time)iin;
+        msFromTime = (int)(tFromInt + 1s);
+        constConv = (int)2.9 + (int)-2.9 * 10 + (int)((byte)255) * 100;
+
+        levelRaw = (int)level;
+        cmdRaw = (int)command * 100 + (int)JalCmd.NightOff;
+        fromInt = (JalCmd)(iin % 7);
+        isHigh = (Level)iin == Level.High;
+        ordered = Level.Low < Level.High && fromInt >= JalCmd.None;
+    }
+}

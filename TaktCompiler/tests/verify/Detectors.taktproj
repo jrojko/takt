@@ -1,0 +1,6 @@
+{
+  "name": "Detectors",
+  "target": "F2",
+  "sources": ["Detectors.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

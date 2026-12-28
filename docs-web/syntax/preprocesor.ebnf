@@ -1,0 +1,7 @@
+(* Source: Takt.Syntax/Parsing/Preprocessor.cs. Direktiva occupies one source line. *)
+preprocessorBlock = "#if", preprocessorCondition, branchLines, { "#elif", preprocessorCondition, branchLines }, [ "#else", branchLines ], "#endif" ;
+preprocessorCondition = ppOr ;
+ppOr = ppAnd, { "||", ppAnd } ;
+ppAnd = ppEquality, { "&&", ppEquality } ;
+ppEquality = ppOperand, { ( "==" | "!=" ), ppOperand } ;
+ppOperand = "!", ppOperand | "(", preprocessorCondition, ")" | "true" | "false" | Identifier ;

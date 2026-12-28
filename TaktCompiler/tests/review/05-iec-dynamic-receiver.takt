@@ -1,0 +1,7 @@
+program Audit
+{
+    TON[2] timers;
+    int calls;
+    int Pick() { calls = calls + 1; return 1; }
+    void Takt() { timers[Pick()](IN: true, PT: 500ms); }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "first-cycle",
+  "title": "First cycle",
+  "language": "en",
+  "defaultPage": "lamp",
+  "frame": {
+    "brand": "First cycle",
+    "caption": "Test PLC",
+    "providerBadge": "Preview"
+  },
+  "pages": [
+    "pages/lamp.json"
+  ],
+  "navigation": [
+    {
+      "page": "lamp",
+      "label": "Lamp",
+      "icon": "light"
+    }
+  ],
+  "libraries": [],
+  "assets": {},
+  "theme": {
+    "accent": "#196759",
+    "canvas": "#eff5f1"
+  },
+  "state": {}
+}

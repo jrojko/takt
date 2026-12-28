@@ -1,0 +1,64 @@
+// Instance arrays (tests/Integration/test_instancearrays.py, D-040): members of an element reached with a run-time
+// index (lamps[idx].state, timers[t].Q) and arrays of IEC function block instances (TON[3]).
+
+global int idx;                         // element chosen by the test
+global int cmd;                         // the test increments it: one action per increment
+global bool run;                        // IN of all timers
+
+type Lamp
+{
+    bool state;
+    int presses;
+}
+
+program Ia
+{
+    Lamp[4] lamps;
+    TON[3] timers;
+    int lastCmd;
+    int cycles;
+    bool stateRead;                     // lamps[idx].state, read with the run-time index
+    int pressesRead;
+    int stateMask;                      // the same states read with constant indices
+    int presses0;
+    int presses3;
+    int qCount;                         // timers[t].Q counted with a run-time index
+    int qForeach;                       // ... and with foreach
+    time et1;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        if (cmd != lastCmd)
+        {
+            lastCmd = cmd;
+            lamps[idx].state = !lamps[idx].state;               // bool member: bit address
+            lamps[idx].presses = lamps[idx].presses + 1;        // int member
+        }
+
+        stateRead = lamps[idx].state;
+        pressesRead = lamps[idx].presses;
+        stateMask = 0;
+        if (lamps[0].state) stateMask = stateMask + 1;
+        if (lamps[1].state) stateMask = stateMask + 2;
+        if (lamps[2].state) stateMask = stateMask + 4;
+        if (lamps[3].state) stateMask = stateMask + 8;
+        presses0 = lamps[0].presses;
+        presses3 = lamps[3].presses;
+
+        qCount = 0;
+        for (int t = 0; t < 3; t = t + 1)
+        {
+            timers[t](IN: run, PT: 200ms + 200ms * t);          // FB call on an element with a run-time index
+            if (timers[t].Q) qCount = qCount + 1;
+        }
+
+        qForeach = 0;
+        foreach (TON timer in timers)
+        {
+            if (timer.Q) qForeach = qForeach + 1;
+        }
+
+        et1 = timers[1].ET;
+    }
+}

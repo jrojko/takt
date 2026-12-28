@@ -1,0 +1,12 @@
+{
+  "domain": "takt",
+  "name": "Takt",
+  "version": "0.9.0",
+  "config_flow": true,
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "codeowners": [
+    "@jrojko"
+  ],
+  "requirements": []
+}

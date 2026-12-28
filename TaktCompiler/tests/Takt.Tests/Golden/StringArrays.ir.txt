@@ -1,0 +1,101 @@
+module StringArrays
+root Main entry Main.Takt init Main.<init>
+
+global string[12][3] gDays
+global int idx
+global string[80] gIn
+
+data struct Contact
+  string[16] name
+  string[8][2] phones
+
+struct Main
+  string[20][5] names
+  string[20] picked
+  string[20] constPick
+  int totalLen
+  string[40] joined
+  bool found
+  struct Contact contact
+  string[8] phone2
+  string[4][3] shortOnes
+  string[10] fromLocal
+  int lenOfDay
+  struct Contact[2] contacts
+
+init Main.<init>() : void
+  gDays[0:int] = "Po":string[2]
+  gDays[1:int] = "Ut":string[2]
+  gDays[2:int] = "St":string[2]
+  this.names[0:int] = "Alice":string[5]
+  this.names[1:int] = "Bob":string[3]
+  this.names[2:int] = "":string[1]
+  this.names[3:int] = "Dora":string[4]
+  this.names[4:int] = "Eve":string[3]
+  this.contact.name = "Jana":string[4]
+  this.contact.phones[0:int] = "111":string[3]
+  this.contact.phones[1:int] = "222":string[3]
+  this.contacts[0:int].phones[0:int] = "111":string[3]
+  this.contacts[0:int].phones[1:int] = "222":string[3]
+  this.contacts[1:int].phones[0:int] = "111":string[3]
+  this.contacts[1:int].phones[1:int] = "222":string[3]
+
+method Main.Takt() : void
+  local int __i0
+  local string[40] __s0
+  local ref string[8] __t1
+  # 31: names[2] = "Cyril";
+  this.names[2:int] = "Cyril":string[5]
+  # 32: names[4] = gIn;
+  this.names[4:int] = gIn
+  # 33: picked = names[idx];
+  this.picked = this.names[idx]
+  # 34: constPick = names[3];
+  this.constPick = this.names[3:int]
+  # 35: totalLen = 0;
+  this.totalLen = 0:int
+  # 36: foreach (string[20] n in names) totalLen = totalLen + n.Length;
+  %__i0 = 0:int
+ L0:
+  ifnot (lt.bool %__i0 5:int) goto L2
+  this.totalLen = (add.int this.totalLen len(this.names[%__i0]))
+ L1:
+  %__i0 = (add.int %__i0 1:int)
+  goto L0
+ L2:
+  # 37: joined = names[0] + "," + names[1];
+  %__s0 = concat(this.names[0:int], ",":string[1], this.names[1:int])
+  this.joined = %__s0
+  # 38: found = names[1] == "Bob";
+  this.found = (eq.bool this.names[1:int] "Bob":string[3])
+  # 39: phone2 = contact.phones[1];
+  this.phone2 = this.contact.phones[1:int]
+  # 40: contact.phones[0] = "999";
+  this.contact.phones[0:int] = "999":string[3]
+  # 41: shortOnes[1] = "abcdef";
+  this.shortOnes[1:int] = "abcdef":string[6]
+  # 42: shortOnes[2] = names[idx];
+  this.shortOnes[2:int] = this.names[idx]
+  # 43: fromLocal = Local(idx);
+  %__s0 = call Main.Local(this; idx)
+  this.fromLocal = %__s0
+  # 44: lenOfDay = gDays[2].Length;
+  this.lenOfDay = len(gDays[2:int])
+  # 45: contacts[1].phones[idx % 2] = names[0];
+  %__t1 = &this.contacts[1:int].phones[(rem.int idx 2:int)]
+  ifnot (ne.bool %__t1 &this.names[0:int]) goto L3
+  *%__t1 = this.names[0:int]
+ L3:
+
+method Main.Local(int i, string[10] __result) : string[10]
+  local string[6][3] tmp
+  local string[10] __s0
+  # 50: string[6][3] tmp = ["x", "yy", "zzz"];        // local array of strings: start values on every call
+  %tmp = ["x":string[1], "yy":string[2], "zzz":string[3]]
+  # 51: tmp[1] = tmp[1] + "Y";
+  %__s0 = concat(%tmp[1:int], "Y":string[1])
+  %tmp[1:int] = %__s0
+  # 52: return tmp[i % 3] + tmp[1];
+  %__s0 = concat(%tmp[(rem.int param:i 3:int)], %tmp[1:int])
+  param:__result = %__s0
+  return &param:__result

@@ -1,0 +1,12 @@
+{
+  "name": "FirstCycle",
+  "target": "L",
+  "sources": ["FirstCycle.takt"],
+  "output": "out",
+  "homeAssistant": { "controllerId": "first_cycle", "name": "First cycle" },
+  "web": "web",
+  "export": {
+    "webDirectory": "SendRoot/WWW",
+    "haDirectory": "SendRoot/TAKT"
+  }
+}

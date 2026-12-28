@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Takt Web Designer</title>
+  <link rel="stylesheet" href="designer.css">
+  <script type="module">
+    import "./src/language.js";
+    import { Designer } from "./src/ui/app.js";
+    const schema = await (await fetch("../runtime/schema.json")).json();
+    const designer = new Designer(document.querySelector("#root"), schema);
+    window.designer = designer;
+    designer.mount();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>

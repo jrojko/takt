@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.cover",
+  "attribute": "Cover",
+  "haDomain": "cover",
+  "name": "Žaluzie a rolety",
+  "deviceClass": "blind",
+  "properties": {
+    "IsClosed": {
+      "type": "bool"
+    },
+    "Position": {
+      "type": "integer",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "required": false,
+      "name": "Poloha",
+      "description": "0 = zavřeno, 100 = otevřeno"
+    },
+    "IsOpening": {
+      "type": "bool",
+      "required": false
+    },
+    "IsClosing": {
+      "type": "bool",
+      "required": false
+    },
+    "TiltPosition": {
+      "type": "integer",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "required": false
+    }
+  },
+  "commands": {
+    "Open": {
+      "required": false
+    },
+    "Close": {
+      "required": false
+    },
+    "Stop": {
+      "required": false
+    },
+    "SetPosition": {
+      "required": false,
+      "parameters": [
+        {
+          "name": "position",
+          "type": "integer",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "write": {
+        "property": "Position",
+        "parameter": "position"
+      }
+    },
+    "SetTiltPosition": {
+      "required": false,
+      "parameters": [
+        {
+          "name": "position",
+          "type": "integer",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "write": {
+        "property": "TiltPosition",
+        "parameter": "position"
+      }
+    },
+    "OpenTilt": {
+      "required": false
+    },
+    "CloseTilt": {
+      "required": false
+    },
+    "StopTilt": {
+      "required": false
+    }
+  }
+}

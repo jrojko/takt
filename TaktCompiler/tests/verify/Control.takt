@@ -1,0 +1,302 @@
+// Runtime test (tests/Integration/test_control.py): switch statement (S03) and expression (L52), do ... while (S05),
+// chained comparisons (L45), 'in' with a range (L46), a list or an array (L47) and the properties of arrays (L56).
+// The test writes the inputs, raises Run and compares the results with a reference model. Every function with a trace
+// appends one decimal digit, so the trace shows which operands ran and in which order.
+global bool Run;
+global int  A;      global int B;      global int C;
+global float X;
+global tod  Now;
+global string[12] Word;
+
+global int Trace;
+
+// S03
+global int Plain;           // switch without 'default': stays 0 without a match
+global int Chain;           // 'nobreak' and shared labels, 'default' in the middle
+global int Loop;            // break, continue and nobreak inside a loop
+global int Returned;
+global int Selected;        // calls of the selector
+global int Scoped;
+// L52
+global int Rank;
+global int RankTrace;
+global int Speed;
+global string[12] Name;
+global int Yes;
+global int FromReal;
+// S05
+global int Once;
+global int Counted;
+global int Skipped;
+global int Broken;
+global int Nested;
+global int Checks;
+// L45
+global bool Closed;     global int ClosedTrace;
+global bool Rising;     global int RisingTrace;
+global bool Mixed;
+global bool Unsigned;
+// L46
+global bool InInt;      global int InIntTrace;
+global bool InFloat;
+global bool InTime;
+global bool InText;
+// L47
+global bool InList;     global int InListTrace;
+global bool InEmpty;    global int InEmptyTrace;
+global bool InEnum;
+global bool InWords;
+global bool InCells;    global int InCellsTrace;
+global bool InGrid;
+global bool InRefs;
+global bool InNoRefs;
+// L56
+global int Fixed;       global int Bounds;     global int Shape;
+global int RefLength;   global int RefUpper;
+global int NoLength;    global int NoUpper;
+global int Walked;
+global bool IndexInside;
+
+enum Mode : byte { Day, Evening, Night, Away, Alarm = 200 }
+
+type Group
+{
+    ref int[] some;
+    ref int[] none;
+
+    void Measure()
+    {
+        RefLength = some.Length;
+        RefUpper = some.UpperBound * 100 + some.LowerBound * 10 + some.GetLength(0);
+        NoLength = none.Length;
+        NoUpper = none.UpperBound;
+    }
+}
+
+program Control
+{
+    int[-5..10] values;
+    short[2, 3] grid;
+    int[4] cells;
+    int[3] owned;
+    Group group = { some = [&owned[0], &owned[2]], none = [] };
+
+    int Seen(int digit, int value) { Trace = Trace * 10 + digit; return value; }
+    Mode Pick(int number) { Selected = Selected + 1; return (Mode)number; }
+
+    int Classify(int number)
+    {
+        switch (number)
+        {
+            case 1:
+                return 10;
+            case 2:
+                return 20;
+            default:
+                break;
+        }
+        return -1;
+    }
+
+    void Statements()
+    {
+        Plain = 0;
+        Selected = 0;
+        switch (Pick(A))
+        {
+            case Mode.Day:
+                Plain = 1;
+                break;
+            case Mode.Alarm:
+                Plain = 2;
+                break;
+        }
+
+        Chain = 0;
+        switch (B)
+        {
+            case 1:
+                Chain = Chain * 10 + 1;
+                nobreak;
+            case 2:
+                Chain = Chain * 10 + 2;
+                break;
+            default:
+                Chain = Chain * 10 + 9;
+                nobreak;
+            case 3:
+            case 4:
+                Chain = Chain * 10 + 3;
+                break;
+        }
+
+        Loop = 0;
+        for (int i = 1; i < 8; i = i + 1)
+        {
+            switch (i)
+            {
+                case 2:
+                    continue;
+                case 3:
+                    break;              // leaves only the switch
+                case 5:
+                    Loop = Loop * 10 + 7;
+                    nobreak;
+                default:
+                    for (int j = 0; j < 3; j = j + 1)
+                    {
+                        if (j == 1) break;  // leaves only the inner loop
+                    }
+                    Loop = Loop * 10 + i;
+                    break;
+            }
+        }
+
+        Returned = Classify(C) * 1000 + Classify(1) * 10 + Classify(7);
+
+        Scoped = 0;
+        switch (B)
+        {
+            case 1:
+                int part = 100;
+                Scoped = part;
+                nobreak;
+            case 2:
+                int part = 5;           // its own scope, also when entered by 'nobreak'
+                Scoped = Scoped + part;
+                break;
+            default:
+                break;
+        }
+    }
+
+    void Expressions()
+    {
+        Trace = 0;
+        Selected = Selected * 10;
+        Rank = Pick(A) switch
+        {
+            Mode.Day => Seen(1, 100),
+            Mode.Evening => Seen(2, 50),
+            Mode.Night => Seen(3, 10),
+            _ => Seen(4, 0),
+        };
+        RankTrace = Trace;
+
+        Speed = X switch
+        {
+            < 20.0 => 0,
+            < 25.0 => 30,
+            < 30.0 => 60,
+            _ => 100
+        };
+        Name = B switch { 1 => "one", >= 100 => "hundred plus", 2 => "two", _ => Word };
+        Yes = (A > B) switch { true => 1, false => 2 };
+        FromReal = X switch { 0.0 => 1, > 0.0 => 2, < 0.0 => 3, _ => 4 };
+    }
+
+    void DoLoops()
+    {
+        Once = 0;
+        do { Once = Once + 1; } while (false);
+
+        Counted = 0;
+        do { Counted = Counted + 1; } while (Counted < A);
+
+        Skipped = 0;
+        int i = 0;
+        Checks = 0;
+        do
+        {
+            i = i + 1;
+            if (i == 2) continue;       // goes to the condition
+            Skipped = Skipped * 10 + i;
+        }
+        while (Below(i, 4));
+
+        Broken = 0;
+        do
+        {
+            Broken = Broken + 1;
+            if (Broken == 3) break;     // the condition does not run
+        }
+        while (Below(Broken, 10));
+
+        Nested = 0;
+        int outer = 0;
+        do
+        {
+            outer = outer + 1;
+            int inner = 0;
+            do { inner = inner + 1; Nested = Nested + 1; } while (inner < outer);
+        }
+        while (outer < 4);
+    }
+
+    bool Below(int value, int limit) { Checks = Checks + 1; return value < limit; }
+
+    void Comparisons()
+    {
+        Trace = 0;
+        Closed = Seen(1, A) <= Seen(2, B) <= Seen(3, C);
+        ClosedTrace = Trace;
+        Trace = 0;
+        Rising = Seen(1, A) < Seen(2, B) < Seen(3, C) < Seen(4, 1000);
+        RisingTrace = Trace;
+        Mixed = C >= B > A <= 5;
+        Unsigned = (uint)0 <= (uint)B < (uint)4000000000;
+
+        Trace = 0;
+        InInt = Seen(1, B) in Seen(2, A)..Seen(3, C);     // all three always run
+        InIntTrace = Trace;
+        InFloat = X in 18.0..24.0;
+        InTime = Now in @06:00..@22:00;
+        InText = Word in "b".."dz";
+
+        Trace = 0;
+        InList = Seen(1, A) in [Seen(2, 1), Seen(3, B), Seen(4, C)];
+        InListTrace = Trace;
+        Trace = 0;
+        InEmpty = Seen(5, A) in [];
+        InEmptyTrace = Trace;
+        InEnum = (Mode)A in [Mode.Evening, Mode.Night, Mode.Alarm];
+        InWords = Word in ["on", "off", ""];
+
+        for (int k = 0; k < 4; k = k + 1) { cells[k] = (k + 1) * 10; }
+        Trace = 0;
+        InCells = Seen(6, A) in cells;
+        InCellsTrace = Trace;
+        grid[0, 0] = 1; grid[0, 1] = 2; grid[0, 2] = 3; grid[1, 0] = 4; grid[1, 1] = 5; grid[1, 2] = (short)B;
+        InGrid = A in grid;
+        owned[0] = B; owned[1] = 777; owned[2] = C;
+        InRefs = A in group.some;
+        InNoRefs = A in group.none;
+    }
+
+    void Arrays()
+    {
+        Fixed = values.Length * 100 + values.Rank * 10 + cells.Length;
+        Bounds = values.LowerBound * 1000 + values.UpperBound;
+        Shape = grid.Rank * 1000 + grid.Length * 100 + grid.GetLength(1) * 10 + grid.GetLowerBound(1) + grid.GetUpperBound(0);
+        group.Measure();
+        Walked = 0;
+        for (int i = values.LowerBound; i <= values.UpperBound; i = i + 1)
+        {
+            values[i] = i;
+            Walked = Walked + values[i];
+        }
+        IndexInside = A in values.LowerBound..values.UpperBound;
+    }
+
+    void Takt()
+    {
+        on rising(Run)
+        {
+            Statements();
+            Expressions();
+            DoLoops();
+            Comparisons();
+            Arrays();
+        }
+    }
+}

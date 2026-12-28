@@ -1,0 +1,18 @@
+{
+  "name": "xPRO",
+  "scopeName": "source.mosaic-xpro",
+  "patterns": [
+    { "name": "comment.line.semicolon.mosaic-xpro", "match": ";.*$" },
+    { "name": "string.quoted.double.mosaic-xpro", "begin": "\"", "end": "\"|$" },
+    { "name": "string.quoted.single.mosaic-xpro", "begin": "'", "end": "'|$" },
+    { "match": "^\\s*(#(?:pou|defpou|struct|macro|unit|table|data))\\s+(?:((?:bit|bool|byte|usint|sint|word|uint|int|dword|udint|dint|real|lreal|string|time)\\b)\\s*)?([A-Za-z_][\\w~]*)?", "captures": { "1": { "name": "keyword.control.directive.mosaic-xpro" }, "2": { "name": "storage.type.builtin.mosaic-xpro" }, "3": { "name": "entity.name.type.mosaic-xpro" } } },
+    { "match": "^\\s*(#[A-Za-z_]\\w*)", "captures": { "1": { "name": "keyword.control.directive.mosaic-xpro" } } },
+    { "match": "^\\s*([PE])\\s+(\\d+)\\b", "captures": { "1": { "name": "keyword.control.process.mosaic-xpro" }, "2": { "name": "constant.numeric.process.mosaic-xpro" } } },
+    { "match": "^\\s*([A-Za-z_][\\w~]*)\\s*:(?!=)", "captures": { "1": { "name": "entity.name.function.label.mosaic-xpro" } } },
+    { "name": "constant.numeric.mosaic-xpro", "match": "(?<![\\w%])(?:\\$[0-9A-Fa-f]+|%[01]+|-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b" },
+    { "name": "variable.language.direct.mosaic-xpro", "match": "%?\\b[XYSRD][BWLFD]?\\d+(?:\\.\\d+)*\\b" },
+    { "name": "storage.type.builtin.mosaic-xpro", "match": "\\b(?:bit|bool|byte|usint|sint|word|uint|int|dword|udint|dint|real|lreal|string|time)\\b" },
+    { "match": "^\\s*(RET|RED|REC|JMP|JMD|JMC|JMI|JS|JC|JZ|CAL|CAD|CAC|CAI|SEQ|LINK|ULNK|LNK|NOP|BP)\\b", "captures": { "1": { "name": "keyword.control.flow.mosaic-xpro" } } },
+    { "match": "^\\s*([A-Z][A-Z0-9]{1,5})(?=\\s|;|$)", "captures": { "1": { "name": "support.function.instruction.mosaic-xpro" } } }
+  ]
+}

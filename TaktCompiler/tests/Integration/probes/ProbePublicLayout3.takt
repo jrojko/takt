@@ -1,0 +1,68 @@
+// Third layout probe for D-074 / D-075 (compile only): time types, enums with different bases, nested arrays and an odd-address
+// whole-struct copy. The .map of the F2 and K builds is compared with the rule (check_public_layout.py).
+enum EByte : byte { A0, A1 }
+enum EShort : short { B0, B1 }
+enum EInt : int { C0, C1 }
+
+struct Inner
+{
+    bool f;
+    byte v;
+}
+
+struct T
+{
+    bool lead;
+    time dur;
+    bool g1;
+    tod clock;
+    date day;
+    bool g2;
+    dt stamp;
+    EByte eb;
+    bool g3;
+    EShort es;
+    EInt ei;
+    bool g4;
+    Inner[2] items;
+    byte[3] raw;
+    short[2] wide;
+    bool g5;
+    string[3] tail;
+}
+
+struct Grid
+{
+    bool corner;
+    byte[2, 3] cells;
+    bool end;
+    int[2] pair;
+}
+
+struct Odd
+{
+    bool lead;
+    int a;
+    short b;
+    byte c;
+}
+
+[Public] global T t;
+[Public("u0", "u1")] global T[2] u;
+[Public] global Grid grid;
+[Public("o0", "o1", "o2")] global Odd[3] odd;
+global Odd copy;
+global int mode;
+
+program Main
+{
+    void Takt()
+    {
+        t.dur = 5s;
+        t.eb = EByte.A1;
+        u[1].raw[2] = (byte)mode;
+        grid.cells[1, 2] = (byte)mode;
+        copy = odd[1];
+        odd[2] = copy;
+    }
+}

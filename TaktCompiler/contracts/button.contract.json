@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.button",
+  "attribute": "Button",
+  "haDomain": "button",
+  "name": "Tlačítko",
+  "commands": {
+    "Press": {}
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "name": "web_test",
+  "command": "web_cmd",
+  "ui": {
+    "title": "Test page"
+  },
+  "groups": [
+    {
+      "name": "svetla",
+      "kind": "lights",
+      "commandBase": 4096,
+      "items": [
+        {
+          "symbol": "WebView.hall",
+          "ui": {
+            "room": "hall"
+          }
+        },
+        {
+          "symbol": "WebView.kitchen"
+        },
+        {
+          "symbol": "WebView.porch"
+        }
+      ]
+    },
+    {
+      "name": "okna",
+      "kind": "bits",
+      "items": [
+        {
+          "symbol": "WebView.windows[0]",
+          "ui": {
+            "x": 0
+          }
+        },
+        {
+          "symbol": "WebView.windows[1]",
+          "ui": {
+            "x": 10
+          }
+        },
+        {
+          "symbol": "WebView.windows[2]",
+          "ui": {
+            "x": 20
+          }
+        },
+        {
+          "symbol": "WebView.windows[3]",
+          "ui": {
+            "x": 30
+          }
+        },
+        {
+          "symbol": "WebView.windows[4]",
+          "ui": {
+            "x": 40
+          }
+        },
+        {
+          "symbol": "WebView.windows[5]",
+          "ui": {
+            "x": 50
+          }
+        },
+        {
+          "symbol": "WebView.windows[6]",
+          "ui": {
+            "x": 60
+          }
+        },
+        {
+          "symbol": "WebView.windows[7]",
+          "ui": {
+            "x": 70
+          }
+        },
+        {
+          "symbol": "WebView.windows[8]",
+          "ui": {
+            "x": 80
+          }
+        },
+        {
+          "symbol": "WebView.windows[9]",
+          "ui": {
+            "x": 90
+          }
+        },
+        {
+          "symbol": "WebView.windows[10]",
+          "ui": {
+            "x": 100
+          }
+        },
+        {
+          "symbol": "WebView.windows[11]",
+          "ui": {
+            "x": 110
+          }
+        },
+        {
+          "symbol": "WebView.windows[12]",
+          "ui": {
+            "x": 120
+          }
+        },
+        {
+          "symbol": "WebView.windows[13]",
+          "ui": {
+            "x": 130
+          }
+        },
+        {
+          "symbol": "WebView.windows[14]",
+          "ui": {
+            "x": 140
+          }
+        },
+        {
+          "symbol": "WebView.windows[15]",
+          "ui": {
+            "x": 150
+          }
+        },
+        {
+          "symbol": "WebView.windows[16]",
+          "ui": {
+            "x": 160
+          }
+        },
+        {
+          "symbol": "WebView.windows[17]",
+          "ui": {
+            "x": 170
+          }
+        },
+        {
+          "symbol": "WebView.windows[18]",
+          "ui": {
+            "x": 180
+          }
+        },
+        {
+          "symbol": "WebView.windows[19]",
+          "ui": {
+            "x": 190
+          }
+        },
+        {
+          "symbol": "WebView.windows[20]",
+          "ui": {
+            "x": 200
+          }
+        },
+        {
+          "symbol": "WebView.windows[21]",
+          "ui": {
+            "x": 210
+          }
+        },
+        {
+          "symbol": "WebView.windows[22]",
+          "ui": {
+            "x": 220
+          }
+        },
+        {
+          "symbol": "WebView.windows[23]",
+          "ui": {
+            "x": 230
+          }
+        },
+        {
+          "symbol": "WebView.windows[24]",
+          "ui": {
+            "x": 240
+          }
+        },
+        {
+          "symbol": "WebView.windows[25]",
+          "ui": {
+            "x": 250
+          }
+        },
+        {
+          "symbol": "WebView.windows[26]",
+          "ui": {
+            "x": 260
+          }
+        },
+        {
+          "symbol": "WebView.windows[27]",
+          "ui": {
+            "x": 270
+          }
+        },
+        {
+          "symbol": "WebView.windows[28]",
+          "ui": {
+            "x": 280
+          }
+        },
+        {
+          "symbol": "WebView.windows[29]",
+          "ui": {
+            "x": 290
+          }
+        },
+        {
+          "symbol": "WebView.windows[30]",
+          "ui": {
+            "x": 300
+          }
+        },
+        {
+          "symbol": "WebView.windows[31]",
+          "ui": {
+            "x": 310
+          }
+        },
+        {
+          "symbol": "WebView.windows[32]",
+          "ui": {
+            "x": 320
+          }
+        },
+        {
+          "symbol": "WebView.windows[33]",
+          "ui": {
+            "x": 330
+          }
+        },
+        {
+          "symbol": "WebView.windows[34]",
+          "ui": {
+            "x": 340
+          }
+        },
+        {
+          "symbol": "WebView.windows[35]",
+          "ui": {
+            "x": 350
+          }
+        },
+        {
+          "symbol": "WebView.windows[36]",
+          "ui": {
+            "x": 360
+          }
+        },
+        {
+          "symbol": "WebView.windows[37]",
+          "ui": {
+            "x": 370
+          }
+        },
+        {
+          "symbol": "WebView.windows[38]",
+          "ui": {
+            "x": 380
+          }
+        },
+        {
+          "symbol": "WebView.windows[39]",
+          "ui": {
+            "x": 390
+          }
+        }
+      ]
+    },
+    {
+      "name": "poplach",
+      "kind": "bits",
+      "items": [
+        {
+          "symbol": "alarm"
+        }
+      ]
+    },
+    {
+      "name": "zaluzie",
+      "kind": "commands",
+      "commandBase": 0,
+      "commandMember": "cmd",
+      "items": [
+        {
+          "symbol": "WebView.z101",
+          "state": "WebView.z101.position",
+          "field": "z101"
+        },
+        {
+          "symbol": "WebView.z102",
+          "state": "WebView.z102.position"
+        }
+      ]
+    },
+    {
+      "name": "cykly",
+      "kind": "field",
+      "symbol": "WebView.cycles"
+    }
+  ]
+}

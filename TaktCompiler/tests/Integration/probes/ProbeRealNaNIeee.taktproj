@@ -1,0 +1,6 @@
+{
+  "name": "ProbeRealNaNIeee",
+  "target": "F2",
+  "realComparisons": "ieee",
+  "sources": ["ProbeRealNaN.takt"]
+}

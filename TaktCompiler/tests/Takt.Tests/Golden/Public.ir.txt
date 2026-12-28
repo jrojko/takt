@@ -1,0 +1,131 @@
+module Public
+root House entry House.Takt init House.<init>
+
+global bool button1
+global bool button2
+global bool lamp1
+global bool lamp2
+
+public bool House.office.state [Public]
+public bool House.hall.state
+public short House.rooms[0].temperature [Public]
+public short House.rooms[1].temperature [Public]
+public bool House.alarmActive [Public]
+public float House.requestedTemperature [PublicApi]
+public int House.cycles [Public] [PublicApi]
+public float House.temperature [Public]
+public bool House.awayMode [Public]
+public bool House.allOff [Public]
+public int bootCount [Public]
+public bool Home.away [Public]
+
+interface ISwitchable
+  [0] Off() : void
+  [1] IsOn() : bool
+
+struct Light
+  ref bool button
+  ref bool relay
+  ref bool state
+  bool previous
+
+struct Room
+  ref short temperature
+  int ticks
+
+struct House
+  Light office
+  Light hall
+  Room[2] rooms
+  ref bool alarmActive
+  ref float requestedTemperature
+  ref int cycles
+  ref float temperature
+  ref bool awayMode
+  ref bool allOff
+
+method virtual Light.Off() : void params ISwitchable.Off
+  # 28: void Off() { state = false; }
+  *this.state = false:bool
+
+method virtual Light.IsOn() : bool params ISwitchable.IsOn
+  # 29: bool IsOn() { return state; }
+  return *this.state
+
+method Light.Takt() : void
+  # 33: if (button && !previous) state = !state;
+  ifnot (and.bool *this.button (not this.previous)) goto L0
+  *this.state = (not *this.state)
+ L0:
+  # 34: previous = button;
+  this.previous = *this.button
+  # 35: relay = state;
+  *this.relay = *this.state
+
+init Room.<init>() : void
+  *this.temperature = 20:short
+
+method Room.Takt() : void
+  # 45: void Takt() { ticks = ticks + 1; }
+  this.ticks = (add.int this.ticks 1:int)
+
+init House.<init>() : void
+  this.office.state = &public:House.office.state
+  this.hall.state = &public:House.hall.state
+  this.rooms[0:int].temperature = &public:House.rooms[0].temperature
+  this.rooms[1:int].temperature = &public:House.rooms[1].temperature
+  this.alarmActive = &public:House.alarmActive
+  this.requestedTemperature = &public:House.requestedTemperature
+  this.cycles = &public:House.cycles
+  this.temperature = &public:House.temperature
+  this.awayMode = &public:House.awayMode
+  this.allOff = &public:House.allOff
+  public:bootCount = 5:int
+  this.office.button = &button1
+  this.office.relay = &lamp1
+  this.hall.button = &button2
+  this.hall.relay = &lamp2
+  call Room.<init>(this.rooms[0:int])
+  call Room.<init>(this.rooms[1:int])
+  *this.requestedTemperature = 22.5:float
+  *this.temperature = 21.5:float
+
+method House.Takt() : void
+  local int __i0
+  local bool anyOn
+  # 76: cycles = cycles + 1;
+  *this.cycles = (add.int *this.cycles 1:int)
+  # 77: office.Takt();
+  call Light.Takt(this.office)
+  # 78: hall.Takt();
+  call Light.Takt(this.hall)
+  # 79: foreach (Room r in rooms) r.Takt();
+  %__i0 = 0:int
+ L0:
+  ifnot (lt.bool %__i0 2:int) goto L2
+  call Room.Takt(this.rooms[%__i0])
+ L1:
+  %__i0 = (add.int %__i0 1:int)
+  goto L0
+ L2:
+  # 80: if (allOff)
+  ifnot *this.allOff goto L3
+  # 82: office.Off();
+  call Light.Off(this.office)
+  # 83: hall.Off();
+  call Light.Off(this.hall)
+  # 84: allOff = false;             // a button only sets the request bit, the PLC clears it
+  *this.allOff = false:bool
+ L3:
+  # 86: Home.away = awayMode;
+  public:Home.away = *this.awayMode
+  # 87: bool anyOn = office.IsOn();
+  %anyOn = call Light.IsOn(this.office)
+  # 88: if (hall.IsOn()) anyOn = true;
+  ifnot call Light.IsOn(this.hall) goto L4
+  %anyOn = true:bool
+ L4:
+  # 89: alarmActive = awayMode && anyOn;
+  *this.alarmActive = (and.bool *this.awayMode %anyOn)
+  # 90: rooms[1].temperature = rooms[0].temperature + 1;
+  *this.rooms[1:int].temperature = (add.short *this.rooms[0:int].temperature 1:short)

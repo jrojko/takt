@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../runtime/schema.json#/$defs/widget",
+  "title": "Detail světla",
+  "representation": "detail",
+  "inputs": {
+    "device": {
+      "type": "component",
+      "profile": "light"
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "body": {
+    "type": "panel",
+    "title": {
+      "ref": "input",
+      "key": "name"
+    },
+    "children": [
+      {
+        "type": "indicator",
+        "value": {
+          "ref": "property",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "on"
+        },
+        "on": "Rozsvíceno",
+        "off": "Zhasnuto"
+      },
+      {
+        "type": "field",
+        "label": "Světlo",
+        "kind": "boolean",
+        "value": {
+          "ref": "property",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "on"
+        },
+        "action": {
+          "kind": "write",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "on",
+          "value": {
+            "ref": "event"
+          }
+        },
+        "showLabel": true
+      }
+    ]
+  }
+}

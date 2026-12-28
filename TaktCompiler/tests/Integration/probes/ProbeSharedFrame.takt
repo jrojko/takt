@@ -1,0 +1,57 @@
+// Compile probe of block 5 (shared Y frame): an exported type with several methods which have locals and compiler
+// temporaries, so that the IEC adapter reuses VAR_TEMP variables between methods: the four VAR_TEMP of First also
+// serve Second and Step. Only compiled.
+global bool trigger;
+global int total;
+global int first;
+global int second;
+
+[IecExport]
+type FrameUser
+{
+    in bool start;
+    in int value;
+    out int result;
+    out int alternative;
+    bool last;
+
+    void Takt()
+    {
+        if (start && !last)
+        {
+            result = First(value);
+            alternative = Second(value);
+        }
+        last = start;
+    }
+
+    int First(int x)
+    {
+        int doubled = x * 2;
+        int shifted = Step(doubled) + Step(x);
+        return shifted;
+    }
+
+    int Second(int x)
+    {
+        int tripled = x * 3;
+        int shifted = Step(tripled) - Step(x);
+        return shifted;
+    }
+
+    int Step(int x)
+    {
+        int next = x + 1;
+        return next;
+    }
+}
+
+program Main
+{
+    FrameUser unit = { start = trigger, value = total, result = first, alternative = second };
+
+    void Takt()
+    {
+        unit.Takt();
+    }
+}

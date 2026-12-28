@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.sensor.bool",
+  "attribute": "Sensor",
+  "haDomain": "binary_sensor",
+  "name": "Binární senzor",
+  "properties": {
+    "IsOn": {
+      "type": "bool"
+    }
+  }
+}

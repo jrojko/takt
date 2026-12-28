@@ -1,0 +1,770 @@
+{
+  "rule": 1,
+  "objects": [
+    {
+      "name": "TaktExport",
+      "kind": "mirror",
+      "cells": [
+        [
+          "~fast~mark",
+          0,
+          null
+        ],
+        [
+          "~fast~len",
+          2,
+          null
+        ],
+        [
+          "~fast~tag",
+          4,
+          null
+        ],
+        [
+          "~fast~ilen",
+          6,
+          null
+        ],
+        [
+          "~fast~House~chodba~on",
+          8,
+          0
+        ],
+        [
+          "~fast~House~chodba~brightness",
+          9,
+          null
+        ],
+        [
+          "~fast~House~pracovna~on",
+          10,
+          0
+        ],
+        [
+          "~fast~House~pracovna~brightness",
+          11,
+          null
+        ],
+        [
+          "~fast~House~obyvak~on",
+          12,
+          0
+        ],
+        [
+          "~fast~House~obyvak~brightness",
+          13,
+          null
+        ],
+        [
+          "~fast~House~zaluzie~position",
+          14,
+          null
+        ],
+        [
+          "~fast~House~zaluzie~tilt",
+          16,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "TaktExportPrivate",
+      "kind": "mirror",
+      "cells": [
+        [
+          "~House~servis~isOn",
+          0,
+          0
+        ],
+        [
+          "~House~servis~level",
+          1,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "TaktCommand",
+      "kind": "mirror",
+      "cells": [
+        [
+          "~ha~ack",
+          0,
+          null
+        ],
+        [
+          "~ha~result",
+          2,
+          null
+        ],
+        [
+          "~ha~boot",
+          4,
+          null
+        ],
+        [
+          "~ha~ticket",
+          8,
+          null
+        ],
+        [
+          "~ha~owner",
+          12,
+          null
+        ],
+        [
+          "~ha~since",
+          16,
+          null
+        ],
+        [
+          "~ha~ackTicket",
+          20,
+          null
+        ],
+        [
+          "~ha~ackToken",
+          24,
+          null
+        ],
+        [
+          "~ha~claim",
+          28,
+          null
+        ],
+        [
+          "~ha~epoch",
+          32,
+          null
+        ],
+        [
+          "~ha~grant",
+          36,
+          null
+        ],
+        [
+          "~ha~token",
+          40,
+          null
+        ],
+        [
+          "~ha~rev",
+          44,
+          null
+        ],
+        [
+          "~ha~cmd",
+          48,
+          null
+        ],
+        [
+          "~ha~arg1",
+          50,
+          null
+        ],
+        [
+          "~ha~arg2",
+          58,
+          null
+        ],
+        [
+          "~ha~seq",
+          66,
+          null
+        ],
+        [
+          "~web~ack",
+          68,
+          null
+        ],
+        [
+          "~web~result",
+          70,
+          null
+        ],
+        [
+          "~web~boot",
+          72,
+          null
+        ],
+        [
+          "~web~ticket",
+          76,
+          null
+        ],
+        [
+          "~web~owner",
+          80,
+          null
+        ],
+        [
+          "~web~since",
+          84,
+          null
+        ],
+        [
+          "~web~ackTicket",
+          88,
+          null
+        ],
+        [
+          "~web~ackToken",
+          92,
+          null
+        ],
+        [
+          "~web~claim",
+          96,
+          null
+        ],
+        [
+          "~web~epoch",
+          100,
+          null
+        ],
+        [
+          "~web~grant",
+          104,
+          null
+        ],
+        [
+          "~web~token",
+          108,
+          null
+        ],
+        [
+          "~web~rev",
+          112,
+          null
+        ],
+        [
+          "~web~cmd",
+          116,
+          null
+        ],
+        [
+          "~web~arg1",
+          118,
+          null
+        ],
+        [
+          "~web~arg2",
+          126,
+          null
+        ],
+        [
+          "~web~seq",
+          134,
+          null
+        ],
+        [
+          "~web2~ack",
+          136,
+          null
+        ],
+        [
+          "~web2~result",
+          138,
+          null
+        ],
+        [
+          "~web2~boot",
+          140,
+          null
+        ],
+        [
+          "~web2~ticket",
+          144,
+          null
+        ],
+        [
+          "~web2~owner",
+          148,
+          null
+        ],
+        [
+          "~web2~since",
+          152,
+          null
+        ],
+        [
+          "~web2~ackTicket",
+          156,
+          null
+        ],
+        [
+          "~web2~ackToken",
+          160,
+          null
+        ],
+        [
+          "~web2~claim",
+          164,
+          null
+        ],
+        [
+          "~web2~epoch",
+          168,
+          null
+        ],
+        [
+          "~web2~grant",
+          172,
+          null
+        ],
+        [
+          "~web2~token",
+          176,
+          null
+        ],
+        [
+          "~web2~rev",
+          180,
+          null
+        ],
+        [
+          "~web2~cmd",
+          184,
+          null
+        ],
+        [
+          "~web2~arg1",
+          186,
+          null
+        ],
+        [
+          "~web2~arg2",
+          194,
+          null
+        ],
+        [
+          "~web2~seq",
+          202,
+          null
+        ]
+      ]
+    }
+  ],
+  "export": {
+    "root": "TaktExport",
+    "privateRoot": "TaktExportPrivate",
+    "size": 20,
+    "headerSize": 8,
+    "tag": 513,
+    "segments": [
+      {
+        "name": "fast",
+        "period": 100,
+        "offset": 0,
+        "dataOffset": 8,
+        "dataLength": 12,
+        "length": 16
+      }
+    ],
+    "properties": [
+      {
+        "instance": "House.chodba",
+        "property": "on",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.chodba.on",
+        "type": "BOOL",
+        "offset": 0,
+        "bit": 0,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "split"
+      },
+      {
+        "instance": "House.chodba",
+        "property": "brightness",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.chodba.brightness",
+        "type": "USINT",
+        "offset": 1,
+        "bit": null,
+        "storage": "field",
+        "targets": [
+          "web"
+        ],
+        "strategy": "split"
+      },
+      {
+        "instance": "House.pracovna",
+        "property": "on",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.pracovna.on",
+        "type": "BOOL",
+        "offset": 2,
+        "bit": 0,
+        "storage": "field",
+        "targets": [
+          "ha"
+        ],
+        "strategy": "split"
+      },
+      {
+        "instance": "House.pracovna",
+        "property": "brightness",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.pracovna.brightness",
+        "type": "USINT",
+        "offset": 3,
+        "bit": null,
+        "storage": "field",
+        "targets": [
+          "ha"
+        ],
+        "strategy": "split"
+      },
+      {
+        "instance": "House.obyvak",
+        "property": "on",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.obyvak.on",
+        "type": "BOOL",
+        "offset": 4,
+        "bit": 0,
+        "storage": "field",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "strategy": "split"
+      },
+      {
+        "instance": "House.obyvak",
+        "property": "brightness",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.obyvak.brightness",
+        "type": "USINT",
+        "offset": 5,
+        "bit": null,
+        "storage": "field",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "strategy": "split"
+      },
+      {
+        "instance": "House.zaluzie",
+        "property": "position",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.zaluzie.position",
+        "type": "INT",
+        "offset": 6,
+        "bit": null,
+        "storage": "field",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "strategy": "split"
+      },
+      {
+        "instance": "House.zaluzie",
+        "property": "tilt",
+        "segment": "fast",
+        "cell": "TaktExport.fast.House.zaluzie.tilt",
+        "type": "REAL",
+        "offset": 8,
+        "bit": null,
+        "storage": "field",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "strategy": "split"
+      }
+    ]
+  },
+  "commands": {
+    "root": "TaktCommand",
+    "size": 204,
+    "mailboxSize": 68,
+    "arguments": 2,
+    "results": {
+      "none": 0,
+      "ok": 1,
+      "revision": 2,
+      "unknown": 3,
+      "argument": 4,
+      "range": 5,
+      "value": 6
+    },
+    "mailboxes": [
+      {
+        "client": "ha",
+        "offset": 0,
+        "members": {
+          "ack": 0,
+          "result": 2,
+          "boot": 4,
+          "ticket": 8,
+          "owner": 12,
+          "since": 16,
+          "ackTicket": 20,
+          "ackToken": 24,
+          "claim": 28,
+          "epoch": 32,
+          "grant": 36,
+          "token": 40,
+          "rev": 44,
+          "cmd": 48,
+          "arg1": 50,
+          "arg2": 58,
+          "seq": 66
+        }
+      },
+      {
+        "client": "web",
+        "offset": 68,
+        "members": {
+          "ack": 0,
+          "result": 2,
+          "boot": 4,
+          "ticket": 8,
+          "owner": 12,
+          "since": 16,
+          "ackTicket": 20,
+          "ackToken": 24,
+          "claim": 28,
+          "epoch": 32,
+          "grant": 36,
+          "token": 40,
+          "rev": 44,
+          "cmd": 48,
+          "arg1": 50,
+          "arg2": 58,
+          "seq": 66
+        }
+      },
+      {
+        "client": "web2",
+        "offset": 136,
+        "members": {
+          "ack": 0,
+          "result": 2,
+          "boot": 4,
+          "ticket": 8,
+          "owner": 12,
+          "since": 16,
+          "ackTicket": 20,
+          "ackToken": 24,
+          "claim": 28,
+          "epoch": 32,
+          "grant": 36,
+          "token": 40,
+          "rev": 44,
+          "cmd": 48,
+          "arg1": 50,
+          "arg2": 58,
+          "seq": 66
+        }
+      }
+    ],
+    "table": [
+      {
+        "id": 1,
+        "instance": "House.chodba",
+        "name": "on",
+        "kind": "control",
+        "member": "On",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "BOOL",
+            "kind": "bool",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "instance": "House.chodba",
+        "name": "brightness",
+        "kind": "control",
+        "member": "Brightness",
+        "targets": [
+          "web"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "USINT",
+            "kind": "integer",
+            "min": 10,
+            "max": 90
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "instance": "House.pracovna",
+        "name": "on",
+        "kind": "control",
+        "member": "On",
+        "targets": [
+          "ha"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "BOOL",
+            "kind": "bool",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "instance": "House.pracovna",
+        "name": "brightness",
+        "kind": "control",
+        "member": "Brightness",
+        "targets": [
+          "ha"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "USINT",
+            "kind": "integer",
+            "min": 10,
+            "max": 90
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "instance": "House.obyvak",
+        "name": "on",
+        "kind": "control",
+        "member": "On",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "BOOL",
+            "kind": "bool",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "instance": "House.obyvak",
+        "name": "brightness",
+        "kind": "control",
+        "member": "Brightness",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "USINT",
+            "kind": "integer",
+            "min": 10,
+            "max": 90
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "instance": "House.zaluzie",
+        "name": "tilt",
+        "kind": "control",
+        "member": "Tilt",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "type": "REAL",
+            "kind": "real",
+            "min": -90,
+            "max": 90
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "instance": "House.zaluzie",
+        "name": "open",
+        "kind": "command",
+        "member": "Open",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "parameters": []
+      },
+      {
+        "id": 9,
+        "instance": "House.zaluzie",
+        "name": "close",
+        "kind": "command",
+        "member": "Close",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "parameters": []
+      },
+      {
+        "id": 10,
+        "instance": "House.zaluzie",
+        "name": "stop",
+        "kind": "command",
+        "member": "Stop",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "parameters": []
+      },
+      {
+        "id": 11,
+        "instance": "House.zaluzie",
+        "name": "set_position",
+        "kind": "command",
+        "member": "SetPosition",
+        "targets": [
+          "web",
+          "ha"
+        ],
+        "parameters": [
+          {
+            "name": "position",
+            "type": "INT",
+            "kind": "integer",
+            "min": 0,
+            "max": 100
+          },
+          {
+            "name": "tilt",
+            "type": "REAL",
+            "kind": "real",
+            "min": -90,
+            "max": 90
+          }
+        ]
+      }
+    ]
+  }
+}

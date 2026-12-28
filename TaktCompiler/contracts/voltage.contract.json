@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.voltage",
+  "attribute": "Voltage",
+  "haDomain": "sensor",
+  "name": "Napětí",
+  "deviceClass": "voltage",
+  "stateClass": "measurement",
+  "properties": {
+    "Value": {
+      "type": "number",
+      "unit": "V"
+    }
+  }
+}

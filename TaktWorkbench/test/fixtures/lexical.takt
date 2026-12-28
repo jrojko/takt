@@ -1,0 +1,36 @@
+// Takt keywords are lowercase and case-sensitive.
+global bool Start;
+
+enum Mode { Off, On = 1 }
+struct Sample { double Gain; int Count; }
+
+type TimerState {
+    in bool Enabled;
+    out time Elapsed;
+    void Takt() {
+        if (Enabled) { Elapsed = Elapsed + 500ms; }
+    }
+}
+
+program Main {
+    int Count;
+    int PROGRAM;
+    string[20] Label = "A\nB";
+    double Gain = 1.5e-2;
+    date Day = @2026-11-25;
+    tod Hour = @06:15:00.25;
+    dt Stamp = @2026-11-25T06:15;
+    Mode State;
+    int[3] Samples = [1, 2, 3];
+    time Total;
+    TimerState Timer = { Enabled = Start, Elapsed = Total };
+
+    void Takt() {
+        Count = 0x2A;
+        foreach (int value in Samples) Count = Count + value;
+        if (Start && true) { PROGRAM = Count; }
+        Timer.Takt();
+    }
+}
+/* A block comment can span
+   several lines. */

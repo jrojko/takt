@@ -1,0 +1,484 @@
+// Runtime test (tests/Integration/test_members.py): default parameter values (L18), 'out _' (L19), local 'ref' (L29),
+// properties (L35), nominal types (L39), single bits and bit ranges (L48, L49), [Flags] (L50), the static properties of
+// types (V15), the properties of reals (V16), 'compact' (X07) and the evaluation of reordered named arguments. The test
+// writes the inputs, raises Run and compares the results with a reference model. Every function with a trace appends
+// one decimal digit.
+global bool Run;
+global int  A;          global int B;       global int C;       // B is 0..3, C is a bit number 0..15
+global float X;         global double Y;
+global word Register;
+global string[12] Word;
+
+global int Trace;
+
+// L18
+global int Defaults1;   global int Defaults2;   global int Defaults3;   global int Defaults4;   global int DefaultTrace;
+global string[24] Greeting1;    global string[24] Greeting2;
+global time Waited;     global int Direct;      global int Through;
+// L19
+global int SplitCalls;  global int Tens;        global int Ones;        global int DiscardTrace;
+// L29
+global int Selected;    global int SelectedCell;    global int PairY;   global int RefLevel;
+// L35
+global int SetTrace;    global int Gets;        global int Sets;        global int ReadTwice;
+global int LitLamps;    global int LampTotal;       global string[8] Title;     global int Narrow;
+global bool IsOn;       global bool IsOff;
+// L39
+global float Warmer;    global bool Above;      global bool Same;       global int Percent;     global int Counted;
+// L48, L49
+global bool Bit;        global word Written;    global int HighByte;    global int Referenced;
+global int ChangedByValue;  global uint Wide;   global int BitTrace;
+global uint Nibble;     global word Inserted;   global uint WholeRead;   global uint TopBit;    global uint WideInserted;
+// L50
+global int OrFlags;     global int AndFlags;    global int XorFlags;    global int NotFlags;
+global bool HasAny;     global bool HasAll;     global bool AnyNone;    global bool AllNone;
+global int Compound;    global int Methods;     global int FlagTrace;   global int Indexed;     global int ByteNot;
+// V15
+global int IntMin;      global int IntMax;      global int ShortMin;    global int SByteMin;    global int UShortMax;
+global uint UIntMax;    global int ByteMax;     global int Widths;      global bool FloatLimits;
+global int PercentMax;
+// V16
+global bool FNan;       global bool FFinite;    global bool FInfinity;
+global bool DNan;       global bool DFinite;    global bool DInfinity;
+global float StoredNaN; global float StoredPlus;    global float StoredMinus;
+global double WideNaN;  global double WidePlus;     global double WideMinus;
+global int Reads;       global bool ReadNan;    global bool NominalNan;     global bool ConstantPredicates;
+// X07
+global string[32] Compacted;    global string[48] Templated;
+// reordered named arguments (reference manual 7.8)
+global string[48] PureOrder;    global string[48] AroundCalls;   global int AroundTrace;
+global string[48] SameBlock;    global string[48] OldText;       global string[48] CellsAfter;
+global string[48] ViaInterface; global string[48] MixedWidths;
+
+interface IJoin { void Join(out string[48] text, int p, int q = 2, int r = 3); }
+type Joiner : IJoin { void Join(out string[48] text, int p, int q = 5, int r = 6) { text = $"{p}/{q}/{r}"; } }
+
+// omitted defaults are not written by the caller: the parameter block rests on them (reference manual 7.8)
+global string[48] RestDirect;   global string[48] RestInterface;    global string[48] RestExplicit;     global string[48] RestAgain;
+global string[48] RestNestedOmitted;    global string[48] RestNestedExplicit;   global string[48] RestSame;    global string[48] RestSameAgain;
+global string[48] RestTexts;    global string[48] RestEarly;    global string[48] RestWide;    global string[48] RestVoid;
+global string[48] RestBoot;
+
+interface IScale { int Apply(out string[16] note, int value, int factor = 2, string[8] unit = "if"); }
+type ScaleSame : IScale
+{
+    int Apply(out string[16] note, int value, int factor = 2, string[8] unit = "if") { note = $"{unit}:{factor}"; return value * factor; }
+}
+type ScaleOther : IScale
+{
+    ref IScale peer;
+    int Apply(out string[16] note, int value, int factor = 5, string[8] unit = "type")
+    {
+        string[16] inner = "-";
+        int deep = 0;
+        if (value > 100) { deep = peer.Apply(out inner, 1, 9, "in"); }      // another implementation, every argument written
+        else if (value > 50) { deep = peer.Apply(out inner, 1); }            // the same, but at rest
+        note = $"{unit}:{factor}:{inner}";                                   // the own arguments survive the nested call
+        return value * factor + deep;
+    }
+}
+
+enum Scene : byte { Day, Night = 7 }
+
+[Flags]
+enum Alarm : ushort
+{
+    None = 0,
+    Fire = 1 << 0,
+    Intrusion = 1 << 1,
+    Water = 1 << 2,
+    Heat = 1 << 3,
+    Emergency = Fire | Water
+}
+
+[Flags]
+enum Small : byte { Low = 1, High = 128 }
+
+typedef float Celsius;
+typedef byte Percentage;
+typedef int Pieces;
+
+struct Pair { int first; int second; }
+
+interface IDim
+{
+    int Level(int value = 5);
+    void Parts(int value, out int tens, out int ones);
+}
+
+type Dim : IDim
+{
+    int Level(int value = 7) { return value; }
+    void Parts(int value, out int tens, out int ones) { SplitCalls = SplitCalls + 1; tens = value / 10; ones = value % 10; }
+}
+
+type Lamp
+{
+    bool relay;
+    int level;
+    byte small;
+    string[8] label;
+
+    bool IsOn => relay;
+    bool IsOff => !relay;
+    int Level
+    {
+        get { Gets = Gets + 1; return level; }
+        set { Sets = Sets + 1; level = value; relay = value > 0; }
+    }
+    string[8] Title { get => label; set => label = value; }
+    byte Small { get => small; set => small = value; }
+    int Raw => level;
+}
+
+program Members
+{
+    Dim dim;
+    ref IDim contract = &dim;
+    Lamp[3] lamps;
+    int[4] data;
+    Pair pair;
+    byte[2] packet;
+    byte control;
+    Alarm[3] zones;
+    float sample;
+    Joiner joiner;
+    ref IJoin joins = &joiner;
+    ScaleSame sameScale;
+    ScaleOther otherScale = { peer = &sameScale };
+    ref IScale viaOther = &otherScale;
+    ref IScale viaSame = &sameScale;
+    int[4] cells;
+    int state;
+    int slot;
+    string[12] name;
+
+    int Total => lamps[0].Raw + lamps[1].Raw + lamps[2].Raw;
+
+    int Seen(int digit, int value) { Trace = Trace * 10 + digit; return value; }
+    int Mix(int a, int b = 20, int c = 3) { return a * 10000 + b * 100 + c; }
+    string[24] Greet(string[8] who = "all", Scene scene = Scene.Night) { return $"{who}/{(int)scene}"; }
+    time Wait(time delay = 30min) { return delay; }
+    bool Split(int value, out int tens, out int ones, out string[8] text)
+    {
+        SplitCalls = SplitCalls + 1;
+        tens = value / 10;
+        ones = value % 10;
+        text = "split";
+        return true;
+    }
+
+    void Parameters()
+    {
+        Defaults1 = Mix(A);
+        Defaults2 = Mix(A, 7);
+        Defaults3 = Mix(A, c: 9);
+        Trace = 0;
+        Defaults4 = Mix(c: Seen(1, 8), a: Seen(2, A));      // written order, 'b' keeps its default
+        DefaultTrace = Trace;
+        Greeting1 = Greet();
+        Greeting2 = Greet(scene: Scene.Day);
+        Waited = Wait();
+        Direct = dim.Level();
+        Through = contract.Level();
+
+        SplitCalls = 0;
+        Tens = -1;
+        Ones = -1;
+        Split(A, out _, out _, out _);
+        Split(A, out Tens, out _, out _);
+        Split(A + 1, out _, out Ones, out _);
+        contract.Parts(A, out _, out _);
+        Trace = 0;
+        Split(Seen(3, A), out _, out _, out _);
+        DiscardTrace = Trace;
+    }
+
+    void References()
+    {
+        for (int i = 0; i < 4; i = i + 1) { data[i] = 100 + i; }
+        int index = B;
+        ref int selected = &data[index];
+        index = (index + 1) % 4;            // the reference stays on the element chosen at its declaration
+        selected = selected + 1000;
+        Selected = selected + data[index] * 10000;
+        SelectedCell = data[B];
+
+        pair.first = 1;
+        pair.second = 2;
+        ref int second = &pair.second;
+        second = second * A;
+        PairY = pair.second * 10 + pair.first;
+
+        ref IDim through = &dim;
+        RefLevel = through.Level() * 100 + through.Level(B);
+    }
+
+    int Index(int digit, int value) { Trace = Trace * 10 + digit; return value; }
+
+    void Properties()
+    {
+        for (int i = 0; i < 3; i = i + 1) { lamps[i].Level = 0; }
+        Gets = 0;
+        Sets = 0;
+        Trace = 0;
+        lamps[Index(1, B % 3)].Level = Seen(2, A);      // the receiver first, then the value
+        SetTrace = Trace;
+        ReadTwice = lamps[B % 3].Level + lamps[B % 3].Level;
+        lamps[(B + 1) % 3].Level = 5;
+        LitLamps = count(lamps.IsOn);
+        IsOn = lamps[B % 3].IsOn;
+        IsOff = lamps[B % 3].IsOff;
+        LampTotal = Total;
+        lamps[0].Title = $"{Word}";
+        Title = lamps[0].Title;
+        lamps[0].Small = (byte)(A % 256);
+        Narrow = lamps[0].Small;
+    }
+
+    void Nominal()
+    {
+        Celsius low = (Celsius)X;
+        Celsius high = low + (Celsius)1.5;
+        Warmer = (float)(high - (Celsius)0.25);
+        Above = high > low;
+        Same = high == low + (Celsius)1.5;
+        Percentage part = (Percentage)((byte)(A % 100));
+        part = part + (Percentage)((byte)20);
+        Percent = (int)part;
+        Pieces pieces = (Pieces)A;
+        pieces = pieces + (Pieces)B - (Pieces)1;
+        Counted = (int)pieces;
+    }
+
+    bool ChangeHigh() { control = (byte)0xF0; return true; }
+
+    void Bits()
+    {
+        word status = Register;
+        Bit = status[C];
+        status[C] = !status[C];
+        status[(C + 8) % 16] = A > 0;
+        Written = status;
+
+        packet[0] = (byte)0;
+        packet[1] = (byte)1;
+        packet[1][7] = true;
+        HighByte = (int)(packet[1]) * 1000 + (int)(packet[0]);
+
+        ref word target = &status;
+        target[0] = true;
+        target[15] = false;
+        Referenced = (int)status;
+
+        control = (byte)0x0F;
+        control[0] = ChangeHigh();          // the other bits are those left by the right side
+        ChangedByValue = (int)control;
+
+        dword wide = (dword)0;
+        wide[31] = true;
+        wide[C] = true;
+        Wide = (uint)wide;
+        Trace = 0;
+        bool read = Register[Index(4, C)];
+        BitTrace = read ? Trace * 10 + 1 : Trace * 10;
+
+        Nibble = Register[4..7];
+        word copy = Register;
+        copy[8..11] = (uint)(A % 16);
+        Inserted = copy;
+        dword full = (dword)0;
+        full[0..31] = (uint)2864434397;
+        WholeRead = full[0..31];
+        TopBit = full[31..31];
+        full[8..23] = (uint)Register;
+        WideInserted = full[0..31];
+    }
+
+    Alarm Mask(int digit, int value) { Trace = Trace * 10 + digit; return (Alarm)((ushort)value); }
+
+    void Flags()
+    {
+        Alarm first = (Alarm)((ushort)(A % 16));
+        Alarm second = (Alarm)((ushort)(C % 16));
+        OrFlags = (int)(first | second);
+        AndFlags = (int)(first & second);
+        XorFlags = (int)(first ^ second);
+        NotFlags = (int)(~first);
+        HasAny = first.HasAny(second);
+        HasAll = first.HasAll(second);
+        AnyNone = first.HasAny(Alarm.None);
+        AllNone = first.HasAll(Alarm.None);
+
+        Alarm value = first;
+        value |= Alarm.Heat;
+        value &= second | Alarm.Heat | Alarm.Fire;
+        value ^= Alarm.Emergency;
+        Compound = (int)value;
+        value = first;
+        value.Set(second);
+        value.Clear(Alarm.Water);
+        value.Toggle(Alarm.Intrusion);
+        Methods = (int)value;
+
+        zones[0] = Alarm.None;
+        zones[1] = Alarm.None;
+        zones[2] = Alarm.None;
+        Trace = 0;
+        zones[Index(5, C % 3)].Set(Mask(6, A % 16));       // target and mask once each
+        FlagTrace = Trace;
+        Indexed = (int)(zones[0]) * 10000 + (int)(zones[1]) * 100 + (int)(zones[2]);
+        ByteNot = (int)(~Small.High) * 1000 + (int)(~(Small)((byte)(A % 256)));
+    }
+
+    void Limits()
+    {
+        IntMin = int.MinValue;
+        IntMax = int.MaxValue;
+        ShortMin = short.MinValue;
+        SByteMin = sbyte.MinValue;
+        UShortMax = ushort.MaxValue;
+        UIntMax = uint.MaxValue;
+        ByteMax = byte.MaxValue;
+        Widths = byte.BitCount * 1000000 + word.BitCount * 10000 + dword.BitCount * 100 + short.BitCount;
+        FloatLimits = X <= float.MaxValue && X >= float.MinValue && float.MaxValue > 3.4e38 && float.MinValue < -3.4e38;
+        PercentMax = (int)Percentage.MaxValue;
+    }
+
+    float Sample() { Reads = Reads + 1; return X; }
+
+    void Reals()
+    {
+        FNan = X.IsNaN;
+        FFinite = X.IsFinite;
+        FInfinity = X.IsInfinity;
+        DNan = Y.IsNaN;
+        DFinite = Y.IsFinite;
+        DInfinity = Y.IsInfinity;
+        StoredNaN = float.NaN;
+        StoredPlus = float.PositiveInfinity;
+        StoredMinus = float.NegativeInfinity;
+        WideNaN = double.NaN;
+        WidePlus = double.PositiveInfinity;
+        WideMinus = double.NegativeInfinity;
+        Reads = 0;
+        ReadNan = Sample().IsNaN;
+        Celsius reading = (Celsius)X;
+        NominalNan = reading.IsNaN;
+        sample = StoredNaN;
+        ConstantPredicates = float.NaN.IsNaN && double.PositiveInfinity.IsInfinity && !float.NegativeInfinity.IsFinite
+            && sample.IsNaN && StoredPlus.IsInfinity && WideNaN.IsNaN && WideMinus.IsInfinity;
+    }
+
+    void Texts()
+    {
+        Compacted = compact """   A    B	 C   """;
+        Templated = compact $$"""
+            Value:    {{A}}
+            Word:  [{{Word}}]
+            """;
+    }
+
+    string[48] Four(int p, int q = 2, int r = 3, int s = 4) { return $"{p}/{q}/{r}/{s}"; }
+    int Bump(int digit) { Trace = Trace * 10 + digit; state = state + digit * 1000; return state; }
+    int Nested() { return Four(s: 9, p: 8).Length; }                // writes the parameter block of Four
+    int Rename() { name = "renamed"; return 1; }
+    int Advance() { slot = (slot + 1) % 4; return 50; }
+    string[48] Tag(int count, string[12] label) { return $"{label}:{count}"; }
+    void Accumulate(ref int cell, int amount = 0, int times = 1) { cell = cell + amount * times; }
+    string[48] ShowWidths(double wide, byte small, bool flag, float real) { return $"{(int)wide}/{small}/{(flag ? 1 : 0)}/{(int)real}"; }
+
+    void ArgumentOrder()
+    {
+        for (int i = 0; i < 4; i = i + 1) { cells[i] = 10 + i; }
+        slot = B;
+        state = A;
+        PureOrder = Four(s: state + 4, r: cells[slot], q: state * 2, p: -state);
+        Trace = 0;
+        AroundCalls = Four(s: state, r: Bump(1), q: state, p: Bump(2));    // 's' and 'q' before the following call
+        AroundTrace = Trace;
+        SameBlock = Four(s: A + 1, r: Nested(), q: A + 2, p: A + 3);
+        name = Word;
+        OldText = Tag(label: name, count: Rename());
+        Accumulate(ref cells[slot], times: 3, amount: Advance());          // the element chosen before Advance()
+        CellsAfter = $"{cells[0]}/{cells[1]}/{cells[2]}/{cells[3]}/{slot}";
+        joins.Join(out ViaInterface, r: A + 5, p: A + 6);
+        MixedWidths = ShowWidths(real: (float)A * 2.0, flag: A > 5, small: (byte)A, wide: (double)A * 3.0);
+    }
+
+    string[24] Describe(int v, string[8] tag = "dflt", int pad = 3)
+    {
+        if (v > 2) { return $"{tag}!{v}/{pad}"; }                   // early return: the defaults are restored all the same
+        return $"{tag}?{v}/{pad}";
+    }
+    double Scaled(double v, double k = 1.5) { if (v < 0.0) { return -1.0; } return v * k; }
+    bool Within(int v, int lo = 10, int hi = 20) { if (v < lo) { return false; } return v <= hi; }
+    void Touch(ref int cell, int by = 1, string[8] label = "t") { if (by == 0) { return; } cell = cell + by + label.Length; }
+
+    void RestingDefaults()
+    {
+        string[16] note;
+        int r;
+        r = otherScale.Apply(out note, 3);                          // direct: the defaults of the type
+        RestDirect = $"{r}/{note}";
+        r = viaOther.Apply(out note, 3);                            // through the interface: its own defaults
+        RestInterface = $"{r}/{note}";
+        r = viaOther.Apply(out note, 3, 9, "x");
+        RestExplicit = $"{r}/{note}";
+        r = viaOther.Apply(out note, 3);                            // at rest again after the explicit call
+        RestAgain = $"{r}/{note}";
+        r = viaOther.Apply(out note, 60);
+        RestNestedOmitted = $"{r}/{note}";
+        r = viaOther.Apply(out note, 200, 4, "q");
+        RestNestedExplicit = $"{r}/{note}";
+        r = sameScale.Apply(out note, A, 7, "s");
+        RestSame = $"{r}/{note}";
+        r = viaSame.Apply(out note, A);
+        RestSameAgain = $"{r}/{note}";
+
+        string[24] a1 = Describe(5, "x", 9);                        // early return with explicit arguments
+        string[24] a2 = Describe(5);
+        string[24] a3 = Describe(1, "y");
+        string[24] a4 = Describe(1);
+        RestTexts = $"{a1}|{a2}|{a3}|{a4}";
+        double d1 = Scaled(-2.0, 8.0);
+        double d2 = Scaled((double)A);
+        double d3 = Scaled((double)A, 4.0);
+        double d4 = Scaled((double)A);
+        bool w1 = Within(A, 0, 1000);
+        bool w2 = Within(A);
+        bool w3 = Within(A, hi: 1000);
+        bool w4 = Within(A);
+        RestWide = $"{(int)d1}/{(int)(d2 * 10.0)}/{(int)d3}/{(int)(d4 * 10.0)}/{(w1 ? 1 : 0)}{(w2 ? 1 : 0)}{(w3 ? 1 : 0)}{(w4 ? 1 : 0)}";
+        int cell = 100;
+        Touch(ref cell, 0);                                         // returns before it changes anything
+        Touch(ref cell);
+        Touch(ref cell, 5, "abc");
+        Touch(ref cell);
+        RestVoid = $"{cell}";
+        RestEarly = Describe(A);
+    }
+
+    on startup
+    {
+        RestBoot = $"{Mix(1)}/{Greet()}/{contract.Level()}/{Describe(0)}";
+    }
+
+    void Takt()
+    {
+        on rising(Run)
+        {
+            RestingDefaults();
+            Parameters();
+            References();
+            Properties();
+            Nominal();
+            Bits();
+            Flags();
+            Limits();
+            Reals();
+            Texts();
+            ArgumentOrder();
+        }
+    }
+}

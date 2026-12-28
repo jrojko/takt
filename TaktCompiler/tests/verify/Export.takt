@@ -1,0 +1,43 @@
+// Stage E runtime test (tests/Integration/test_export.py): a Takt type exported as IEC FUNCTION_BLOCK.
+// Export_user.st (ordinary ST code of the Mosaic project) calls LightFB like any FB; the Takt program uses the
+// same type internally with references bound to globals.
+
+global bool button2;      // Takt-side input
+global bool lamp2;        // Takt-side output
+global int  presses2;     // Takt-side counter
+
+[IecExport]
+type LightFB
+{
+    in bool button;
+    out bool relay;
+    out int count;
+    bool state;
+    bool previousButton;
+    int step = 1;                       // initial value -> ST initializer in the adapter
+
+    void Takt()
+    {
+        if (button && !previousButton)
+        {
+            state = !state;
+            Add(step);                      // own method with a parameter (this from the IEC entry)
+        }
+        previousButton = button;
+        relay = state;
+    }
+
+    void Add(int by) { count = count + by; }
+}
+
+program Main
+{
+    LightFB office = { button = button2, relay = lamp2, count = presses2 };
+    int cycles;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        office.Takt();
+    }
+}

@@ -1,0 +1,215 @@
+module CycleTime
+root CycleTime entry CycleTime.Takt init CycleTime.<init> startup CycleTime.Setup
+
+global int Load = 20000
+global bool Run
+global time HostStart
+global uint Cycles
+global uint CountSeen
+global uint CountErrors
+global int FirstHits
+global int FirstErrors
+global time FirstDelta = 99
+global uint FirstCount
+global uint StartupCount = 99
+global time StartupDelta = 99
+global time StartupNow
+global time SinceStartup
+global int NowChanges
+global int DeltaErrors
+global time MinDelta = 2073600000
+global time MaxDelta
+global time NowSeen
+global uint Sink
+global time Elapsed
+global time Measured
+global int ElapsedErrors
+global int Reached
+global time ReachedAt
+global time Zero
+global time Second
+global time Largest
+global time Beyond
+global time Half
+global time FromHost
+global time HostNow
+global time Nested
+global bool <firstCycleActive> = false
+global bool <firstCyclePending> = true
+global time <cycleDelta> = 0
+global time <cyclePrevious>
+global uint <cycleRunning> = 0
+global uint <cycleCount> = 0
+
+struct Probe
+  time now
+  uint count
+
+struct CycleTime
+  Probe left
+  Probe right
+  time previous
+  time started
+  bool <state0>
+  bool <state1>
+  uint <state2>
+  uint <state3>
+
+function Age(time start) : time
+  # 42: time Age(time start) { return elapsed(start); }
+  return (limitelapsed (sub.time extern:%SL52 param:start))
+
+method Probe.Sample() : void
+  # 48: void Sample() { now = Cycle.Now; count = Cycle.Count; }
+  this.now = extern:%SL52
+  this.count = <cycleCount>
+
+init CycleTime.<init>() : void
+  this.<state0> = true:bool
+
+method CycleTime.Setup() : void
+  # 61: StartupCount = Cycle.Count;
+  StartupCount = <cycleCount>
+  # 62: StartupDelta = Cycle.Delta;
+  StartupDelta = <cycleDelta>
+  # 63: StartupNow = Cycle.Now;
+  StartupNow = extern:%SL52
+
+method CycleTime.Takt() : void
+  local time a
+  local int i
+  local bool __t0
+  local time __t1
+  local uint __t2
+  local uint __t3
+  local time __t4
+  local time __t5
+  local time __t6
+  # 68: time a = Cycle.Now;
+  %a = extern:%SL52
+  # 69: Cycles = Cycles + 1;
+  Cycles = (add.uint Cycles 1:uint)
+  # 70: CountSeen = Cycle.Count;
+  CountSeen = <cycleCount>
+  # 71: if (CountSeen != Cycles) { CountErrors = CountErrors + 1; }
+  ifnot (ne.bool CountSeen Cycles) goto L0
+  CountErrors = (add.uint CountErrors 1:uint)
+ L0:
+  # 72: if (Cycle.First != firstCycle()) { FirstErrors = FirstErrors + 1; }
+  ifnot (ne.bool <firstCycleActive> <firstCycleActive>) goto L1
+  FirstErrors = (add.int FirstErrors 1:int)
+ L1:
+  # 73: if (Cycle.First)
+  ifnot <firstCycleActive> goto L2
+  # 75: FirstHits = FirstHits + 1;
+  FirstHits = (add.int FirstHits 1:int)
+  # 76: FirstDelta = Cycle.Delta;
+  FirstDelta = <cycleDelta>
+  # 77: FirstCount = Cycle.Count;
+  FirstCount = <cycleCount>
+  # 78: SinceStartup = elapsed(StartupNow);
+  SinceStartup = (limitelapsed (sub.time extern:%SL52 StartupNow))
+  goto L3
+ L2:
+  # 82: if (Cycle.Delta != a - previous) { DeltaErrors = DeltaErrors + 1; }
+  ifnot (ne.bool <cycleDelta> (sub.time %a this.previous)) goto L4
+  DeltaErrors = (add.int DeltaErrors 1:int)
+ L4:
+  # 83: if (Cycle.Delta < MinDelta) { MinDelta = Cycle.Delta; }
+  ifnot (lt.bool <cycleDelta> MinDelta) goto L5
+  MinDelta = <cycleDelta>
+ L5:
+  # 84: if (Cycle.Delta > MaxDelta) { MaxDelta = Cycle.Delta; }
+  ifnot (gt.bool <cycleDelta> MaxDelta) goto L6
+  MaxDelta = <cycleDelta>
+ L6:
+ L3:
+  # 86: previous = a;
+  this.previous = %a
+  # 88: for (int i = 0; i < Load; i = i + 1) { Sink = Sink + (uint)i; }
+  %i = 0:int
+ L7:
+  ifnot (lt.bool %i Load) goto L9
+  Sink = (add.uint Sink uint(%i))
+ L8:
+  %i = (add.int %i 1:int)
+  goto L7
+ L9:
+  # 89: left.Sample();
+  call Probe.Sample(this.left)
+  # 90: right.Sample();
+  call Probe.Sample(this.right)
+  # 91: if (Cycle.Now != a || left.now != a || right.now != a || left.count != right.count) { NowChanges = NowChanges + 1; }
+  ifnot (or.bool (or.bool (or.bool (ne.bool extern:%SL52 %a) (ne.bool this.left.now %a)) (ne.bool this.right.now %a)) (ne.bool this.left.count this.right.count)) goto L10
+  NowChanges = (add.int NowChanges 1:int)
+ L10:
+  # 92: NowSeen = a;
+  NowSeen = %a
+  # 94: if (rising(Run)) { started = Cycle.Now; ReachedAt = 0ms; Reached = 0; }
+  %__t0 = edge(Run, this.<state0>)
+  ifnot %__t0 goto L11
+  this.started = extern:%SL52
+  ReachedAt = 0:time
+  Reached = 0:int
+ L11:
+  # 95: Measured = duration(Run);
+  %__t1 = 0:time
+  ifnot Run goto L14
+  %__t2 = extern:%SL52
+  ifnot this.<state1> goto L13
+  %__t3 = (sub.uint %__t2 this.<state2>)
+  this.<state2> = %__t2
+  ifnot (ge.bool %__t3 (sub.uint 2147483647:uint this.<state3>)) goto L15
+  this.<state3> = 2147483647:uint
+  goto L16
+ L15:
+  this.<state3> = (add.uint this.<state3> %__t3)
+ L16:
+  %__t1 = (time)(this.<state3>)
+  goto L12
+ L13:
+  this.<state2> = %__t2
+  this.<state3> = 0:uint
+  this.<state1> = true:bool
+  goto L12
+ L14:
+  this.<state1> = false:bool
+ L12:
+  Measured = %__t1
+  # 96: if (Run)
+  ifnot Run goto L17
+  # 98: Elapsed = elapsed(started);
+  Elapsed = (limitelapsed (sub.time extern:%SL52 this.started))
+  # 99: if (Elapsed != Measured) { ElapsedErrors = ElapsedErrors + 1; }
+  ifnot (ne.bool Elapsed Measured) goto L18
+  ElapsedErrors = (add.int ElapsedErrors 1:int)
+ L18:
+  # 100: if (elapsed(started) >= 500ms)
+  ifnot (ge.bool (limitelapsed (sub.time extern:%SL52 this.started)) 500:time) goto L19
+  # 102: if (Reached == 0) { ReachedAt = Elapsed; }
+  ifnot (eq.bool Reached 0:int) goto L20
+  ReachedAt = Elapsed
+ L20:
+  # 103: Reached = Reached + 1;
+  Reached = (add.int Reached 1:int)
+ L19:
+ L17:
+  # 107: Zero = elapsed(Cycle.Now);
+  Zero = (limitelapsed (sub.time extern:%SL52 extern:%SL52))
+  # 108: Second = elapsed(Cycle.Now - 1s);
+  Second = (limitelapsed (sub.time extern:%SL52 (sub.time extern:%SL52 1000:time)))
+  # 109: Largest = elapsed(Cycle.Now - 2147483647ms);
+  Largest = (limitelapsed (sub.time extern:%SL52 (sub.time extern:%SL52 2147483647:time)))
+  # 110: Beyond = elapsed(Cycle.Now + 1ms);
+  Beyond = (limitelapsed (sub.time extern:%SL52 (add.time extern:%SL52 1:time)))
+  # 111: Half = elapsed(Cycle.Now - 2147483647ms - 1ms);
+  Half = (limitelapsed (sub.time extern:%SL52 (sub.time (sub.time extern:%SL52 2147483647:time) 1:time)))
+  # 112: FromHost = elapsed(HostStart);
+  FromHost = (limitelapsed (sub.time extern:%SL52 HostStart))
+  # 113: HostNow = Cycle.Now;
+  HostNow = extern:%SL52
+  # 114: Nested = Age(Cycle.Now - Age(Cycle.Now - 3ms)) + elapsed(Cycle.Now - 4ms);
+  %__t5 = extern:%SL52
+  %__t4 = call Age((sub.time extern:%SL52 3:time))
+  %__t6 = call Age((sub.time %__t5 %__t4))
+  Nested = (add.time %__t6 (limitelapsed (sub.time extern:%SL52 (sub.time extern:%SL52 4:time))))

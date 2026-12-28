@@ -1,0 +1,90 @@
+// The calls to tan here bind to the raw xPRO instruction, never to the public built-in.
+$type $function($type angle)
+{
+    if (!angle.IsFinite) return $type.NaN;
+    if (angle == 0.0) return angle;  // preserve signed zero
+    if (abs(angle) <= 1.5) return tan(angle);
+
+    double x = (double)angle;
+    // Reduce |x| to the nearest multiple of pi/2. Using three non-overlapping pieces
+    // of pi/2 preserves the residual near a pole. Bound the quotient so that each
+    // multiplication of the first two pieces is exact in LREAL.
+    if (abs(x) <= 1048576.0)
+    {
+        double magnitude = abs(x);
+        int n = (int)(magnitude * 0.63661977236758134308 + 0.5);
+        double k = (double)n;
+        double residual = ((magnitude - k * 1.57079632673412561417)
+            - k * 6.07710050630396597660e-11) - k * 2.02226624879595063154e-21;
+        double result = tan(residual);
+        if ((n & 1) != 0)
+        {
+            if (result == 0.0)
+                result = residual < 0.0 ? double.PositiveInfinity : double.NegativeInfinity;
+            else
+                result = -1.0 / result;
+        }
+        return ($type)(x < 0.0 ? -result : result);
+    }
+
+    // Payne-Hanek for large arguments: combine the exact 53-bit mantissa with
+    // floor(2/pi * 2^1200). Take the quadrant and 108 fractional bits, never
+    // constructing the huge quotient as a real or integer.
+    double mantissa = abs(x);
+    int exponent = 0;
+    while (mantissa >= 4294967296.0)
+    {
+        mantissa *= 2.3283064365386962890625e-10;
+        exponent += 32;
+    }
+    while (mantissa >= 2.0)
+    {
+        mantissa *= 0.5;
+        exponent++;
+    }
+
+    // Mantissa as five base-4096 digits, most significant first.
+    mantissa *= 16.0;
+    int m4 = (int)mantissa; mantissa = (mantissa - (double)m4) * 4096.0;
+    int m3 = (int)mantissa; mantissa = (mantissa - (double)m3) * 4096.0;
+    int m2 = (int)mantissa; mantissa = (mantissa - (double)m2) * 4096.0;
+    int m1 = (int)mantissa; mantissa = (mantissa - (double)m1) * 4096.0;
+    int m0 = (int)mantissa;
+
+    int shift = (exponent - 52) % 12;
+    if (shift < 0) shift += 12;
+    int boundary = 100 - ((exponent - 52 - shift) / 12);
+    int carry = 0;
+    uint shiftedCarry = 0;
+    uint integerDigit = 0;
+    bool roundUp = false;
+    double fraction = 0.0;
+    double complement = 0.0;
+    for (int i = 0; i <= boundary; i++)
+    {
+        int sum = carry + m0 * taktMathTwoOverPi[i + 4] + m1 * taktMathTwoOverPi[i + 3]
+            + m2 * taktMathTwoOverPi[i + 2] + m3 * taktMathTwoOverPi[i + 1] + m4 * taktMathTwoOverPi[i];
+        carry = sum / 4096;
+        uint limb = (uint)(sum & 4095) << shift | shiftedCarry;
+        shiftedCarry = limb >> 12;
+        uint digit = limb & 4095;
+        if (i == boundary) integerDigit = digit;
+        else if (i >= boundary - 9)
+        {
+            fraction = (fraction + (double)digit) * 0.000244140625;
+            complement = (complement + (double)(4095 - digit)) * 0.000244140625;
+            if (i == boundary - 1) roundUp = digit >= 2048;
+        }
+    }
+
+    double reduced = (roundUp ? -complement : fraction) * 1.57079632679489661923;
+    double tangent = tan(reduced);
+    if (((integerDigit + (roundUp ? (uint)1 : (uint)0)) & 1) != 0)
+    {
+        if (tangent == 0.0)
+            tangent = roundUp ? double.PositiveInfinity : double.NegativeInfinity;
+        else
+            tangent = -1.0 / tangent;
+    }
+    return ($type)(x < 0.0 ? -tangent : tangent);
+}

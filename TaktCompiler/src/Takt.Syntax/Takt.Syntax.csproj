@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Takt.Syntax: ANTLR4 grammar, generated lexer/parser, AST and diagnostics.
+    The lexer/parser are regenerated from $(TaktGrammar) on every build in which the
+    grammar changed. The ANTLR tool jar is downloaded once into tools/antlr and its
+    SHA-256 is verified, so the generated code is reproducible.
+    Requires Java 11+ on PATH (or JAVA_HOME).
+  -->
+
+  <PropertyGroup>
+    <RootNamespace>Takt.Syntax</RootNamespace>
+    <AntlrVersion>4.13.1</AntlrVersion>
+    <AntlrJarName>antlr4-$(AntlrVersion)-complete.jar</AntlrJarName>
+    <AntlrJarUrl>https://repo1.maven.org/maven2/org/antlr/antlr4/$(AntlrVersion)/$(AntlrJarName)</AntlrJarUrl>
+    <AntlrJarSha256>BC13A9C57A8DD7D5196888211E5EDE657CB64A3CE968608697E4F668251A8487</AntlrJarSha256>
+    <AntlrJarDir>$(TaktRepoRoot)tools\antlr\</AntlrJarDir>
+    <AntlrJar>$(AntlrJarDir)$(AntlrJarName)</AntlrJar>
+    <TaktGrammar>$(TaktRepoRoot)Takt.g4</TaktGrammar>
+    <AntlrOutDir>$(MSBuildProjectDirectory)\obj\Antlr\</AntlrOutDir>
+    <!-- CS3021: generated code carries [CLSCompliant(false)]. -->
+    <NoWarn>$(NoWarn);CS3021</NoWarn>
+    <JavaExe Condition="'$(JAVA_HOME)' != ''">$(JAVA_HOME)\bin\java</JavaExe>
+    <JavaExe Condition="'$(JavaExe)' == ''">java</JavaExe>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Antlr4.Runtime.Standard" Version="$(AntlrVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(TaktGrammar)" Link="Grammar\Takt.g4" />
+    <InternalsVisibleTo Include="Takt.Tests" />
+  </ItemGroup>
+
+  <Target Name="TaktEnsureAntlrJar" Condition="!Exists('$(AntlrJar)')">
+    <DownloadFile SourceUrl="$(AntlrJarUrl)" DestinationFolder="$(AntlrJarDir)" />
+  </Target>
+
+  <Target Name="TaktVerifyAntlrJar" DependsOnTargets="TaktEnsureAntlrJar">
+    <GetFileHash Files="$(AntlrJar)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_AntlrJarActualSha256" />
+    </GetFileHash>
+    <Error Condition="'$(_AntlrJarActualSha256)' != '$(AntlrJarSha256)'"
+           Text="ANTLR jar checksum mismatch: $(AntlrJar) has SHA-256 $(_AntlrJarActualSha256), expected $(AntlrJarSha256). Delete the file and rebuild." />
+  </Target>
+
+  <Target Name="TaktGenerateParser"
+          BeforeTargets="CoreCompile"
+          DependsOnTargets="TaktVerifyAntlrJar"
+          Inputs="$(TaktGrammar);$(AntlrJar);$(MSBuildProjectFullPath)"
+          Outputs="$(AntlrOutDir)TaktParser.cs;$(AntlrOutDir)TaktLexer.cs;$(AntlrOutDir)TaktVisitor.cs;$(AntlrOutDir)TaktBaseVisitor.cs">
+    <MakeDir Directories="$(AntlrOutDir)" />
+    <!-- -Werror: grammar warnings (ambiguities, implicit tokens…) fail the build. -->
+    <Exec Command="&quot;$(JavaExe)&quot; -jar &quot;$(AntlrJar)&quot; -Dlanguage=CSharp -visitor -no-listener -Werror -package Takt.Syntax.Generated -Xexact-output-dir -o &quot;$(AntlrOutDir.TrimEnd('\'))&quot; &quot;$(TaktGrammar)&quot;" />
+  </Target>
+
+  <Target Name="TaktIncludeGeneratedParser" AfterTargets="TaktGenerateParser" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Compile Include="$(AntlrOutDir)*.cs" />
+    </ItemGroup>
+  </Target>
+
+</Project>

@@ -1,0 +1,9 @@
+(* Forms of declarations inside a type after the rules of the semantic check are applied. *)
+componentPropertyDoc = typeName, Identifier, ( "=>", expression, ";" | "{", ( componentGetterDoc, [ componentSetterDoc ] | componentSetterDoc, componentGetterDoc ), "}" ) ;
+componentGetterDoc = "get", ( "=>", expression, ";" | block ) ;
+componentSetterDoc = "set", ( "=>", expression, ";" | block ) ;
+componentInstanceDoc = qualifiedName, componentInstanceDeclaratorDoc, { ",", componentInstanceDeclaratorDoc }, ";" ;
+componentInstanceDeclaratorDoc = Identifier, [ "=", objectInit ] ;
+componentArrayDoc = qualifiedName, "[", bound, [ "," ], "]", componentArrayDeclaratorDoc, { ",", componentArrayDeclaratorDoc }, ";" ;
+componentArrayDeclaratorDoc = Identifier, [ "=", componentArrayInitDoc ] ;
+componentArrayInitDoc = "[", objectInit, { ",", objectInit }, [ "," ], "]" ;

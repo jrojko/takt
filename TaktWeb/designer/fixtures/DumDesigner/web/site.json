@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "id": "dum",
+  "title": "Dům",
+  "defaultPage": "prehled",
+  "frame": {
+    "brand": "Takt",
+    "caption": "Web Designer",
+    "providerBadge": "Simulace"
+  },
+  "pages": [
+    "pages/prehled.json",
+    "pages/pudorys.json",
+    "pages/osvetleni.json",
+    "pages/zaluzie.json"
+  ],
+  "navigation": [
+    {
+      "page": "prehled",
+      "label": "Přehled",
+      "icon": "overview"
+    },
+    {
+      "page": "pudorys",
+      "label": "Půdorys",
+      "icon": "plan"
+    },
+    {
+      "page": "osvetleni",
+      "label": "Osvětlení",
+      "icon": "light"
+    },
+    {
+      "page": "zaluzie",
+      "label": "Žaluzie",
+      "icon": "blind"
+    }
+  ],
+  "libraries": [
+    "shared:dum"
+  ],
+  "assets": {
+    "floor": "assets/prizemi.svg"
+  },
+  "theme": {
+    "accent": "#426656",
+    "canvas": "#f2f3ed"
+  },
+  "components": {
+    "Dum.svetla[0]": {
+      "name": "Obývací pokoj · Hlavní",
+      "group": "Obývací pokoj"
+    },
+    "Dum.svetla[1]": {
+      "name": "Kuchyň · Hlavní",
+      "group": "Kuchyň"
+    },
+    "Dum.svetla[2]": {
+      "name": "Ložnice · Hlavní",
+      "group": "Ložnice"
+    },
+    "Dum.svetla[3]": {
+      "name": "Pracovna · Hlavní",
+      "group": "Pracovna"
+    },
+    "Dum.svetla[4]": {
+      "name": "Chodba · Hlavní",
+      "group": "Chodba"
+    },
+    "Dum.svetla[5]": {
+      "name": "Vstup · Hlavní",
+      "group": "Vstup"
+    },
+    "Dum.svetla[6]": {
+      "name": "Koupelna · Hlavní",
+      "group": "Koupelna"
+    },
+    "Dum.svetla[7]": {
+      "name": "Terasa · Hlavní",
+      "group": "Terasa"
+    },
+    "Dum.svetla[8]": {
+      "name": "Garáž · Hlavní",
+      "group": "Garáž"
+    },
+    "Dum.svetla[9]": {
+      "name": "Technická místnost · Hlavní",
+      "group": "Technická místnost"
+    },
+    "Dum.svetla[10]": {
+      "name": "Obývací pokoj · Strop",
+      "group": "Obývací pokoj"
+    },
+    "Dum.svetla[11]": {
+      "name": "Kuchyň · Strop",
+      "group": "Kuchyň"
+    },
+    "Dum.svetla[12]": {
+      "name": "Ložnice · Strop",
+      "group": "Ložnice"
+    },
+    "Dum.svetla[13]": {
+      "name": "Pracovna · Strop",
+      "group": "Pracovna"
+    },
+    "Dum.svetla[14]": {
+      "name": "Chodba · Strop",
+      "group": "Chodba"
+    },
+    "Dum.svetla[15]": {
+      "name": "Vstup · Strop",
+      "group": "Vstup"
+    },
+    "Dum.svetla[16]": {
+      "name": "Koupelna · Strop",
+      "group": "Koupelna"
+    },
+    "Dum.svetla[17]": {
+      "name": "Terasa · Strop",
+      "group": "Terasa"
+    },
+    "Dum.svetla[18]": {
+      "name": "Garáž · Strop",
+      "group": "Garáž"
+    },
+    "Dum.svetla[19]": {
+      "name": "Technická místnost · Strop",
+      "group": "Technická místnost"
+    },
+    "Dum.svetla[20]": {
+      "name": "Obývací pokoj · Bodové",
+      "group": "Obývací pokoj"
+    },
+    "Dum.svetla[21]": {
+      "name": "Kuchyň · Bodové",
+      "group": "Kuchyň"
+    },
+    "Dum.svetla[22]": {
+      "name": "Ložnice · Bodové",
+      "group": "Ložnice"
+    },
+    "Dum.svetla[23]": {
+      "name": "Pracovna · Bodové",
+      "group": "Pracovna"
+    },
+    "Dum.svetla[24]": {
+      "name": "Chodba · Bodové",
+      "group": "Chodba"
+    },
+    "Dum.svetla[25]": {
+      "name": "Vstup · Bodové",
+      "group": "Vstup"
+    },
+    "Dum.svetla[26]": {
+      "name": "Koupelna · Bodové",
+      "group": "Koupelna"
+    },
+    "Dum.svetla[27]": {
+      "name": "Terasa · Bodové",
+      "group": "Terasa"
+    },
+    "Dum.svetla[28]": {
+      "name": "Garáž · Bodové",
+      "group": "Garáž"
+    },
+    "Dum.svetla[29]": {
+      "name": "Technická místnost · Bodové",
+      "group": "Technická místnost"
+    },
+    "Dum.svetla[30]": {
+      "name": "Obývací pokoj · Nástěnné",
+      "group": "Obývací pokoj"
+    },
+    "Dum.svetla[31]": {
+      "name": "Kuchyň · Nástěnné",
+      "group": "Kuchyň"
+    },
+    "Dum.svetla[32]": {
+      "name": "Ložnice · Nástěnné",
+      "group": "Ložnice"
+    },
+    "Dum.svetla[33]": {
+      "name": "Pracovna · Nástěnné",
+      "group": "Pracovna"
+    },
+    "Dum.svetla[34]": {
+      "name": "Chodba · Nástěnné",
+      "group": "Chodba"
+    },
+    "Dum.svetla[35]": {
+      "name": "Vstup · Nástěnné",
+      "group": "Vstup"
+    },
+    "Dum.svetla[36]": {
+      "name": "Koupelna · Nástěnné",
+      "group": "Koupelna"
+    },
+    "Dum.svetla[37]": {
+      "name": "Terasa · Nástěnné",
+      "group": "Terasa"
+    },
+    "Dum.svetla[38]": {
+      "name": "Garáž · Nástěnné",
+      "group": "Garáž"
+    },
+    "Dum.svetla[39]": {
+      "name": "Technická místnost · Nástěnné",
+      "group": "Technická místnost"
+    },
+    "Dum.svetla[40]": {
+      "name": "Obývací pokoj · Nepřímé",
+      "group": "Obývací pokoj"
+    },
+    "Dum.svetla[41]": {
+      "name": "Kuchyň · Nepřímé",
+      "group": "Kuchyň"
+    },
+    "Dum.svetla[42]": {
+      "name": "Ložnice · Nepřímé",
+      "group": "Ložnice"
+    },
+    "Dum.svetla[43]": {
+      "name": "Pracovna · Nepřímé",
+      "group": "Pracovna"
+    },
+    "Dum.svetla[44]": {
+      "name": "Chodba · Nepřímé",
+      "group": "Chodba"
+    },
+    "Dum.svetla[45]": {
+      "name": "Vstup · Nepřímé",
+      "group": "Vstup"
+    },
+    "Dum.svetla[46]": {
+      "name": "Koupelna · Nepřímé",
+      "group": "Koupelna"
+    },
+    "Dum.svetla[47]": {
+      "name": "Terasa · Nepřímé",
+      "group": "Terasa"
+    },
+    "Dum.svetla[48]": {
+      "name": "Garáž · Nepřímé",
+      "group": "Garáž"
+    },
+    "Dum.svetla[49]": {
+      "name": "Technická místnost · Nepřímé",
+      "group": "Technická místnost"
+    },
+    "Dum.svetla[50]": {
+      "name": "Obývací pokoj · Servisní",
+      "group": "Obývací pokoj"
+    },
+    "Dum.svetla[51]": {
+      "name": "Kuchyň · Servisní",
+      "group": "Kuchyň"
+    },
+    "Dum.svetla[52]": {
+      "name": "Ložnice · Servisní",
+      "group": "Ložnice"
+    },
+    "Dum.svetla[53]": {
+      "name": "Pracovna · Servisní",
+      "group": "Pracovna"
+    },
+    "Dum.svetla[54]": {
+      "name": "Chodba · Servisní",
+      "group": "Chodba"
+    },
+    "Dum.svetla[55]": {
+      "name": "Vstup · Servisní",
+      "group": "Vstup"
+    },
+    "Dum.svetla[56]": {
+      "name": "Koupelna · Servisní",
+      "group": "Koupelna"
+    },
+    "Dum.svetla[57]": {
+      "name": "Terasa · Servisní",
+      "group": "Terasa"
+    },
+    "Dum.svetla[58]": {
+      "name": "Garáž · Servisní",
+      "group": "Garáž"
+    },
+    "Dum.svetla[59]": {
+      "name": "Technická místnost · Servisní",
+      "group": "Technická místnost"
+    },
+    "Dum.zaluzie[0]": {
+      "name": "Obývací pokoj · Jih",
+      "group": "Obývací pokoj"
+    },
+    "Dum.zaluzie[1]": {
+      "name": "Kuchyň · Jih",
+      "group": "Kuchyň"
+    },
+    "Dum.zaluzie[2]": {
+      "name": "Ložnice · Jih",
+      "group": "Ložnice"
+    },
+    "Dum.zaluzie[3]": {
+      "name": "Pracovna · Jih",
+      "group": "Pracovna"
+    },
+    "Dum.zaluzie[4]": {
+      "name": "Chodba · Jih",
+      "group": "Chodba"
+    },
+    "Dum.zaluzie[5]": {
+      "name": "Vstup · Jih",
+      "group": "Vstup"
+    },
+    "Dum.zaluzie[6]": {
+      "name": "Koupelna · Jih",
+      "group": "Koupelna"
+    },
+    "Dum.zaluzie[7]": {
+      "name": "Terasa · Jih",
+      "group": "Terasa"
+    },
+    "Dum.zaluzie[8]": {
+      "name": "Garáž · Jih",
+      "group": "Garáž"
+    },
+    "Dum.zaluzie[9]": {
+      "name": "Technická místnost · Jih",
+      "group": "Technická místnost"
+    },
+    "Dum.zaluzie[10]": {
+      "name": "Obývací pokoj · Východ",
+      "group": "Obývací pokoj"
+    },
+    "Dum.zaluzie[11]": {
+      "name": "Kuchyň · Východ",
+      "group": "Kuchyň"
+    },
+    "Dum.zaluzie[12]": {
+      "name": "Ložnice · Východ",
+      "group": "Ložnice"
+    },
+    "Dum.zaluzie[13]": {
+      "name": "Pracovna · Východ",
+      "group": "Pracovna"
+    },
+    "Dum.zaluzie[14]": {
+      "name": "Chodba · Východ",
+      "group": "Chodba"
+    },
+    "Dum.zaluzie[15]": {
+      "name": "Vstup · Východ",
+      "group": "Vstup"
+    },
+    "Dum.zaluzie[16]": {
+      "name": "Koupelna · Východ",
+      "group": "Koupelna"
+    },
+    "Dum.zaluzie[17]": {
+      "name": "Terasa · Východ",
+      "group": "Terasa"
+    },
+    "Dum.zaluzie[18]": {
+      "name": "Garáž · Východ",
+      "group": "Garáž"
+    },
+    "Dum.zaluzie[19]": {
+      "name": "Technická místnost · Východ",
+      "group": "Technická místnost"
+    },
+    "Dum.zaluzie[20]": {
+      "name": "Obývací pokoj · Západ",
+      "group": "Obývací pokoj"
+    },
+    "Dum.zaluzie[21]": {
+      "name": "Kuchyň · Západ",
+      "group": "Kuchyň"
+    },
+    "Dum.zaluzie[22]": {
+      "name": "Ložnice · Západ",
+      "group": "Ložnice"
+    },
+    "Dum.zaluzie[23]": {
+      "name": "Pracovna · Západ",
+      "group": "Pracovna"
+    },
+    "Dum.zaluzie[24]": {
+      "name": "Chodba · Západ",
+      "group": "Chodba"
+    },
+    "Dum.zaluzie[25]": {
+      "name": "Vstup · Západ",
+      "group": "Vstup"
+    },
+    "Dum.zaluzie[26]": {
+      "name": "Koupelna · Západ",
+      "group": "Koupelna"
+    },
+    "Dum.zaluzie[27]": {
+      "name": "Terasa · Západ",
+      "group": "Terasa"
+    },
+    "Dum.zaluzie[28]": {
+      "name": "Garáž · Západ",
+      "group": "Garáž"
+    },
+    "Dum.zaluzie[29]": {
+      "name": "Technická místnost · Západ",
+      "group": "Technická místnost"
+    }
+  },
+  "state": {}
+}

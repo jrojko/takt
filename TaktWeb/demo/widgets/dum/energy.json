@@ -1,0 +1,99 @@
+{
+  "$schema": "../../../runtime/schema.json#/$defs/widget",
+  "title": "Energetické toky",
+  "representation": "panel",
+  "inputs": {
+    "solar": {
+      "type": "component",
+      "profile": "solar"
+    },
+    "meter": {
+      "type": "component",
+      "profile": "meter"
+    },
+    "battery": {
+      "type": "component",
+      "profile": "battery"
+    }
+  },
+  "body": {
+    "type": "panel",
+    "title": "Energetické toky",
+    "children": [
+      {
+        "type": "row",
+        "layout": "energy",
+        "children": [
+          {
+            "type": "stat",
+            "label": "Výroba",
+            "value": {
+              "ref": "property",
+              "device": {
+                "ref": "input",
+                "key": "solar"
+              },
+              "property": "power"
+            },
+            "unit": "kW",
+            "icon": "solar"
+          },
+          {
+            "type": "stat",
+            "label": "Spotřeba",
+            "value": {
+              "ref": "property",
+              "device": {
+                "ref": "input",
+                "key": "meter"
+              },
+              "property": "power"
+            },
+            "unit": "kW",
+            "icon": "activity"
+          },
+          {
+            "type": "stat",
+            "label": "Baterie",
+            "value": {
+              "ref": "property",
+              "device": {
+                "ref": "input",
+                "key": "battery"
+              },
+              "property": "charge"
+            },
+            "unit": "%",
+            "icon": "battery"
+          }
+        ]
+      },
+      {
+        "type": "indicator",
+        "value": {
+          "ref": "property",
+          "device": {
+            "ref": "input",
+            "key": "battery"
+          },
+          "property": "charging"
+        },
+        "on": "Baterie se nabíjí",
+        "off": "Baterie se nenabíjí"
+      },
+      {
+        "type": "button",
+        "label": "Přepnout nabíjení v simulaci",
+        "action": {
+          "kind": "command",
+          "device": {
+            "ref": "input",
+            "key": "battery"
+          },
+          "command": "toggle_charge",
+          "args": {}
+        }
+      }
+    ]
+  }
+}

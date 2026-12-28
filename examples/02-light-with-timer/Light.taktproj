@@ -1,0 +1,7 @@
+{
+  "name": "Light",
+  "target": "F2",
+  "sources": ["Light.takt"],
+  // TON comes from a Mosaic library. It is searched for in the project folder, in LocalLib and in the Mosaic installation (…\Teco\Mosaic*\LIB).
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

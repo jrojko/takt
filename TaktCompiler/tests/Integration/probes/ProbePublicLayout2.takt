@@ -1,0 +1,54 @@
+// Second layout probe for D-074 phase B (compile only): the edge cases of the packing rule found by ProbePublicLayout.
+struct Bb
+{
+    bool p;
+    bool q;
+}
+
+struct E
+{
+    byte head;
+    bool a;
+    bool[9] wide;        // more than one byte of bits
+    bool b;              // a bool after a bool array
+    Bb pair;             // nested struct of bools
+    bool c;              // a bool after a nested struct
+    bool d;
+    bool e1;
+    bool e2;
+    bool e3;
+    bool e4;
+    bool e5;
+    bool e6;
+    bool e7;             // nine bools in a row: spill into the next byte
+    double big;
+    string[1] one;
+    Bb[2] pairs;         // array of structs
+    int[2] nums;
+    [PublicOut] bool outflag;
+    [NotPublic] short hidden;
+    ushort tail;
+}
+
+struct Nine
+{
+    bool b0; bool b1; bool b2; bool b3; bool b4; bool b5; bool b6; bool b7; bool b8;
+}
+
+[Public] global E e;
+[Public("x0", "x1")] global E[2] xs;
+[Public("n0", "n1", "n2")] global Nine[3] nine;
+[Public] global E[2] plain;
+
+global int mode;
+
+program Main
+{
+    void Takt()
+    {
+        e.head = (byte)mode;
+        xs[1].tail = (ushort)e.head;
+        nine[2].b8 = e.d;
+        plain[1].c = nine[2].b8;
+    }
+}

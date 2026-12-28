@@ -1,0 +1,6 @@
+{
+  "name": "TaktZones",
+  "target": "K",
+  "sources": ["TaktZones/TaktZones/*.takt"],
+  "output": "TaktZones/TaktZones/out"
+}

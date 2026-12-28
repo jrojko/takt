@@ -1,0 +1,40 @@
+// N8, variant of tests/verify/Retain.takt for Run-Retention.ps1: larger types, longer string and arrays, a structure with one more member
+// What a warm upload of this program does with the retained values is not known beforehand; the run only records it.
+struct Sample
+{
+    int count;
+    bool flag;
+    time elapsed;
+}
+
+struct Extended
+{
+    int count;
+    bool flag;
+    time elapsed;
+    int extra;
+}
+
+global retain double keepInt;           // int
+global retain bool keepFlag;            // unchanged
+global retain double keepFloat;         // float
+global retain time keepTime;            // unchanged
+global retain string[32] keepText;      // string[16]
+global retain int[6] keepArray;         // int[4]
+global retain bool[18] keepBits;        // bool[10]
+global retain Extended keepSample;      // Sample
+global retain Sample[3] keepSamples;    // Sample[2]
+
+global int plainInt;            // control: an ordinary global
+global int retainVariant;       // proves that this program runs
+
+program Main
+{
+    int cycles;
+
+    void Takt()
+    {
+        retainVariant = 2;
+        cycles = cycles + 1;
+    }
+}

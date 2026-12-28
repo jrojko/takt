@@ -1,0 +1,11 @@
+{
+  "name": "IoImport",
+  "target": "F2",
+  "sources": ["IoImport.takt"],
+  // The IOConfigurator folder of a Mosaic project (or its config.xml directly), relative to this file.
+  // In a real project for example "../MyProject/IOConfigurator". Takt only reads it.
+  "ioConfig": "IOConfigurator",
+  // Only to run in a simulator without I/O modules: a stand-in for the generated CONFIG.ST (images and aliases).
+  // Leave this line out in a real project – the IOConfigurator creates CONFIG.ST itself.
+  "iecSources": ["IoImport_config.st"]
+}

@@ -1,0 +1,127 @@
+module Groups
+root Main entry Main.Takt init Main.<init>
+
+global int cmd
+global bool anyOn
+global bool lampsOn
+
+interface ISwitchable
+  [0] IsOn() : bool
+  [1] Set(bool on) : void
+
+struct Lamp
+  bool state
+  int sets
+
+struct Fan
+  int speed
+
+struct Group
+  iref ISwitchable[] items
+
+struct Main
+  Lamp a
+  Lamp b
+  Fan f
+  Group all
+  Group lamps
+  iref ISwitchable[3] all.items
+  iref ISwitchable[2] lamps.items
+
+method virtual Lamp.IsOn() : bool params ISwitchable.IsOn
+  # 12: bool IsOn() { return state; }
+  return this.state
+
+method virtual Lamp.Set(bool on) : void params ISwitchable.Set
+  local bool on
+  %on = param:on
+  # 13: void Set(bool on) { state = on; sets = sets + 1; }
+  this.state = %on
+  this.sets = (add.int this.sets 1:int)
+
+method virtual Fan.IsOn() : bool params ISwitchable.IsOn
+  # 19: bool IsOn() { return speed > 0; }
+  return (gt.bool this.speed 0:int)
+
+method virtual Fan.Set(bool on) : void params ISwitchable.Set
+  local bool on
+  %on = param:on
+  # 20: void Set(bool on) { if (on) speed = 3; else speed = 0; }
+  ifnot %on goto L0
+  this.speed = 3:int
+  goto L1
+ L0:
+  this.speed = 0:int
+ L1:
+
+method Group.AnyOn() : bool
+  local int __i0
+  local ref void __t1
+  # 26: bool AnyOn() { foreach (ref ISwitchable x in items) if (x.IsOn()) return true; return false; }
+  %__i0 = 0:int
+ L0:
+  ifnot (lt.bool %__i0 this.items.count) goto L2
+  %__t1 = &this.items[%__i0]
+  ifnot icall ISwitchable.IsOn[0](*%__t1) goto L3
+  return true:bool
+ L3:
+ L1:
+  %__i0 = (add.int %__i0 1:int)
+  goto L0
+ L2:
+  return false:bool
+
+method Group.SetAll(bool on) : void
+  local int __i0
+  local ref void __t1
+  # 27: void SetAll(bool on) { foreach (ref ISwitchable x in items) x.Set(on); }
+  %__i0 = 0:int
+ L0:
+  ifnot (lt.bool %__i0 this.items.count) goto L2
+  %__t1 = &this.items[%__i0]
+  icall ISwitchable.Set[1](*%__t1; param:on)
+ L1:
+  %__i0 = (add.int %__i0 1:int)
+  goto L0
+ L2:
+
+init Main.<init>() : void
+  this.all.items[0:int].this = &this.a
+  this.all.items[0:int].m_IsOn = label(Lamp.IsOn)
+  this.all.items[0:int].m_Set = label(Lamp.Set)
+  this.all.items[1:int].this = &this.f
+  this.all.items[1:int].m_IsOn = label(Fan.IsOn)
+  this.all.items[1:int].m_Set = label(Fan.Set)
+  this.all.items[2:int].this = &this.b
+  this.all.items[2:int].m_IsOn = label(Lamp.IsOn)
+  this.all.items[2:int].m_Set = label(Lamp.Set)
+  this.all.items.data = &this.all.items
+  this.all.items.count = 3:uint
+  this.lamps.items[0:int].this = &this.a
+  this.lamps.items[0:int].m_IsOn = label(Lamp.IsOn)
+  this.lamps.items[0:int].m_Set = label(Lamp.Set)
+  this.lamps.items[1:int].this = &this.b
+  this.lamps.items[1:int].m_IsOn = label(Lamp.IsOn)
+  this.lamps.items[1:int].m_Set = label(Lamp.Set)
+  this.lamps.items.data = &this.lamps.items
+  this.lamps.items.count = 2:uint
+
+method Main.Takt() : void
+  # 37: if (cmd == 1) all.SetAll(true);
+  ifnot (eq.bool cmd 1:int) goto L0
+  call Group.SetAll(this.all; true:bool)
+ L0:
+  # 38: if (cmd == 2) all.SetAll(false);
+  ifnot (eq.bool cmd 2:int) goto L1
+  call Group.SetAll(this.all; false:bool)
+ L1:
+  # 39: if (cmd == 3) lamps.SetAll(false);
+  ifnot (eq.bool cmd 3:int) goto L2
+  call Group.SetAll(this.lamps; false:bool)
+ L2:
+  # 40: cmd = 0;
+  cmd = 0:int
+  # 41: anyOn = all.AnyOn();
+  anyOn = call Group.AnyOn(this.all)
+  # 42: lampsOn = lamps.AnyOn();
+  lampsOn = call Group.AnyOn(this.lamps)

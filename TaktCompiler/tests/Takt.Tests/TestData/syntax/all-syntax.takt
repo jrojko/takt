@@ -1,0 +1,112 @@
+// Syntax corpus: every construct accepted by Takt.g4 at least once.
+// Purely syntactic – this file is NOT a semantically valid program (e.g. TON is
+// an IEC import and Max is not exported). Used by parser and ambiguity tests.
+using StdLib;
+using Home.Devices;
+
+global bool emergencyStop;
+global retain int restartCount = 0;
+extern bool ExistingAlarmState;
+
+[IecExport]
+int Max(int a, int b)
+{
+    if (a > b) return a;
+    return b;
+}
+
+void Swap(ref int a, ref int b, out bool swapped, in int unused)
+{
+    int t = a;
+    a = b;
+    b = t;
+    swapped = true;
+}
+
+namespace Home.Devices
+{
+    using StdLib;
+
+    enum Mode { Off, Manual = 1, Auto = 2, }
+
+    interface ISwitchable
+    {
+        bool IsOn();
+        void Off();
+        void Set(bool on, int level);
+    }
+
+    [Public, PublicApi]
+    [HaLight(Name = "Pracovna", Id = "office-main", Dimmable = false)]
+    type Dimmer : ISwitchable, Home.Devices.IOther
+    {
+        in bool button;
+        out bool relay;
+        ref int shared;
+        in float[4] setpoints;
+        ref ISwitchable[] peers;
+
+        bool state;
+        int level = 100;
+        float gain = 0.5;
+        time debounce = 50ms;
+        int[8] samples;
+        TON timer;
+        string label = "a \"quoted\" \\ text\twith\nescapes – UTF-8 je ok";
+
+        bool IsOn() { return state; }
+        void Off() { state = false; }
+        void Set(bool on, int lvl) { state = on; level = lvl; }
+
+        void Takt()
+        {
+            timer(IN: button, PT: 500ms);
+            if (timer.Q && !state) { state = true; } else state = false;
+
+            int sum = 0;
+            for (int i = 0; i < 8; i = i + 1)
+            {
+                if (samples[i] < 0) continue;
+                sum = sum + samples[i] * 2 - (level / 4) % 3;
+            }
+
+            for (;;) break;
+            for (sum = 0, level = 1; ; sum = sum + 1, level = level * 2) { break; }
+
+            while (level > 0 && (sum >= 10 || level <= -5))
+            {
+                level = level - 1;
+            }
+
+            foreach (int s in samples) sum = sum + s;
+            foreach (ref ISwitchable p in peers) p.Off();
+
+            ref int alias = &shared;
+            alias = +alias;
+            Swap(ref sum, ref level, out state, 1);
+            relay = sum != 0 == true;
+            debounce = 5s + 10min + 2h;
+            gain = 3.25;
+            {
+                bool nested = !(state == false);
+            }
+            return;
+        }
+    }
+
+    program House
+    {
+        [HaLight(Name = "Pracovna", Id = "office-main")]
+        Dimmer office = {
+            button = IO.Pracovna.TlacitkoHlavni,
+            relay = IO.Pracovna.ReleSvetlo,
+            shared = sharedLevel,
+            setpoints = [1.0, 2.0, 3.0, 4.0],
+            peers = [&office, &other,],
+        };
+
+        int sharedLevel;
+
+        void Takt() { office.Takt(); }
+    }
+}

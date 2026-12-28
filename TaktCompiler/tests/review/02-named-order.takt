@@ -1,0 +1,16 @@
+program Audit
+{
+    int sequence;
+    [Public] int observed;
+    bool done;
+
+    int Next() { sequence = sequence + 1; return sequence; }
+    int Pair(int first, int second) { return first * 10 + second; }
+
+    void Takt()
+    {
+        if (done) return;
+        observed = Pair(second: Next(), first: Next());
+        done = true;
+    }
+}

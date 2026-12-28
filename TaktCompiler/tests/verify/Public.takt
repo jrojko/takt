@@ -1,0 +1,92 @@
+// Stage F runtime test (tests/Integration/test_public.py): PUBLIC / PUBLIC_API exports and Home Assistant metadata.
+// Published variables live in the generated ST mirror (<name>.public.st, D-034); Mosaic lists them in .pub /
+// TecoApi.pub under their Takt paths, entities.json names them for Home Assistant.
+
+global bool button1;                    // test inputs (written over EPSNET by the test)
+global bool button2;
+global bool lamp1;                      // outputs of the lights
+global bool lamp2;
+
+[Public]
+global int bootCount = 5;               // published global with an initial value
+
+namespace Home
+{
+    [Public]
+    global bool away;                   // published as Home.away
+}
+
+interface ISwitchable { void Off(); bool IsOn(); }
+
+type Light : ISwitchable
+{
+    in bool button;
+    out bool relay;
+    bool state;                         // [HaLight] publishes this member (state and command of the light)
+    bool previous;
+
+    void Off() { state = false; }
+    bool IsOn() { return state; }
+
+    void Takt()
+    {
+        if (button && !previous) state = !state;
+        previous = button;
+        relay = state;
+    }
+}
+
+type Room
+{
+    [Public]
+    short temperature = 20;             // every room publishes its temperature: House.rooms[i].temperature
+    int ticks;
+
+    void Takt() { ticks = ticks + 1; }
+}
+
+program House
+{
+    [HaLight(Name = "Pracovna", Id = "office-main")]
+    Light office = { button = button1, relay = lamp1 };
+    Light hall = { button = button2, relay = lamp2 };     // same type, not published (its state cell stays private)
+
+    Room[2] rooms;
+
+    [HaBinarySensor(Name = "Alarm", Id = "alarm")]
+    bool alarmActive;
+
+    [PublicApi]
+    float requestedTemperature = 22.5;
+
+    [Public, PublicApi]
+    int cycles;
+
+    [HaSensor(Name = "Teplota obývák", Id = "living_temperature", Unit = "°C", DeviceClass = "temperature", StateClass = "measurement")]
+    float temperature = 21.5;
+
+    [HaSwitch(Name = "Režim nepřítomnosti", Id = "away_mode")]
+    bool awayMode;
+
+    [HaButton(Name = "Zhasnout vše", Id = "all_off")]
+    bool allOff;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        office.Takt();
+        hall.Takt();
+        foreach (Room r in rooms) r.Takt();
+        if (allOff)
+        {
+            office.Off();
+            hall.Off();
+            allOff = false;             // a button only sets the request bit, the PLC clears it
+        }
+        Home.away = awayMode;
+        bool anyOn = office.IsOn();
+        if (hall.IsOn()) anyOn = true;
+        alarmActive = awayMode && anyOn;
+        rooms[1].temperature = rooms[0].temperature + 1;
+    }
+}

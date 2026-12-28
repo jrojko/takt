@@ -1,0 +1,4 @@
+(* Reader productions: valid shapes of both static tests and the Aggregate attribute. *)
+implementsTestDoc = ( qualifiedName | shift ), "implements", qualifiedName
+                  | "implements", "(", qualifiedName, ",", qualifiedName, [ "," ], ")" ;
+aggregateAttributeDoc = "[", "Aggregate", "(", ( "any" | "all" | "sum" | "min" | "max" ), [ "," ], ")", [ "," ], "]" ;

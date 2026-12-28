@@ -1,0 +1,95 @@
+// Native process simulator probe. Test inputs and outputs are globals so the
+// same behavior can be checked in the local F2 and K simulators over EPSNET.
+global bool startTask;
+global bool stopSecondTask;
+global int taskRuns;
+global int secondTaskRuns;
+global bool taskEnabled;
+global int phase1Runs;
+global int phase2Runs;
+global int phase3Runs;
+global int phase4Runs;
+global int timedRuns;
+global int endCycleRuns;
+global int coldMarker;
+global int coldObserved;
+global int warmObserved;
+global int orderObserved;
+extern int nativeOrder;
+
+type TaskRequester
+{
+    void Start()
+    {
+        Tasks.Worker.Enable();
+        Tasks.Second.Enable();
+    }
+}
+
+program NativeProcesses
+{
+    TaskRequester requester;
+    bool armed;
+    int seed = 73;
+
+    [ColdRestart]
+    void InitializeCold()
+    {
+        coldMarker = seed;
+    }
+
+    [WarmRestart]
+    void InitializeWarm()
+    {
+        warmObserved = seed;
+    }
+
+    [Cycle]
+    void BeginControl()
+    {
+        nativeOrder = 40;
+    }
+
+    [Cycle]
+    void Control()
+    {
+        nativeOrder = nativeOrder + 1;
+        if (!startTask)
+            armed = false;
+        else if (!armed)
+        {
+            requester.Start();
+            armed = true;
+        }
+        taskEnabled = Tasks.Second.Enabled;
+        coldObserved = coldMarker;
+    }
+
+    [Phase1] void Phase1() { phase1Runs = phase1Runs + 1; }
+    [Phase2] void Phase2() { phase2Runs = phase2Runs + 1; }
+    [Phase3] void Phase3() { phase3Runs = phase3Runs + 1; }
+    [Phase4] void Phase4() { phase4Runs = phase4Runs + 1; }
+    [Every400ms] void Timed() { timedRuns = timedRuns + 1; }
+    [EndCycle]
+    void FinishCycle()
+    {
+        endCycleRuns = endCycleRuns + 1;
+        orderObserved = nativeOrder;
+    }
+
+    [Task]
+    void Worker()
+    {
+        taskRuns = taskRuns + 1;
+        Tasks.Worker.Disable();
+    }
+
+    [Task]
+    void Second()
+    {
+        if (stopSecondTask)
+            Tasks.Second.Disable();
+        else
+            secondTaskRuns = secondTaskRuns + 1;
+    }
+}

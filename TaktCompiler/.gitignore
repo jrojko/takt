@@ -1,0 +1,108 @@
+# ---------------------------------------------------------------------------
+# Takt compiler – .gitignore
+# ---------------------------------------------------------------------------
+
+# --- .NET build output -------------------------------------------------------
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+publish/
+*.nupkg
+*.snupkg
+
+# --- Test results / coverage --------------------------------------------------
+TestResults/
+[Tt]est[Rr]esult*/
+*.trx
+coverage*.json
+coverage*.xml
+*.coverage
+*.coveragexml
+
+# --- IDE / editor -------------------------------------------------------------
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+*.swp
+*~
+
+# --- ANTLR --------------------------------------------------------------------
+# Lexer/parser are generated into obj/ during build (Antlr4BuildTasks);
+# never commit generated sources or tool caches.
+.antlr/
+*.interp
+*.tokens
+gen/
+
+# --- Takt compiler output -----------------------------------------------------
+# `takt build` writes into <project>/out by default.
+out/
+
+# --- Distribution package (tools/Make-Dist.ps1) -------------------------------
+/dist/
+
+# --- Mosaic / xPRO build products (integration test workspaces) --------------
+# Generated per test run.
+**/Sysgen/
+**/Backup/
+*.ttr
+*.TTR
+*.prg
+*.PRG
+*.map
+*.MAP
+*.lst
+*.LST
+# map and listing of a real F2 compile: test data of the gate after the Mosaic compile (D-092)
+!/tests/Takt.Tests/TestData/export/*.map
+!/tests/Takt.Tests/TestData/export/*.lst
+*.obj
+*.OBJ
+*.mlh
+*.pub
+*.PUB
+*.dlog
+*.bak
+*.~*
+integration-work/
+
+# --- Simulator data -----------------------------------------------------------
+sim/
+DATA_SIM/
+
+# --- Python helpers -----------------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
+
+# --- OS -----------------------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- ANTLR tool jar (downloaded and SHA-256 verified by the build) ----------
+tools/antlr/*.jar
+
+# --- Outputs of the review reproductions --------------------------------------
+/tests/review/.work/
+
+# --- Logs and results of test runs and probes (stay local) ---------------
+/tests/Integration/results/
+/tests/Integration/probes/*/result.txt
+
+# Versioned release inputs (the root .gitignore ignores dist/).
+!/tools/dist/
+
+# --- Automation dialog screenshots ------------------------------------------------
+mosaic_dialog_*.png

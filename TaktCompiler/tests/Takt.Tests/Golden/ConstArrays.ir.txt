@@ -1,0 +1,67 @@
+module ConstArrays
+root Ca entry Ca.Takt
+
+global int idx
+
+struct Meter
+  int sum
+
+struct Ca
+  Meter a
+  Meter b
+  int crcIdx
+  int signedIdx
+  int sumSigned
+  int bigIdx
+  float flSum
+  int rawSum
+  uint wideIdx
+  int calcIdx
+  int funcResult
+  int meterA
+  int meterB
+  int cycles
+
+function Twice(int n) : int
+  # 18: return Big[n] * 2;                  // free function reads a global constant array
+  return (mul.int const:Big[param:n] 2:int)
+
+method Meter.Add(int k) : void
+  # 28: sum = sum + Steps[k];
+  this.sum = (add.int this.sum (int)(const:Meter.Steps[param:k]))
+
+method Ca.Takt() : void
+  # 51: cycles = cycles + 1;
+  this.cycles = (add.int this.cycles 1:int)
+  # 52: crcIdx = Crc[idx];
+  this.crcIdx = (int)(const:Crc[idx])
+  # 53: signedIdx = Signed[idx % 3];
+  this.signedIdx = (int)(const:Signed[(rem.int idx 3:int)])
+  # 54: sumSigned = Signed[0] + Signed[1] * 2 + Signed[2];     // constant indexes
+  this.sumSigned = (int)((add.short (add.short const:Signed[0:int] (mul.short const:Signed[1:int] 2:short)) const:Signed[2:int]))
+  # 55: bigIdx = Big[idx];
+  this.bigIdx = const:Big[idx]
+  # 56: flSum = Fl[0] + Fl[1] * 2.0 + Fl[idx % 2];
+  this.flSum = (add.float (add.float const:Fl[0:int] (mul.float const:Fl[1:int] 2:float)) const:Fl[(rem.int idx 2:int)])
+  # 57: rawSum = Raw[0] + Raw[1] + Raw[2];
+  this.rawSum = (int)((add.byte (add.byte const:Raw[0:int] const:Raw[1:int]) const:Raw[2:int]))
+  # 58: wideIdx = Wide[idx % 2];
+  this.wideIdx = const:Wide[(rem.int idx 2:int)]
+  # 59: calcIdx = Calc[idx % 3];
+  this.calcIdx = const:Calc[(rem.int idx 3:int)]
+  # 60: funcResult = Twice(idx);
+  this.funcResult = call Twice(idx)
+  # 61: a.sum = 0;
+  this.a.sum = 0:int
+  # 62: b.sum = 0;
+  this.b.sum = 0:int
+  # 63: a.Add(idx % 3);
+  call Meter.Add(this.a; (rem.int idx 3:int))
+  # 64: b.Add(2);
+  call Meter.Add(this.b; 2:int)
+  # 65: b.Add(idx % 3);
+  call Meter.Add(this.b; (rem.int idx 3:int))
+  # 66: meterA = a.sum;
+  this.meterA = this.a.sum
+  # 67: meterB = b.sum;
+  this.meterB = this.b.sum

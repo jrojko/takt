@@ -1,0 +1,6 @@
+{
+  "name": "ComputedInPorts",
+  "target": "F2",
+  "sources": ["ComputedInPorts.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

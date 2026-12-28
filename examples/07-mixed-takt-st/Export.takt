@@ -1,0 +1,46 @@
+// Example 07 – a mixed Takt + ST project.
+//
+// The type LightFB is written in Takt and marked [IecExport]: takt build generates an ST adapter for it (Export.iec.st),
+// so the existing ST code (Export_user.st) calls it as an ordinary FUNCTION_BLOCK. The Takt program uses the same type internally.
+// The generated code calls the ST program prgUser in every cycle after Main.Takt() (the key "iecPrograms" in the project).
+// The program is the same as TaktCompiler/tests/verify/Export.takt (verified on F2 11/11 and K 11/11).
+
+global bool button2;      // input of the Takt instance
+global bool lamp2;        // output of the Takt instance
+global int  presses2;     // counter of the Takt instance
+
+[IecExport]
+type LightFB
+{
+    in bool button;                     // -> VAR_INPUT
+    out bool relay;                     // -> VAR_OUTPUT
+    out int count;                      // -> VAR_OUTPUT
+    bool state;                         // -> VAR (state of the instance)
+    bool previousButton;
+    int step = 1;                       // initial value -> ST initializer in the adapter (step : DINT := 1)
+
+    void Takt()                         // body of the FB (required, exactly void Takt())
+    {
+        if (button && !previousButton)
+        {
+            state = !state;
+            Add(step);                  // a method of its own with a parameter (not exported to ST)
+        }
+        previousButton = button;
+        relay = state;
+    }
+
+    void Add(int by) { count = count + by; }
+}
+
+program Main
+{
+    LightFB office = { button = button2, relay = lamp2, count = presses2 };
+    int cycles;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        office.Takt();
+    }
+}

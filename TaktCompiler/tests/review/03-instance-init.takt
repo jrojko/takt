@@ -1,0 +1,9 @@
+type Meter { int value = 7; int[2] values = [3, 4]; }
+
+program Audit
+{
+    Meter meter = { value = 42, values = [8, 9] };
+    [Public] int observed;
+
+    void Takt() { observed = meter.value * 100 + meter.values[0] * 10 + meter.values[1]; }
+}

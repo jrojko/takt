@@ -1,0 +1,50 @@
+module Export
+root Main entry Main.Takt init Main.<init>
+
+global bool button2
+global bool lamp2
+global int presses2
+
+struct LightFB
+  ref bool button
+  ref bool relay
+  ref int count
+  bool state
+  bool previousButton
+  int step
+
+struct Main
+  LightFB office
+  int cycles
+
+init LightFB.<init>() : void
+  this.step = 1:int
+
+method LightFB.Takt() : void
+  # 21: if (button && !previousButton)
+  ifnot (and.bool *this.button (not this.previousButton)) goto L0
+  # 23: state = !state;
+  this.state = (not this.state)
+  # 24: Add(step);                      // own method with a parameter (this from the IEC entry)
+  call LightFB.Add(this; this.step)
+ L0:
+  # 26: previousButton = button;
+  this.previousButton = *this.button
+  # 27: relay = state;
+  *this.relay = this.state
+
+method LightFB.Add(int by) : void
+  # 30: void Add(int by) { count = count + by; }
+  *this.count = (add.int *this.count param:by)
+
+init Main.<init>() : void
+  this.office.button = &button2
+  this.office.relay = &lamp2
+  this.office.count = &presses2
+  call LightFB.<init>(this.office)
+
+method Main.Takt() : void
+  # 40: cycles = cycles + 1;
+  this.cycles = (add.int this.cycles 1:int)
+  # 41: office.Takt();
+  call LightFB.Takt(this.office)

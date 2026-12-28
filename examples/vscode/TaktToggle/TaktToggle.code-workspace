@@ -1,0 +1,8 @@
+{
+  "folders": [
+    { "path": "." }
+  ],
+  "settings": {
+    "files.associations": { "*.st": "mosaic-st", "*.ST": "mosaic-st" }
+  }
+}

@@ -1,0 +1,78 @@
+module PublicStrings
+root Panel entry Panel.Takt init Panel.<init>
+
+global int mode
+global string[80] gIn
+
+public string[20] Panel.displays[0].line [Public]
+public string[20] Panel.displays[1].line [Public]
+public string[32] Panel.lastEvent [Public]
+public string[10] Panel.apiText [PublicApi]
+public string[8] Panel.shortText [Public]
+public string[16] greeting [Public]
+public string[24] boilerState [Public]
+
+struct Display
+  ref string[20] line
+  int count
+
+struct Panel
+  Display[2] displays
+  ref string[32] lastEvent
+  ref string[10] apiText
+  ref string[8] shortText
+  int echoLen
+
+init Display.<init>() : void
+  *this.line = "ready":string[5]
+
+method Display.Show(string[20] text) : void
+  # 22: line = text;
+  ifnot (ne.bool this.line &param:text) goto L0
+  *this.line = param:text
+ L0:
+  # 23: count = count + 1;
+  this.count = (add.int this.count 1:int)
+
+init Panel.<init>() : void
+  this.displays[0:int].line = &public:Panel.displays[0].line
+  this.displays[1:int].line = &public:Panel.displays[1].line
+  this.lastEvent = &public:Panel.lastEvent
+  this.apiText = &public:Panel.apiText
+  this.shortText = &public:Panel.shortText
+  public:greeting = "Ahoj":string[4]
+  call Display.<init>(this.displays[0:int])
+  call Display.<init>(this.displays[1:int])
+  *this.lastEvent = "start":string[5]
+
+method Panel.Takt() : void
+  local string[80] __s0
+  local string[32] __s1
+  # 44: if (mode == 1) boilerState = "topí"; else boilerState = "vypnuto";
+  ifnot (eq.bool mode 1:int) goto L0
+  public:boilerState = "topí":string[4]
+  goto L1
+ L0:
+  public:boilerState = "vypnuto":string[7]
+ L1:
+  # 45: if (mode == 2) boilerState = "porucha č. " + (string)mode;
+  ifnot (eq.bool mode 2:int) goto L2
+  %__s0 = string[80](mode)
+  %__s1 = concat("porucha č. ":string[11], %__s0)
+  public:boilerState = %__s1
+ L2:
+  # 46: lastEvent = "mode=" + (string)mode + ", in=" + gIn;
+  %__s0 = string[80](mode)
+  %__s1 = concat("mode=":string[5], %__s0, ", in=":string[5], gIn)
+  *this.lastEvent = %__s1
+  # 47: displays[1].Show(greeting + "!");
+  %__s1 = concat(public:greeting, "!":string[1])
+  call Display.Show(this.displays[1:int]; %__s1)
+  # 48: apiText = displays[0].line;
+  ifnot (ne.bool this.apiText this.displays[0:int].line) goto L3
+  *this.apiText = *this.displays[0:int].line
+ L3:
+  # 49: shortText = "0123456789";
+  *this.shortText = "0123456789":string[10]
+  # 50: echoLen = greeting.Length;
+  this.echoLen = len(public:greeting)

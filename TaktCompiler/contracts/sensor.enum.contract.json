@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.sensor.enum",
+  "attribute": "Sensor",
+  "haDomain": "sensor",
+  "name": "Výčtový senzor",
+  "deviceClass": "enum",
+  "properties": {
+    "Value": {
+      "type": "enum"
+    }
+  }
+}

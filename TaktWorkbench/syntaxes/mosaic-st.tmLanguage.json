@@ -1,0 +1,30 @@
+{
+  "name": "Mosaic Structured Text",
+  "scopeName": "source.mosaic-st",
+  "patterns": [
+    { "include": "#comment" },
+    { "name": "meta.preprocessor.mosaic-st", "begin": "\\{\\$", "end": "\\}|$", "patterns": [{ "name": "keyword.control.directive.mosaic-st", "match": "(?i)\\b(?:DEFINE|DEFINED|UNDEF|IF|IFDEF|IFNDEF|ELSE|END|END_IF)\\b" }] },
+    { "name": "meta.preprocessor.mosaic-st", "match": "(?i)\\{\\s*(PUBLIC|ASM|END_ASM|ST_WARNING|OFFSET_REG|END_OFFSET_REG)\\b[^}]*\\}", "captures": { "1": { "name": "keyword.control.directive.mosaic-st" } } },
+    { "name": "string.quoted.single.mosaic-st", "begin": "'", "end": "'|$", "patterns": [{ "name": "constant.character.escape.mosaic-st", "match": "\\$(?:[0-9a-fA-F]{2}|.)" }] },
+    { "name": "string.quoted.double.mosaic-st", "begin": "\"", "end": "\"|$", "patterns": [{ "name": "constant.character.escape.mosaic-st", "match": "\\$(?:[0-9a-fA-F]{4}|.)" }] },
+    { "name": "constant.numeric.temporal.mosaic-st", "match": "(?i)\\b(?:(?:T|TIME|LTIME)#-?(?:\\d+(?:\\.\\d+)?(?:ms|us|ns|d|h|m|s)_?)+|(?:D|DATE)#\\d+-\\d+-\\d+|(?:TOD|TIME_OF_DAY)#\\d+:\\d+:\\d+(?:\\.\\d+)?|(?:DT|DATE_AND_TIME)#\\d+-\\d+-\\d+-\\d+:\\d+:\\d+(?:\\.\\d+)?)\\b" },
+    { "name": "constant.numeric.mosaic-st", "match": "(?i)\\b(?:(?:U?(?:SINT|INT|DINT|LINT)|BYTE|WORD|DWORD|LWORD|REAL|LREAL)#)?(?:2#[01_]+|8#[0-7_]+|16#[0-9A-F_]+|[0-9][0-9_]*(?:\\.[0-9][0-9_]*)?(?:E[+-]?[0-9][0-9_]*)?)\\b" },
+    { "name": "constant.language.mosaic-st", "match": "(?i)\\b(?:BOOL#)?(?:TRUE|FALSE)\\b" },
+    { "name": "variable.language.direct.mosaic-st", "match": "(?i)%[IQM](?:[XBWDL])?\\d+(?:\\.\\d+)*\\b" },
+    { "match": "(?i)\\b(PROGRAM|FUNCTION_BLOCK|FUNCTION|CONFIGURATION|RESOURCE)\\s+([A-Z_][A-Z_0-9]*)", "captures": { "1": { "name": "storage.type.declaration.mosaic-st" }, "2": { "name": "entity.name.function.mosaic-st" } } },
+    { "name": "storage.type.declaration.mosaic-st", "match": "(?i)\\b(?:END_(?:PROGRAM|FUNCTION_BLOCK|FUNCTION|CONFIGURATION|RESOURCE|VAR|TYPE|STRUCT)|VAR(?:_INPUT|_OUTPUT|_IN_OUT|_GLOBAL|_EXTERNAL|_TEMP|_ACCESS|_CONFIG)?|TYPE|STRUCT|ARRAY|OF|AT|CONSTANT|RETAIN|NON_RETAIN|R_EDGE|F_EDGE)\\b" },
+    { "name": "storage.type.builtin.mosaic-st", "match": "(?i)\\b(?:BOOL|SINT|INT|DINT|LINT|USINT|UINT|UDINT|ULINT|REAL|LREAL|BYTE|WORD|DWORD|LWORD|TIME|LTIME|DATE|TOD|TIME_OF_DAY|DT|DATE_AND_TIME|STRING|WSTRING)\\b" },
+    { "name": "keyword.control.mosaic-st", "match": "(?i)\\b(?:IF|THEN|ELSIF|ELSE|END_IF|CASE|END_CASE|FOR|TO|BY|DO|END_FOR|WHILE|END_WHILE|REPEAT|UNTIL|END_REPEAT|RETURN|EXIT)\\b" },
+    { "name": "keyword.operator.mosaic-st", "match": "(?i)\\b(?:AND|OR|XOR|NOT|MOD)\\b|:=|=>|<>|<=|>=|\\*\\*|[+*/=<>&-]" },
+    { "name": "entity.name.function.call.mosaic-st", "match": "\\b[A-Za-z_][A-Za-z_0-9]*\\b(?=\\s*\\()" }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        { "name": "comment.line.double-slash.mosaic-st", "match": "//.*$" },
+        { "name": "comment.block.mosaic-st", "begin": "\\(\\*", "end": "\\*\\)", "patterns": [{ "include": "#comment-block" }] }
+      ]
+    },
+    "comment-block": { "name": "comment.block.mosaic-st", "begin": "\\(\\*", "end": "\\*\\)", "patterns": [{ "include": "#comment-block" }] }
+  }
+}

@@ -1,0 +1,21 @@
+(*` {CSY}Testovací knihovna{ENU}Library : ConvertLib{} 2.8 *)
+(* Test data of Takt.Tests, written for this repository: only the interfaces the tests bind to, no implementation.
+   The names and signatures follow IEC 61131-3 and the public interface of the library with the same name. *)
+
+__DECL FUNCTION STRING_TO_UPPER : uint
+  VAR_IN_OUT
+    input            : string [80];
+  END_VAR
+END_FUNCTION
+
+__DECL FUNCTION STRING_TO_LOWER : uint
+  VAR_IN_OUT
+    input            : string [80];
+  END_VAR
+END_FUNCTION
+
+__DECL FUNCTION STRING_TO_INT_EX : int
+  VAR_INPUT
+    input            : string [80];
+  END_VAR
+END_FUNCTION

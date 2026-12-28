@@ -1,0 +1,4 @@
+[ProjectGroup]
+Project1Takt\Project1Takt.plc
+Project1TaktLib\Project1TaktLib.plc
+*ExportPilot\ExportPilot.plc

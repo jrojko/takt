@@ -1,0 +1,5 @@
+{
+  "name": "LocalArrays",
+  "target": "F2",
+  "sources": ["LocalArrays.takt"]
+}

@@ -1,0 +1,53 @@
+module StInOut
+root Main entry Main.Takt init Main.<init>
+
+global bool go
+global int addIn
+global int sumTotal
+global int sumCnt
+global int sumLast
+global bool sumOk
+global int elemTotal
+global int elemCnt
+global int firstTotal
+global int grandTotal
+
+struct Main
+  iec Adder ad
+  iec Adder ad2
+  iec Tally sums
+  struct iec T_SUM sumA
+  struct iec T_SUM[3] list
+  bool <state0>
+
+init Main.<init>() : void
+  this.<state0> = true:bool
+
+method Main.Takt() : void
+  local bool __t0
+  # 25: if (rising(go))
+  %__t0 = edge(go, this.<state0>)
+  ifnot %__t0 goto L0
+  # 27: ad(add: addIn, rec: ref sumA);
+  iec Adder this.ad(add: addIn, rec: &this.sumA)
+  # 28: ad2(add: 100, rec: ref list[1]);
+  iec Adder this.ad2(add: 100:int, rec: &this.list[1:int])
+ L0:
+  # 31: sums(second: ref list[1], first: ref sumA);
+  iec Tally this.sums(second: &this.list[1:int], first: &this.sumA)
+  # 32: sumTotal = sumA.total;
+  sumTotal = this.sumA.total
+  # 33: sumCnt = sumA.cnt;
+  sumCnt = this.sumA.cnt
+  # 34: sumLast = sumA.last;
+  sumLast = (int)(this.sumA.last)
+  # 35: sumOk = sumA.ok;
+  sumOk = this.sumA.ok
+  # 36: elemTotal = list[1].total;
+  elemTotal = this.list[1:int].total
+  # 37: elemCnt = list[1].cnt;
+  elemCnt = this.list[1:int].cnt
+  # 38: firstTotal = list[0].total;
+  firstTotal = this.list[0:int].total
+  # 39: grandTotal = sums.grand;
+  grandTotal = this.sums.grand

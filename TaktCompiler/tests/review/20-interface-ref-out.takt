@@ -1,0 +1,42 @@
+interface IUpdate { void Update(ref int value, out int result); }
+
+type Inner : IUpdate
+{
+    void Update(ref int destination, out int output)
+    {
+        destination = 99;
+        output = 88;
+    }
+}
+
+type Outer : IUpdate
+{
+    Inner child;
+    void Update(ref int original, out int combined)
+    {
+        int nested;
+        int nestedResult;
+        child.Update(ref nested, out nestedResult);
+        original = original + 1;
+        combined = original + nestedResult;
+    }
+}
+
+program Audit
+{
+    Outer outer;
+    [Public] int directValue = 11;
+    [Public] int directResult;
+    [Public] int virtualValue = 21;
+    [Public] int virtualResult;
+    bool done;
+
+    void Takt()
+    {
+        if (done) return;
+        ref IUpdate dispatch = &outer;
+        outer.Update(ref directValue, out directResult);
+        dispatch.Update(ref virtualValue, out virtualResult);
+        done = true;
+    }
+}

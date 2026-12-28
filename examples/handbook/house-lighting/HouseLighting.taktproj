@@ -1,0 +1,6 @@
+{
+  "name": "HouseLighting",
+  "target": "F2",
+  "sources": ["HouseLighting.takt"],
+  "output": "out"
+}

@@ -1,0 +1,12 @@
+program Audit
+{
+    int value = 1;
+    [Public] int observed;
+
+    void Set(int total) { observed = total; }
+
+    void Takt()
+    {
+        Set(value + (value + (value + (value + (value + (value + (value + (value + (value + value)))))))));
+    }
+}

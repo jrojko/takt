@@ -1,0 +1,5 @@
+{
+  "name": "missing_iec_source",
+  "sources": ["12-empty-component.takt"],
+  "iecSources": ["intentionally-absent.st"]
+}

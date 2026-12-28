@@ -1,0 +1,44 @@
+// Stage D runtime test: interfaces, CAI dispatch, reference arrays, one instance in two groups.
+// Same program as experiments/X4-interface-dispatch (hand-written xPRO); test: experiments/X4-interface-dispatch/test_x4.py.
+global int  cmd;      // test command: 1 all on, 2 all off, 3 lamps off (reset to 0 by the program)
+global bool anyOn;
+global bool lampsOn;
+
+interface ISwitchable { bool IsOn(); void Set(bool on); }
+
+type Lamp : ISwitchable
+{
+    bool state; int sets;
+    bool IsOn() { return state; }
+    void Set(bool on) { state = on; sets = sets + 1; }
+}
+
+type Fan : ISwitchable
+{
+    int speed;
+    bool IsOn() { return speed > 0; }
+    void Set(bool on) { if (on) speed = 3; else speed = 0; }
+}
+
+type Group
+{
+    ref ISwitchable[] items;
+    bool AnyOn() { foreach (ref ISwitchable x in items) if (x.IsOn()) return true; return false; }
+    void SetAll(bool on) { foreach (ref ISwitchable x in items) x.Set(on); }
+}
+
+program Main
+{
+    Lamp a; Lamp b; Fan f;
+    Group all = { items = [&a, &f, &b] };
+    Group lamps = { items = [&a, &b] };       // a and b are shared by two groups
+    void Takt()
+    {
+        if (cmd == 1) all.SetAll(true);
+        if (cmd == 2) all.SetAll(false);
+        if (cmd == 3) lamps.SetAll(false);
+        cmd = 0;
+        anyOn = all.AnyOn();
+        lampsOn = lamps.AnyOn();
+    }
+}

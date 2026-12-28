@@ -1,0 +1,686 @@
+// Shared JSON scanner (J09) of json.parse, json.tryGet and json.deserialize. The compiler adds this file to a program
+// which reads JSON. The input is copied to taktJsonText (bytes with a terminating zero): targets cannot change it,
+// tokens are positions in the buffer and nothing is allocated. taktJsonLoad validates the whole document; the other
+// functions rely on that. The generated code first locates and converts every mapped value and, only when no error was
+// recorded, does the same again and assigns the targets (J10).
+// The state is global: one cyclic process only.
+
+enum JsonError : byte
+{
+    None, Syntax, Type, Range, Missing, Capacity, Depth, Duplicate
+}
+
+global byte[256] taktJsonText;     // the input document
+global byte[256] taktJsonKey;      // the key which taktJsonMember looks for
+global byte[256] taktJsonValue;    // the last string value read by taktJsonString
+global byte[32] taktJsonStack;     // opening brackets of the containers being validated
+global JsonError taktJsonError;    // first error of the last operation
+global int taktJsonErrorAt;        // its byte position in the input, -1 without a position
+global int taktJsonPosition;       // cursor of taktJsonDecode
+global bool taktJsonUtf8;          // selected for each read
+global uint taktJsonPending;       // remaining UTF-8 bytes from an escape, least significant byte first
+
+// Unicode code points of the Windows-1250 bytes 128..255 (0: unassigned)
+global ushort[128] taktJsonCodePage = [
+    0x20AC, 0x0000, 0x201A, 0x0000, 0x201E, 0x2026, 0x2020, 0x2021,
+    0x0000, 0x2030, 0x0160, 0x2039, 0x015A, 0x0164, 0x017D, 0x0179,
+    0x0000, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014,
+    0x0000, 0x2122, 0x0161, 0x203A, 0x015B, 0x0165, 0x017E, 0x017A,
+    0x00A0, 0x02C7, 0x02D8, 0x0141, 0x00A4, 0x0104, 0x00A6, 0x00A7,
+    0x00A8, 0x00A9, 0x015E, 0x00AB, 0x00AC, 0x00AD, 0x00AE, 0x017B,
+    0x00B0, 0x00B1, 0x02DB, 0x0142, 0x00B4, 0x00B5, 0x00B6, 0x00B7,
+    0x00B8, 0x0105, 0x015F, 0x00BB, 0x013D, 0x02DD, 0x013E, 0x017C,
+    0x0154, 0x00C1, 0x00C2, 0x0102, 0x00C4, 0x0139, 0x0106, 0x00C7,
+    0x010C, 0x00C9, 0x0118, 0x00CB, 0x011A, 0x00CD, 0x00CE, 0x010E,
+    0x0110, 0x0143, 0x0147, 0x00D3, 0x00D4, 0x0150, 0x00D6, 0x00D7,
+    0x0158, 0x016E, 0x00DA, 0x0170, 0x00DC, 0x00DD, 0x0162, 0x00DF,
+    0x0155, 0x00E1, 0x00E2, 0x0103, 0x00E4, 0x013A, 0x0107, 0x00E7,
+    0x010D, 0x00E9, 0x0119, 0x00EB, 0x011B, 0x00ED, 0x00EE, 0x010F,
+    0x0111, 0x0144, 0x0148, 0x00F3, 0x00F4, 0x0151, 0x00F6, 0x00F7,
+    0x0159, 0x016F, 0x00FA, 0x0171, 0x00FC, 0x00FD, 0x0163, 0x02D9
+];
+
+void taktJsonFail(JsonError code, int at)
+{
+    if (taktJsonError == JsonError.None)
+    {
+        taktJsonError = code;
+        taktJsonErrorAt = at;
+    }
+}
+
+int taktJsonSpace(int at)
+{
+    while (taktJsonText[at] == 32 || taktJsonText[at] == 9 || taktJsonText[at] == 10 || taktJsonText[at] == 13)
+        at = at + 1;
+    return at;
+}
+
+int taktJsonHex(byte c)
+{
+    if (c >= 48 && c <= 57) return (int)c - 48;
+    if (c >= 65 && c <= 70) return (int)c - 55;
+    if (c >= 97 && c <= 102) return (int)c - 87;
+    return -1;
+}
+
+// Read four hex digits at the cursor. Stop at the first non-hex byte, including the input terminator.
+int taktJsonCodeUnit(ref int at)
+{
+    int code = 0;
+    for (int i = 0; i < 4; i = i + 1)
+    {
+        int digit = taktJsonHex(taktJsonText[at]);
+        if (digit < 0) return -1;
+        code = code * 16 + digit;
+        at = at + 1;
+    }
+    return code;
+}
+
+// Decode a JSON Unicode escape starting just after 'u', including a possible surrogate pair.
+int taktJsonUnicode(ref int at)
+{
+    int high = taktJsonCodeUnit(ref at);
+    if (high < 0 || high < 0xD800 || high > 0xDFFF) return high;
+    if (high > 0xDBFF || taktJsonText[at] != 92 || taktJsonText[at + 1] != 117) return -1;
+    at = at + 2;
+    int low = taktJsonCodeUnit(ref at);
+    if (low < 0xDC00 || low > 0xDFFF) return -1;
+    return 0x10000 + (high - 0xD800) * 1024 + (low - 0xDC00);
+}
+
+// Validate one raw UTF-8 sequence. Reject overlong encodings, surrogates, and values above U+10FFFF.
+int taktJsonUtf8End(int at, byte lead)
+{
+    if (lead < 0xC2 || lead > 0xF4) return -1;
+    int count = lead < 0xE0 ? 2 : (lead < 0xF0 ? 3 : 4);
+    byte next = taktJsonText[at + 1];
+    if (next < 0x80 || next > 0xBF) return -1;
+    if ((lead == 0xE0 && next < 0xA0) || (lead == 0xED && next > 0x9F)
+        || (lead == 0xF0 && next < 0x90) || (lead == 0xF4 && next > 0x8F)) return -1;
+    for (int i = 2; i < count; i = i + 1)
+    {
+        next = taktJsonText[at + i];
+        if (next < 0x80 || next > 0xBF) return -1;
+    }
+    return at + count;
+}
+
+// Position after the string which starts at 'at', or -1 for a syntax error.
+int taktJsonCheckString(int at)
+{
+    if (taktJsonText[at] != 34)
+    {
+        taktJsonFail(JsonError.Syntax, at);
+        return -1;
+    }
+    at = at + 1;
+    while (taktJsonText[at] >= 32)
+    {
+        byte c = taktJsonText[at];
+        if (c == 34) return at + 1;
+        if (c >= 128 && taktJsonUtf8)
+        {
+            int end = taktJsonUtf8End(at, c);
+            if (end < 0)
+            {
+                taktJsonFail(JsonError.Syntax, at);
+                return -1;
+            }
+            at = end;
+            continue;
+        }
+        if (c == 92)
+        {
+            at = at + 1;
+            c = taktJsonText[at];
+            if (c == 117)
+            {
+                if (taktJsonUtf8)
+                {
+                    int escape = at - 1;
+                    at = at + 1;
+                    if (taktJsonUnicode(ref at) < 0)
+                    {
+                        taktJsonFail(JsonError.Syntax, escape);
+                        return -1;
+                    }
+                    continue;
+                }
+                for (int i = 0; i < 4; i = i + 1)
+                {
+                    at = at + 1;
+                    if (taktJsonHex(taktJsonText[at]) < 0)
+                    {
+                        taktJsonFail(JsonError.Syntax, at);
+                        return -1;
+                    }
+                }
+            }
+            else if (!(c == 34 || c == 92 || c == 47 || c == 98 || c == 102 || c == 110 || c == 114 || c == 116))
+            {
+                taktJsonFail(JsonError.Syntax, at);
+                return -1;
+            }
+        }
+        at = at + 1;
+    }
+    taktJsonFail(JsonError.Syntax, at);
+    return -1;
+}
+
+int taktJsonDigits(int at)
+{
+    int start = at;
+    while (taktJsonText[at] >= 48 && taktJsonText[at] <= 57)
+        at = at + 1;
+    if (at == start)
+    {
+        taktJsonFail(JsonError.Syntax, at);
+        return -1;
+    }
+    return at;
+}
+
+// Position after a number, true, false or null, or -1.
+int taktJsonCheckScalar(int at)
+{
+    byte c = taktJsonText[at];
+    if (c == 116 || c == 102 || c == 110)
+    {
+        // true, false, null
+        if (c == 116 && taktJsonText[at + 1] == 114 && taktJsonText[at + 2] == 117 && taktJsonText[at + 3] == 101)
+            return at + 4;
+        if (c == 102 && taktJsonText[at + 1] == 97 && taktJsonText[at + 2] == 108 && taktJsonText[at + 3] == 115
+            && taktJsonText[at + 4] == 101)
+            return at + 5;
+        if (c == 110 && taktJsonText[at + 1] == 117 && taktJsonText[at + 2] == 108 && taktJsonText[at + 3] == 108)
+            return at + 4;
+        taktJsonFail(JsonError.Syntax, at);
+        return -1;
+    }
+    if (c == 45) at = at + 1;
+    if (taktJsonText[at] == 48) at = at + 1;
+    else
+    {
+        at = taktJsonDigits(at);
+        if (at < 0) return -1;
+    }
+    if (taktJsonText[at] == 46)
+    {
+        at = taktJsonDigits(at + 1);
+        if (at < 0) return -1;
+    }
+    if (taktJsonText[at] == 101 || taktJsonText[at] == 69)
+    {
+        at = at + 1;
+        if (taktJsonText[at] == 43 || taktJsonText[at] == 45) at = at + 1;
+        at = taktJsonDigits(at);
+    }
+    return at;
+}
+
+// Position of the value of an object member whose key starts at 'at', or -1.
+int taktJsonCheckKey(int at)
+{
+    at = taktJsonCheckString(at);
+    if (at < 0) return -1;
+    at = taktJsonSpace(at);
+    if (taktJsonText[at] != 58)
+    {
+        taktJsonFail(JsonError.Syntax, at);
+        return -1;
+    }
+    return taktJsonSpace(at + 1);
+}
+
+// Starts an operation: validates the whole document and returns the position of its value, or -1.
+// At most 32 containers may be nested.
+int taktJsonLoad(bool truncated, bool utf8)
+{
+    taktJsonUtf8 = utf8;
+    taktJsonError = JsonError.None;
+    taktJsonErrorAt = -1;
+    if (truncated)
+    {
+        taktJsonFail(JsonError.Capacity, -1);
+        return -1;
+    }
+    int root = taktJsonSpace(0);
+    int at = root;
+    int depth = 0;
+    while (true)
+    {
+        byte c = taktJsonText[at];
+        if (c == 123 || c == 91)
+        {
+            if (depth >= 32)
+            {
+                taktJsonFail(JsonError.Depth, at);
+                return -1;
+            }
+            taktJsonStack[depth] = c;
+            depth = depth + 1;
+            at = taktJsonSpace(at + 1);
+            // the closing bracket is two code points after the opening one
+            if ((int)(taktJsonText[at]) != (int)c + 2)
+            {
+                if (c == 123)
+                {
+                    at = taktJsonCheckKey(at);
+                    if (at < 0) return -1;
+                }
+                continue;
+            }
+            at = at + 1;
+            depth = depth - 1;
+        }
+        else
+        {
+            if (c == 34) at = taktJsonCheckString(at);
+            else at = taktJsonCheckScalar(at);
+            if (at < 0) return -1;
+        }
+        bool more = false;
+        while (!more)
+        {
+            at = taktJsonSpace(at);
+            if (depth == 0)
+            {
+                if (taktJsonText[at] != 0)
+                {
+                    taktJsonFail(JsonError.Syntax, at);
+                    return -1;
+                }
+                return root;
+            }
+            byte open = taktJsonStack[depth - 1];
+            if (taktJsonText[at] == 44)
+            {
+                at = taktJsonSpace(at + 1);
+                if (open == 123)
+                {
+                    at = taktJsonCheckKey(at);
+                    if (at < 0) return -1;
+                }
+                more = true;
+            }
+            else
+            {
+                if ((int)(taktJsonText[at]) != (int)open + 2)
+                {
+                    taktJsonFail(JsonError.Syntax, at);
+                    return -1;
+                }
+                at = at + 1;
+                depth = depth - 1;
+            }
+        }
+    }
+    return -1;
+}
+
+// --- navigation in a validated document -------------------------------------------------------------
+
+// Position after the value which starts at 'at'.
+int taktJsonSkip(int at)
+{
+    int depth = 0;
+    bool quoted = false;
+    while (taktJsonText[at] != 0)
+    {
+        byte c = taktJsonText[at];
+        if (quoted)
+        {
+            if (c == 92) at = at + 1;
+            else if (c == 34)
+            {
+                quoted = false;
+                if (depth == 0) return at + 1;
+            }
+        }
+        else if (c == 34) quoted = true;
+        else if (c == 123 || c == 91) depth = depth + 1;
+        else if (c == 125 || c == 93)
+        {
+            if (depth == 0) return at;
+            depth = depth - 1;
+            if (depth == 0) return at + 1;
+        }
+        else if (depth == 0 && (c == 44 || c == 32 || c == 9 || c == 10 || c == 13))
+            return at;
+        at = at + 1;
+    }
+    return at;
+}
+
+// One output byte at taktJsonPosition. Raw bytes pass through; only escapes need encoding.
+int taktJsonDecode()
+{
+    if (taktJsonPending != 0)
+    {
+        int next = (int)(taktJsonPending & 255);
+        taktJsonPending = taktJsonPending >> 8;
+        return next;
+    }
+    byte c = taktJsonText[taktJsonPosition];
+    taktJsonPosition = taktJsonPosition + 1;
+    if (c != 92) return (int)c;
+    c = taktJsonText[taktJsonPosition];
+    taktJsonPosition = taktJsonPosition + 1;
+    if (c == 98) return 8;
+    if (c == 102) return 12;
+    if (c == 110) return 10;
+    if (c == 114) return 13;
+    if (c == 116) return 9;
+    if (c != 117) return (int)c;
+    if (taktJsonUtf8)
+    {
+        int decoded = taktJsonUnicode(ref taktJsonPosition);
+        if (decoded <= 0) return -1; // a zero byte cannot be represented in a PLC string
+        if (decoded < 0x80) return decoded;
+        uint codePoint = (uint)decoded;
+        taktJsonPending = 0x80 | (codePoint & 63);
+        if (codePoint < 0x800) return (int)(0xC0 | (codePoint >> 6));
+        taktJsonPending = (taktJsonPending << 8) | (0x80 | ((codePoint >> 6) & 63));
+        if (codePoint < 0x10000) return (int)(0xE0 | (codePoint >> 12));
+        taktJsonPending = (taktJsonPending << 8) | (0x80 | ((codePoint >> 12) & 63));
+        return (int)(0xF0 | (codePoint >> 18));
+    }
+    int code = 0;
+    for (int i = 0; i < 4; i = i + 1)
+    {
+        code = code * 16 + taktJsonHex(taktJsonText[taktJsonPosition]);
+        taktJsonPosition = taktJsonPosition + 1;
+    }
+    if (code == 0) return -1;
+    if (code < 128) return code;
+    for (int k = 0; k < 128; k = k + 1)
+        if ((int)(taktJsonCodePage[k]) == code)
+            return 128 + k;
+    return -1;
+}
+
+// Compares the key at 'at' with taktJsonKey (exact, case-sensitive, escapes decoded).
+bool taktJsonKeyEquals(int at)
+{
+    taktJsonPosition = at + 1;
+    taktJsonPending = 0;
+    int i = 0;
+    while (taktJsonPending != 0 || taktJsonText[taktJsonPosition] != 34)
+    {
+        int c = taktJsonDecode();
+        if (c < 0 || c != (int)(taktJsonKey[i])) return false;
+        i = i + 1;
+    }
+    return taktJsonKey[i] == 0;
+}
+
+// Position of the value of the member taktJsonKey of the object at 'object'; -1 when it is missing, when 'object' is
+// negative, and after an error (not an object, or the member occurs twice).
+int taktJsonMember(int object)
+{
+    if (object < 0) return -1;
+    if (taktJsonText[object] != 123)
+    {
+        taktJsonFail(JsonError.Type, object);
+        return -1;
+    }
+    int found = -1;
+    int at = taktJsonSpace(object + 1);
+    while (taktJsonText[at] == 34)
+    {
+        bool match = taktJsonKeyEquals(at);
+        int value = taktJsonSpace(taktJsonSkip(at));
+        value = taktJsonSpace(value + 1);
+        if (match)
+        {
+            if (found >= 0)
+            {
+                taktJsonFail(JsonError.Duplicate, at);
+                return -1;
+            }
+            found = value;
+        }
+        at = taktJsonSpace(taktJsonSkip(value));
+        if (taktJsonText[at] == 44) at = taktJsonSpace(at + 1);
+    }
+    return found;
+}
+
+// First element of the array at 'array'; -1 for an empty array, for a negative position and for another value.
+int taktJsonFirst(int array)
+{
+    if (array < 0) return -1;
+    if (taktJsonText[array] != 91)
+    {
+        taktJsonFail(JsonError.Type, array);
+        return -1;
+    }
+    int at = taktJsonSpace(array + 1);
+    if (taktJsonText[at] == 93) return -1;
+    return at;
+}
+
+// Element which follows the element at 'element', or -1.
+int taktJsonNext(int element)
+{
+    int at = taktJsonSpace(taktJsonSkip(element));
+    if (taktJsonText[at] != 44) return -1;
+    return taktJsonSpace(at + 1);
+}
+
+// Element 'index' of the array at 'array'; -1 when there is none.
+int taktJsonElement(int array, int index)
+{
+    int at = taktJsonFirst(array);
+    while (at >= 0 && index > 0)
+    {
+        at = taktJsonNext(at);
+        index = index - 1;
+    }
+    return at;
+}
+
+// Records a missing value; 'parent' is the container which should contain it (-1: reported with the parent).
+void taktJsonRequire(int value, int parent)
+{
+    if (value < 0 && parent >= 0)
+        taktJsonFail(JsonError.Missing, parent);
+}
+
+// --- typed values: every reader records an error and returns a neutral value ------------------------
+
+bool taktJsonBool(int at)
+{
+    if (taktJsonText[at] == 116) return true;
+    if (taktJsonText[at] != 102) taktJsonFail(JsonError.Type, at);
+    return false;
+}
+
+// Magnitude of an integer without fraction and exponent; the callers check the sign.
+uint taktJsonMagnitude(int at)
+{
+    int start = at;
+    if (taktJsonText[at] == 45) at = at + 1;
+    if (taktJsonText[at] < 48 || taktJsonText[at] > 57)
+    {
+        taktJsonFail(JsonError.Type, start);
+        return 0;
+    }
+    uint result = 0;
+    bool overflow = false;
+    while (taktJsonText[at] >= 48 && taktJsonText[at] <= 57)
+    {
+        uint digit = (uint)((int)(taktJsonText[at]) - 48);
+        if (result > 429496729 || (result == 429496729 && digit > 5)) overflow = true;
+        else result = result * 10 + digit;
+        at = at + 1;
+    }
+    if (taktJsonText[at] == 46 || taktJsonText[at] == 101 || taktJsonText[at] == 69)
+    {
+        taktJsonFail(JsonError.Type, start);
+        return 0;
+    }
+    if (overflow)
+    {
+        taktJsonFail(JsonError.Range, start);
+        return 0;
+    }
+    return result;
+}
+
+int taktJsonSigned(int at, int low, int high)
+{
+    uint magnitude = taktJsonMagnitude(at);
+    int result = 0;
+    if (taktJsonText[at] == 45)
+    {
+        if (magnitude > (uint)(-(low + 1)) + 1) taktJsonFail(JsonError.Range, at);
+        else result = (int)((uint)0 - magnitude);
+    }
+    else
+    {
+        if (magnitude > (uint)high) taktJsonFail(JsonError.Range, at);
+        else result = (int)magnitude;
+    }
+    return result;
+}
+
+uint taktJsonUnsigned(int at, uint high)
+{
+    uint magnitude = taktJsonMagnitude(at);
+    if (magnitude > high || (taktJsonText[at] == 45 && magnitude != 0))
+    {
+        taktJsonFail(JsonError.Range, at);
+        return 0;
+    }
+    return magnitude;
+}
+
+// The first 17 significant digits count; up to 15 digits with a decimal exponent of at most 22 are rounded once.
+double taktJsonDouble(int at)
+{
+    int start = at;
+    bool negative = taktJsonText[at] == 45;
+    if (negative) at = at + 1;
+    if (taktJsonText[at] < 48 || taktJsonText[at] > 57)
+    {
+        taktJsonFail(JsonError.Type, start);
+        return 0.0;
+    }
+    double mantissa = 0.0;
+    int digits = 0;
+    int scale = 0;
+    bool fraction = false;
+    while ((taktJsonText[at] >= 48 && taktJsonText[at] <= 57) || taktJsonText[at] == 46)
+    {
+        if (taktJsonText[at] == 46) fraction = true;
+        else
+        {
+            int digit = (int)(taktJsonText[at]) - 48;
+            if (digits < 17)
+            {
+                mantissa = mantissa * 10.0 + (double)digit;
+                if (digits > 0 || digit != 0) digits = digits + 1;
+                if (fraction) scale = scale - 1;
+            }
+            else if (!fraction) scale = scale + 1;
+        }
+        at = at + 1;
+    }
+    if (taktJsonText[at] == 101 || taktJsonText[at] == 69)
+    {
+        at = at + 1;
+        bool down = taktJsonText[at] == 45;
+        if (down || taktJsonText[at] == 43) at = at + 1;
+        int exponent = 0;
+        while (taktJsonText[at] >= 48 && taktJsonText[at] <= 57)
+        {
+            if (exponent < 10000) exponent = exponent * 10 + (int)(taktJsonText[at]) - 48;
+            at = at + 1;
+        }
+        if (down) scale = scale - exponent;
+        else scale = scale + exponent;
+    }
+    if (mantissa != 0.0)
+    {
+        // the value is mantissa * 10^scale and the mantissa has at most 17 digits
+        if (scale > 308)
+        {
+            taktJsonFail(JsonError.Range, start);
+            return 0.0;
+        }
+        if (scale < -342) return 0.0;
+        while (scale > 22)
+        {
+            mantissa = mantissa * 1.0e22;
+            scale = scale - 22;
+        }
+        while (scale < -22)
+        {
+            mantissa = mantissa / 1.0e22;
+            scale = scale + 22;
+        }
+        double power = 1.0;
+        int steps = scale;
+        if (steps < 0) steps = -steps;
+        while (steps > 0)
+        {
+            power = power * 10.0;
+            steps = steps - 1;
+        }
+        if (scale < 0) mantissa = mantissa / power;
+        else mantissa = mantissa * power;
+        if (mantissa > 1.7976931348623157e308)
+        {
+            taktJsonFail(JsonError.Range, start);
+            return 0.0;
+        }
+    }
+    if (negative) return -mantissa;
+    return mantissa;
+}
+
+float taktJsonFloat(int at)
+{
+    double value = taktJsonDouble(at);
+    if (value > 3.4028234663852886e38 || value < -3.4028234663852886e38)
+    {
+        taktJsonFail(JsonError.Range, at);
+        return 0.0;
+    }
+    return (float)value;
+}
+
+// Decodes the string at 'at' into taktJsonValue. 'capacity' is that of the destination: a longer text is an error.
+void taktJsonString(int at, int capacity)
+{
+    taktJsonValue[0] = 0;
+    if (taktJsonText[at] != 34)
+    {
+        taktJsonFail(JsonError.Type, at);
+        return;
+    }
+    taktJsonPosition = at + 1;
+    taktJsonPending = 0;
+    int length = 0;
+    while (taktJsonPending != 0 || taktJsonText[taktJsonPosition] != 34)
+    {
+        int c = taktJsonDecode();
+        if (c < 0)
+        {
+            taktJsonFail(JsonError.Range, at);
+            break;
+        }
+        if (length >= capacity)
+        {
+            taktJsonFail(JsonError.Capacity, at);
+            break;
+        }
+        taktJsonValue[length] = (byte)c;
+        length = length + 1;
+    }
+    taktJsonValue[length] = 0;
+}

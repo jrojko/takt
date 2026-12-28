@@ -1,0 +1,9 @@
+{
+  "name": "ContractDemoWide",
+  "target": "F2",
+  "sources": ["ContractDemo.takt"],
+  "defines": ["WIDE_SENSOR"],
+  "contracts": ["WaterTank.contract.json", "Message.contract.json"],
+  "homeAssistant": { "plcTimeZone": "Europe/Prague" },
+  "output": "out"
+}

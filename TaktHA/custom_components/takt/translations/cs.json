@@ -1,0 +1,38 @@
+{
+  "title": "Takt",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Takt",
+        "description": "Zadejte adresu PLC. Integrace si z PLC stáhne katalog běžícího programu (//TAKT/ENTITIES.JSN, který zapíše takt mosaic-verify s \"export\": { \"haDirectory\": \"SendRoot/TAKT\" } a Mosaic ho pošle do PLC s programem). Po nahrání nového programu si stáhne nový katalog a sama se znovu načte.",
+        "data": {
+          "host": "IPv4 adresa PLC",
+          "port": "Port EPSNET UDP",
+          "station": "Stanice EPSNET",
+          "scan_interval": "Interval čtení (sekundy)"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Zadejte platnou IPv4 adresu.",
+      "no_catalog": "PLC nemá soubor //TAKT/ENTITIES.JSN. Doplňte do \"export\" v .taktproj \"haDirectory\": \"SendRoot/TAKT\", přeložte a nahrajte program.",
+      "stale_catalog": "//TAKT/ENTITIES.JSN v PLC patří k jinému překladu, než jaký PLC právě provádí. Přeložte a nahrajte program znovu.",
+      "invalid_files": "Katalog v PLC (nebo jeho .pub) je neplatný.",
+      "cannot_connect": "S PLC nelze komunikovat. Zkontrolujte IP adresu, UDP port a stanici."
+    },
+    "abort": {
+      "already_configured": "Toto ID řídicího systému je již nakonfigurované."
+    }
+  },
+  "services": {
+    "write_block": {
+      "name": "Zapsat hodnoty do PLC",
+      "description": "Zapíše všechny hodnoty vstupního bloku programu v Taktu jedním požadavkem. Když některá hodnota chybí, je navíc nebo je mimo rozsah, nezapíše se nic.",
+      "fields": {
+        "block": { "name": "Blok", "description": "Id instance z [Expose] v programu." },
+        "values": { "name": "Hodnoty", "description": "Všechna pole [Input] bloku a jejich hodnoty; výčet jako jeho kód." },
+        "config_entry_id": { "name": "PLC", "description": "Jen když má blok toho jména víc PLC." }
+      }
+    }
+  }
+}

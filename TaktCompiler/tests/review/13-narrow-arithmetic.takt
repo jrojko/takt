@@ -1,0 +1,14 @@
+program Audit
+{
+    byte a = 255;
+    byte b = 1;
+    byte stored;
+    [Public] bool directComparison;
+    [Public] bool storedComparison;
+    void Takt()
+    {
+        directComparison = (a + b) == 0;
+        stored = a + b;
+        storedComparison = stored == 0;
+    }
+}

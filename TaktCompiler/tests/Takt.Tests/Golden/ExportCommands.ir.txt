@@ -1,0 +1,419 @@
+module T
+root House entry House.Takt init House.<init>
+cycle before House.<commands>
+cycle final House.<export>
+
+global int lightCalls
+global uint <export.fast.last>
+
+public ushort TaktExport.fast.mark [header mark]
+public ushort TaktExport.fast.len [header length]
+public ushort TaktExport.fast.tag [header tag]
+public ushort TaktExport.fast.ilen [header innerlength]
+public bool TaktExport.fast.House.chodba.on
+public byte TaktExport.fast.House.chodba.brightness
+public bool TaktExport.fast.House.pracovna.on
+public byte TaktExport.fast.House.pracovna.brightness
+public bool TaktExport.fast.House.obyvak.on
+public byte TaktExport.fast.House.obyvak.brightness
+public short TaktExport.fast.House.zaluzie.position
+public float TaktExport.fast.House.zaluzie.tilt
+public bool TaktExportPrivate.House.servis.isOn
+public byte TaktExportPrivate.House.servis.level
+public ushort TaktCommand.ha.ack
+public ushort TaktCommand.ha.result
+public uint TaktCommand.ha.boot
+public uint TaktCommand.ha.ticket
+public uint TaktCommand.ha.owner
+public uint TaktCommand.ha.since
+public uint TaktCommand.ha.ackTicket
+public uint TaktCommand.ha.ackToken
+public uint TaktCommand.ha.claim
+public uint TaktCommand.ha.epoch
+public uint TaktCommand.ha.grant
+public uint TaktCommand.ha.token
+public uint TaktCommand.ha.rev
+public ushort TaktCommand.ha.cmd
+public double TaktCommand.ha.arg1
+public double TaktCommand.ha.arg2
+public ushort TaktCommand.ha.seq
+public ushort TaktCommand.web.ack
+public ushort TaktCommand.web.result
+public uint TaktCommand.web.boot
+public uint TaktCommand.web.ticket
+public uint TaktCommand.web.owner
+public uint TaktCommand.web.since
+public uint TaktCommand.web.ackTicket
+public uint TaktCommand.web.ackToken
+public uint TaktCommand.web.claim
+public uint TaktCommand.web.epoch
+public uint TaktCommand.web.grant
+public uint TaktCommand.web.token
+public uint TaktCommand.web.rev
+public ushort TaktCommand.web.cmd
+public double TaktCommand.web.arg1
+public double TaktCommand.web.arg2
+public ushort TaktCommand.web.seq
+public ushort TaktCommand.web2.ack
+public ushort TaktCommand.web2.result
+public uint TaktCommand.web2.boot
+public uint TaktCommand.web2.ticket
+public uint TaktCommand.web2.owner
+public uint TaktCommand.web2.since
+public uint TaktCommand.web2.ackTicket
+public uint TaktCommand.web2.ackToken
+public uint TaktCommand.web2.claim
+public uint TaktCommand.web2.epoch
+public uint TaktCommand.web2.grant
+public uint TaktCommand.web2.token
+public uint TaktCommand.web2.rev
+public ushort TaktCommand.web2.cmd
+public double TaktCommand.web2.arg1
+public double TaktCommand.web2.arg2
+public ushort TaktCommand.web2.seq
+
+export segment fast period 100ms
+export property House.chodba on : bool field TaktExport.fast.House.chodba.on (web)
+export property House.chodba brightness : byte field TaktExport.fast.House.chodba.brightness (web)
+export property House.pracovna on : bool field TaktExport.fast.House.pracovna.on (homeassistant)
+export property House.pracovna brightness : byte field TaktExport.fast.House.pracovna.brightness (homeassistant)
+export property House.obyvak on : bool field TaktExport.fast.House.obyvak.on (web, homeassistant)
+export property House.obyvak brightness : byte field TaktExport.fast.House.obyvak.brightness (web, homeassistant)
+export property House.zaluzie position : short field TaktExport.fast.House.zaluzie.position (web, homeassistant)
+export property House.zaluzie tilt : float field TaktExport.fast.House.zaluzie.tilt (web, homeassistant)
+
+struct Light
+  ref bool isOn
+  ref byte level
+
+struct Blind
+  ref short pos
+  ref float tiltValue
+  int calls
+  byte last
+
+struct House
+  Light chodba
+  Light pracovna
+  Light obyvak
+  Light servis
+  Blind zaluzie
+
+method House.<command>(uint cmd, double arg1, double arg2, uint client) : uint
+  local double x1
+  local double x2
+  %x1 = param:arg1
+  %x2 = param:arg2
+  ifnot (eq.bool param:cmd 1:uint) goto L3
+  ifnot (ne.bool param:client 1:uint) goto L4
+  return 3:uint
+ L4:
+  ifnot (isfinite %x1) goto L0
+  ifnot (eq.bool (floordouble %x1) %x1) goto L2
+  ifnot (ge.bool %x1 0:double) goto L1
+  ifnot (le.bool %x1 1:double) goto L1
+  call Light.<set>.On(this.chodba; (ne.bool %x1 0:double))
+  return 1:uint
+ L3:
+  ifnot (eq.bool param:cmd 2:uint) goto L5
+  ifnot (ne.bool param:client 1:uint) goto L6
+  return 3:uint
+ L6:
+  ifnot (isfinite %x1) goto L0
+  ifnot (eq.bool (floordouble %x1) %x1) goto L2
+  ifnot (ge.bool %x1 10:double) goto L1
+  ifnot (le.bool %x1 90:double) goto L1
+  call Light.<set>.Brightness(this.chodba; byte(%x1))
+  return 1:uint
+ L5:
+  ifnot (eq.bool param:cmd 3:uint) goto L7
+  ifnot (ne.bool param:client 2:uint) goto L8
+  return 3:uint
+ L8:
+  ifnot (isfinite %x1) goto L0
+  ifnot (eq.bool (floordouble %x1) %x1) goto L2
+  ifnot (ge.bool %x1 0:double) goto L1
+  ifnot (le.bool %x1 1:double) goto L1
+  call Light.<set>.On(this.pracovna; (ne.bool %x1 0:double))
+  return 1:uint
+ L7:
+  ifnot (eq.bool param:cmd 4:uint) goto L9
+  ifnot (ne.bool param:client 2:uint) goto L10
+  return 3:uint
+ L10:
+  ifnot (isfinite %x1) goto L0
+  ifnot (eq.bool (floordouble %x1) %x1) goto L2
+  ifnot (ge.bool %x1 10:double) goto L1
+  ifnot (le.bool %x1 90:double) goto L1
+  call Light.<set>.Brightness(this.pracovna; byte(%x1))
+  return 1:uint
+ L9:
+  ifnot (eq.bool param:cmd 5:uint) goto L11
+  ifnot (isfinite %x1) goto L0
+  ifnot (eq.bool (floordouble %x1) %x1) goto L2
+  ifnot (ge.bool %x1 0:double) goto L1
+  ifnot (le.bool %x1 1:double) goto L1
+  call Light.<set>.On(this.obyvak; (ne.bool %x1 0:double))
+  return 1:uint
+ L11:
+  ifnot (eq.bool param:cmd 6:uint) goto L12
+  ifnot (isfinite %x1) goto L0
+  ifnot (eq.bool (floordouble %x1) %x1) goto L2
+  ifnot (ge.bool %x1 10:double) goto L1
+  ifnot (le.bool %x1 90:double) goto L1
+  call Light.<set>.Brightness(this.obyvak; byte(%x1))
+  return 1:uint
+ L12:
+  ifnot (eq.bool param:cmd 7:uint) goto L13
+  ifnot (isfinite %x1) goto L0
+  ifnot (ge.bool %x1 -90:double) goto L1
+  ifnot (le.bool %x1 90:double) goto L1
+  call Blind.<set>.Tilt(this.zaluzie; float(%x1))
+  return 1:uint
+ L13:
+  ifnot (eq.bool param:cmd 8:uint) goto L14
+  call Blind.Open(this.zaluzie)
+  return 1:uint
+ L14:
+  ifnot (eq.bool param:cmd 9:uint) goto L15
+  call Blind.Close(this.zaluzie)
+  return 1:uint
+ L15:
+  ifnot (eq.bool param:cmd 10:uint) goto L16
+  call Blind.Stop(this.zaluzie)
+  return 1:uint
+ L16:
+  ifnot (eq.bool param:cmd 11:uint) goto L17
+  ifnot (isfinite %x1) goto L0
+  ifnot (eq.bool (floordouble %x1) %x1) goto L2
+  ifnot (ge.bool %x1 0:double) goto L1
+  ifnot (le.bool %x1 100:double) goto L1
+  ifnot (isfinite %x2) goto L0
+  ifnot (ge.bool %x2 -90:double) goto L1
+  ifnot (le.bool %x2 90:double) goto L1
+  call Blind.SetPosition(this.zaluzie; short(%x1), float(%x2))
+  return 1:uint
+ L17:
+  return 3:uint
+ L0:
+  return 4:uint
+ L1:
+  return 5:uint
+ L2:
+  return 6:uint
+
+method House.<commands>() : void
+  local uint result
+  ifnot (or.bool (ne.bool (uint)(public:TaktCommand.ha.seq) (uint)(public:TaktCommand.ha.ack)) (or.bool (or.bool (ne.bool (uint)(public:TaktCommand.ha.cmd) 0:uint) (ne.bool public:TaktCommand.ha.rev 0:uint)) (ne.bool public:TaktCommand.ha.token 0:uint))) goto L4
+  ifnot (ne.bool (uint)(public:TaktCommand.ha.seq) (uint)(public:TaktCommand.ha.ack)) goto L3
+  ifnot (ne.bool public:TaktCommand.ha.token 0:uint) goto L3
+  ifnot (eq.bool public:TaktCommand.ha.epoch public:TaktCommand.ha.boot) goto L3
+  ifnot (eq.bool public:TaktCommand.ha.grant public:TaktCommand.ha.ticket) goto L3
+  ifnot (ne.bool public:TaktCommand.ha.rev extern:TaktRevision) goto L1
+  %result = 2:uint
+  goto L2
+ L1:
+  %result = call House.<command>(this; (uint)(public:TaktCommand.ha.cmd), public:TaktCommand.ha.arg1, public:TaktCommand.ha.arg2, 2:uint)
+ L2:
+  public:TaktCommand.ha.result = ushort(%result)
+  public:TaktCommand.ha.ackTicket = public:TaktCommand.ha.ticket
+  public:TaktCommand.ha.ackToken = public:TaktCommand.ha.token
+  public:TaktCommand.ha.ack = public:TaktCommand.ha.seq
+  public:TaktCommand.ha.ticket = (add.uint public:TaktCommand.ha.ticket 1:uint)
+ L3:
+  public:TaktCommand.ha.seq = public:TaktCommand.ha.ack
+  public:TaktCommand.ha.cmd = 0:ushort
+  public:TaktCommand.ha.epoch = 0:uint
+  public:TaktCommand.ha.grant = 0:uint
+  public:TaktCommand.ha.token = 0:uint
+  public:TaktCommand.ha.rev = 0:uint
+  public:TaktCommand.ha.arg1 = NaN:double
+  public:TaktCommand.ha.arg2 = NaN:double
+ L4:
+  ifnot (ne.bool public:TaktCommand.web.owner 0:uint) goto L6
+  ifnot (ge.bool (sub.uint extern:%SL52 public:TaktCommand.web.since) 3000:uint) goto L6
+  public:TaktCommand.web.ticket = (add.uint public:TaktCommand.web.ticket 1:uint)
+  public:TaktCommand.web.owner = 0:uint
+ L6:
+  ifnot (or.bool (ne.bool (uint)(public:TaktCommand.web.seq) (uint)(public:TaktCommand.web.ack)) (or.bool (or.bool (ne.bool (uint)(public:TaktCommand.web.cmd) 0:uint) (ne.bool public:TaktCommand.web.rev 0:uint)) (ne.bool public:TaktCommand.web.token 0:uint))) goto L10
+  ifnot (ne.bool (uint)(public:TaktCommand.web.seq) (uint)(public:TaktCommand.web.ack)) goto L9
+  ifnot (ne.bool public:TaktCommand.web.token 0:uint) goto L9
+  ifnot (eq.bool public:TaktCommand.web.epoch public:TaktCommand.web.boot) goto L9
+  ifnot (eq.bool public:TaktCommand.web.grant public:TaktCommand.web.ticket) goto L9
+  ifnot (eq.bool public:TaktCommand.web.token public:TaktCommand.web.owner) goto L9
+  ifnot (ne.bool public:TaktCommand.web.rev extern:TaktRevision) goto L7
+  %result = 2:uint
+  goto L8
+ L7:
+  %result = call House.<command>(this; (uint)(public:TaktCommand.web.cmd), public:TaktCommand.web.arg1, public:TaktCommand.web.arg2, 1:uint)
+ L8:
+  public:TaktCommand.web.result = ushort(%result)
+  public:TaktCommand.web.ackTicket = public:TaktCommand.web.ticket
+  public:TaktCommand.web.ackToken = public:TaktCommand.web.token
+  public:TaktCommand.web.ack = public:TaktCommand.web.seq
+  public:TaktCommand.web.ticket = (add.uint public:TaktCommand.web.ticket 1:uint)
+  public:TaktCommand.web.owner = 0:uint
+ L9:
+  public:TaktCommand.web.seq = public:TaktCommand.web.ack
+  public:TaktCommand.web.cmd = 0:ushort
+  public:TaktCommand.web.epoch = 0:uint
+  public:TaktCommand.web.grant = 0:uint
+  public:TaktCommand.web.token = 0:uint
+  public:TaktCommand.web.rev = 0:uint
+  public:TaktCommand.web.arg1 = NaN:double
+  public:TaktCommand.web.arg2 = NaN:double
+ L10:
+  ifnot (eq.bool public:TaktCommand.web.owner 0:uint) goto L11
+  ifnot (ne.bool public:TaktCommand.web.claim 0:uint) goto L11
+  public:TaktCommand.web.owner = public:TaktCommand.web.claim
+  public:TaktCommand.web.since = extern:%SL52
+ L11:
+  public:TaktCommand.web.claim = 0:uint
+  ifnot (ne.bool public:TaktCommand.web2.owner 0:uint) goto L12
+  ifnot (ge.bool (sub.uint extern:%SL52 public:TaktCommand.web2.since) 3000:uint) goto L12
+  public:TaktCommand.web2.ticket = (add.uint public:TaktCommand.web2.ticket 1:uint)
+  public:TaktCommand.web2.owner = 0:uint
+ L12:
+  ifnot (or.bool (ne.bool (uint)(public:TaktCommand.web2.seq) (uint)(public:TaktCommand.web2.ack)) (or.bool (or.bool (ne.bool (uint)(public:TaktCommand.web2.cmd) 0:uint) (ne.bool public:TaktCommand.web2.rev 0:uint)) (ne.bool public:TaktCommand.web2.token 0:uint))) goto L16
+  ifnot (ne.bool (uint)(public:TaktCommand.web2.seq) (uint)(public:TaktCommand.web2.ack)) goto L15
+  ifnot (ne.bool public:TaktCommand.web2.token 0:uint) goto L15
+  ifnot (eq.bool public:TaktCommand.web2.epoch public:TaktCommand.web2.boot) goto L15
+  ifnot (eq.bool public:TaktCommand.web2.grant public:TaktCommand.web2.ticket) goto L15
+  ifnot (eq.bool public:TaktCommand.web2.token public:TaktCommand.web2.owner) goto L15
+  ifnot (ne.bool public:TaktCommand.web2.rev extern:TaktRevision) goto L13
+  %result = 2:uint
+  goto L14
+ L13:
+  %result = call House.<command>(this; (uint)(public:TaktCommand.web2.cmd), public:TaktCommand.web2.arg1, public:TaktCommand.web2.arg2, 1:uint)
+ L14:
+  public:TaktCommand.web2.result = ushort(%result)
+  public:TaktCommand.web2.ackTicket = public:TaktCommand.web2.ticket
+  public:TaktCommand.web2.ackToken = public:TaktCommand.web2.token
+  public:TaktCommand.web2.ack = public:TaktCommand.web2.seq
+  public:TaktCommand.web2.ticket = (add.uint public:TaktCommand.web2.ticket 1:uint)
+  public:TaktCommand.web2.owner = 0:uint
+ L15:
+  public:TaktCommand.web2.seq = public:TaktCommand.web2.ack
+  public:TaktCommand.web2.cmd = 0:ushort
+  public:TaktCommand.web2.epoch = 0:uint
+  public:TaktCommand.web2.grant = 0:uint
+  public:TaktCommand.web2.token = 0:uint
+  public:TaktCommand.web2.rev = 0:uint
+  public:TaktCommand.web2.arg1 = NaN:double
+  public:TaktCommand.web2.arg2 = NaN:double
+ L16:
+  ifnot (eq.bool public:TaktCommand.web2.owner 0:uint) goto L17
+  ifnot (ne.bool public:TaktCommand.web2.claim 0:uint) goto L17
+  public:TaktCommand.web2.owner = public:TaktCommand.web2.claim
+  public:TaktCommand.web2.since = extern:%SL52
+ L17:
+  public:TaktCommand.web2.claim = 0:uint
+
+method House.<clock>(uint unit, uint modulus) : uint
+  local double units
+  %units = (floordouble (div.double (add.double (mul.double (add.double (mul.double (add.double (mul.double (add.double (mul.double (add.double (add.double (mul.double (double)(extern:%S12) 372:double) (mul.double (double)(extern:%S11) 31:double)) (double)(extern:%S10)) 24:double) (double)(extern:%S8)) 60:double) (double)(extern:%S7)) 60:double) (double)(extern:%S6)) 1000:double) (double)(extern:%SW78)) (double)(param:unit)))
+  return uint((sub.double %units (mul.double (floordouble (div.double %units (double)(param:modulus))) (double)(param:modulus))))
+
+method House.<export>() : void
+  local uint now
+  local ushort clock
+  %now = extern:%SL52
+  ifnot (ge.bool (sub.uint %now <export.fast.last>) 100:uint) goto L1
+  public:TaktExport.fast.mark = ushort((add.uint (uint)(public:TaktExport.fast.mark) 1:uint))
+  %clock = ushort(call House.<clock>(this; 100:uint, 65536:uint))
+  ifnot (lt.bool (uint)(ushort((sub.uint (uint)(%clock) (uint)(public:TaktExport.fast.mark)))) 32768:uint) goto L0
+  public:TaktExport.fast.mark = %clock
+ L0:
+  <export.fast.last> = %now
+ L1:
+
+init Light.<init>() : void
+  *this.level = 50:byte
+
+method Light.<get>.On() : bool
+  # 14: bool On { get => isOn; set { isOn = value; lightCalls = lightCalls + 1; } }
+  return *this.isOn
+
+method Light.<set>.On(bool value) : void
+  # 14: bool On { get => isOn; set { isOn = value; lightCalls = lightCalls + 1; } }
+  *this.isOn = param:value
+  lightCalls = (add.int lightCalls 1:int)
+
+method Light.<get>.Brightness() : byte
+  # 17: byte Brightness { get => level; set { level = value; lightCalls = lightCalls + 1; } }
+  return *this.level
+
+method Light.<set>.Brightness(byte value) : void
+  # 17: byte Brightness { get => level; set { level = value; lightCalls = lightCalls + 1; } }
+  *this.level = param:value
+  lightCalls = (add.int lightCalls 1:int)
+
+method Blind.<get>.Position() : short
+  # 28: short Position { get => pos; }
+  return *this.pos
+
+method Blind.<get>.Tilt() : float
+  # 31: float Tilt { get => tiltValue; set { tiltValue = value; last = 5; calls = calls + 1; } }
+  return *this.tiltValue
+
+method Blind.<set>.Tilt(float value) : void
+  # 31: float Tilt { get => tiltValue; set { tiltValue = value; last = 5; calls = calls + 1; } }
+  *this.tiltValue = param:value
+  this.last = 5:byte
+  this.calls = (add.int this.calls 1:int)
+
+method Blind.Open() : void
+  # 34: void Open() { pos = 100; last = 1; calls = calls + 1; }
+  *this.pos = 100:short
+  this.last = 1:byte
+  this.calls = (add.int this.calls 1:int)
+
+method Blind.Close() : void
+  # 37: void Close() { pos = 0; last = 2; calls = calls + 1; }
+  *this.pos = 0:short
+  this.last = 2:byte
+  this.calls = (add.int this.calls 1:int)
+
+method Blind.Stop() : void
+  # 40: void Stop() { last = 3; calls = calls + 1; }
+  this.last = 3:byte
+  this.calls = (add.int this.calls 1:int)
+
+method Blind.SetPosition(short position, float tilt) : void
+  # 43: void SetPosition(short position, float tilt) { pos = position; tiltValue = tilt; last = 4; calls = calls + 1; }
+  *this.pos = param:position
+  *this.tiltValue = param:tilt
+  this.last = 4:byte
+  this.calls = (add.int this.calls 1:int)
+
+init House.<init>() : void
+  this.chodba.isOn = &public:TaktExport.fast.House.chodba.on
+  this.chodba.level = &public:TaktExport.fast.House.chodba.brightness
+  this.pracovna.isOn = &public:TaktExport.fast.House.pracovna.on
+  this.pracovna.level = &public:TaktExport.fast.House.pracovna.brightness
+  this.obyvak.isOn = &public:TaktExport.fast.House.obyvak.on
+  this.obyvak.level = &public:TaktExport.fast.House.obyvak.brightness
+  this.servis.isOn = &public:TaktExportPrivate.House.servis.isOn
+  this.servis.level = &public:TaktExportPrivate.House.servis.level
+  this.zaluzie.pos = &public:TaktExport.fast.House.zaluzie.position
+  this.zaluzie.tiltValue = &public:TaktExport.fast.House.zaluzie.tilt
+  public:TaktExport.fast.mark = ushort(call House.<clock>(this; 100:uint, 65536:uint))
+  <export.fast.last> = extern:%SL52
+  public:TaktCommand.ha.boot = (add.uint call House.<clock>(this; 1:uint, 2147483647:uint) 1:uint)
+  public:TaktCommand.ha.ticket = 1:uint
+  public:TaktCommand.ha.arg1 = NaN:double
+  public:TaktCommand.ha.arg2 = NaN:double
+  public:TaktCommand.web.boot = (add.uint call House.<clock>(this; 1:uint, 2147483647:uint) 1:uint)
+  public:TaktCommand.web.ticket = 1:uint
+  public:TaktCommand.web.arg1 = NaN:double
+  public:TaktCommand.web.arg2 = NaN:double
+  public:TaktCommand.web2.boot = (add.uint call House.<clock>(this; 1:uint, 2147483647:uint) 1:uint)
+  public:TaktCommand.web2.ticket = 1:uint
+  public:TaktCommand.web2.arg1 = NaN:double
+  public:TaktCommand.web2.arg2 = NaN:double
+  call Light.<init>(this.chodba)
+  call Light.<init>(this.pracovna)
+  call Light.<init>(this.obyvak)
+  call Light.<init>(this.servis)
+
+method House.Takt() : void

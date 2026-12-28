@@ -1,0 +1,551 @@
+{
+  "schema_version": 2,
+  "revision": "0821632f",
+  "controller_id": "export_pilot",
+  "name": "Export pilot",
+  "plc": {
+    "revision": {
+      "symbol": "TaktRevision",
+      "register": "R",
+      "address": 291,
+      "type": "UDINT"
+    }
+  },
+  "segments": [
+    {
+      "name": "fast",
+      "period": 100,
+      "address": 5,
+      "size": 71,
+      "mark_address": 5,
+      "data_address": 13,
+      "data_length": 63
+    },
+    {
+      "name": "slow",
+      "period": 1000,
+      "address": 76,
+      "size": 10,
+      "mark_address": 76,
+      "data_address": 84,
+      "data_length": 2
+    }
+  ],
+  "reads": [
+    {
+      "register": "R",
+      "address": 5,
+      "length": 81,
+      "segments": [
+        "fast",
+        "slow"
+      ]
+    }
+  ],
+  "max_read": 246,
+  "max_frames_per_datagram": 5,
+  "devices": [
+    {
+      "id": "bathroom",
+      "name": "Bathroom",
+      "platform": "light",
+      "device_class": null,
+      "path": "Pilot.bathroom",
+      "profile": "light",
+      "properties": {
+        "on": {
+          "type": "BOOL",
+          "value": "bool",
+          "segment": "fast",
+          "address": 14,
+          "bit": 0,
+          "size": 1,
+          "read": true,
+          "write": true,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "command": 2,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        }
+      },
+      "commands": {}
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "platform": "light",
+      "device_class": null,
+      "path": "Pilot.kitchen",
+      "profile": "light",
+      "properties": {
+        "on": {
+          "type": "BOOL",
+          "value": "bool",
+          "segment": "fast",
+          "address": 15,
+          "bit": 0,
+          "size": 1,
+          "read": true,
+          "write": true,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "command": 3,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        }
+      },
+      "commands": {}
+    },
+    {
+      "id": "study",
+      "name": "Study",
+      "platform": "light",
+      "device_class": null,
+      "path": "Pilot.study",
+      "profile": "light",
+      "properties": {
+        "on": {
+          "type": "BOOL",
+          "value": "bool",
+          "segment": "fast",
+          "address": 18,
+          "bit": 0,
+          "size": 1,
+          "read": true,
+          "write": true,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "command": 6,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        "brightness": {
+          "type": "USINT",
+          "value": "integer",
+          "segment": "fast",
+          "address": 19,
+          "bit": null,
+          "size": 1,
+          "read": true,
+          "write": true,
+          "unit": "%",
+          "min": 1,
+          "max": 100,
+          "command": 7,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 1,
+              "max": 100
+            }
+          ]
+        }
+      },
+      "commands": {}
+    },
+    {
+      "id": "living",
+      "name": "Living room",
+      "platform": "light",
+      "device_class": null,
+      "path": "Pilot.living",
+      "profile": "light",
+      "properties": {
+        "on": {
+          "type": "BOOL",
+          "value": "bool",
+          "segment": "fast",
+          "address": 20,
+          "bit": 0,
+          "size": 1,
+          "read": true,
+          "write": true,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "command": 8,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        "brightness": {
+          "type": "USINT",
+          "value": "integer",
+          "segment": "fast",
+          "address": 21,
+          "bit": null,
+          "size": 1,
+          "read": true,
+          "write": true,
+          "unit": "%",
+          "min": 1,
+          "max": 100,
+          "command": 9,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 1,
+              "max": 100
+            }
+          ]
+        }
+      },
+      "commands": {}
+    },
+    {
+      "id": "garden",
+      "name": "Garden",
+      "platform": "light",
+      "device_class": null,
+      "path": "Pilot.garden",
+      "profile": "light",
+      "properties": {
+        "on": {
+          "type": "BOOL",
+          "value": "bool",
+          "segment": "slow",
+          "address": 84,
+          "bit": 0,
+          "size": 1,
+          "read": true,
+          "write": true,
+          "unit": null,
+          "min": null,
+          "max": null,
+          "command": 10,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "BOOL",
+              "value": "bool",
+              "min": 0,
+              "max": 1
+            }
+          ]
+        },
+        "brightness": {
+          "type": "USINT",
+          "value": "integer",
+          "segment": "slow",
+          "address": 85,
+          "bit": null,
+          "size": 1,
+          "read": true,
+          "write": true,
+          "unit": "%",
+          "min": 1,
+          "max": 100,
+          "command": 11,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "USINT",
+              "value": "integer",
+              "min": 1,
+              "max": 100
+            }
+          ]
+        }
+      },
+      "commands": {}
+    },
+    {
+      "id": "blind_living",
+      "name": "Blind – living room",
+      "platform": "cover",
+      "device_class": null,
+      "path": "Pilot.blindLiving",
+      "profile": "cover",
+      "properties": {
+        "position": {
+          "type": "INT",
+          "value": "integer",
+          "segment": "fast",
+          "address": 38,
+          "bit": null,
+          "size": 2,
+          "read": true,
+          "write": false,
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "command": null,
+          "parameters": null
+        },
+        "tilt": {
+          "type": "INT",
+          "value": "integer",
+          "segment": "fast",
+          "address": 26,
+          "bit": null,
+          "size": 2,
+          "read": true,
+          "write": true,
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "command": 12,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "INT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        }
+      },
+      "commands": {
+        "open": {
+          "command": 13,
+          "parameters": []
+        },
+        "close": {
+          "command": 14,
+          "parameters": []
+        },
+        "stop": {
+          "command": 15,
+          "parameters": []
+        },
+        "set_position": {
+          "command": 16,
+          "parameters": [
+            {
+              "name": "position",
+              "type": "INT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "name": "tilt",
+              "type": "INT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "blind_study",
+      "name": "Blind – study",
+      "platform": "cover",
+      "device_class": null,
+      "path": "Pilot.blindStudy",
+      "profile": "cover",
+      "properties": {
+        "position": {
+          "type": "INT",
+          "value": "integer",
+          "segment": "fast",
+          "address": 74,
+          "bit": null,
+          "size": 2,
+          "read": true,
+          "write": false,
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "command": null,
+          "parameters": null
+        },
+        "tilt": {
+          "type": "INT",
+          "value": "integer",
+          "segment": "fast",
+          "address": 62,
+          "bit": null,
+          "size": 2,
+          "read": true,
+          "write": true,
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "command": 22,
+          "parameters": [
+            {
+              "name": "value",
+              "type": "INT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        }
+      },
+      "commands": {
+        "open": {
+          "command": 23,
+          "parameters": []
+        },
+        "close": {
+          "command": 24,
+          "parameters": []
+        },
+        "stop": {
+          "command": 25,
+          "parameters": []
+        },
+        "set_position": {
+          "command": 26,
+          "parameters": [
+            {
+              "name": "position",
+              "type": "INT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "name": "tilt",
+              "type": "INT",
+              "value": "integer",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mailbox": {
+    "register": "R",
+    "address": 87,
+    "size": 68,
+    "arguments": 2,
+    "members": {
+      "ack": {
+        "address": 87,
+        "type": "UINT"
+      },
+      "result": {
+        "address": 89,
+        "type": "UINT"
+      },
+      "boot": {
+        "address": 91,
+        "type": "UDINT"
+      },
+      "ticket": {
+        "address": 95,
+        "type": "UDINT"
+      },
+      "owner": {
+        "address": 99,
+        "type": "UDINT"
+      },
+      "since": {
+        "address": 103,
+        "type": "UDINT"
+      },
+      "ackTicket": {
+        "address": 107,
+        "type": "UDINT"
+      },
+      "ackToken": {
+        "address": 111,
+        "type": "UDINT"
+      },
+      "claim": {
+        "address": 115,
+        "type": "UDINT"
+      },
+      "epoch": {
+        "address": 119,
+        "type": "UDINT"
+      },
+      "grant": {
+        "address": 123,
+        "type": "UDINT"
+      },
+      "token": {
+        "address": 127,
+        "type": "UDINT"
+      },
+      "rev": {
+        "address": 131,
+        "type": "UDINT"
+      },
+      "cmd": {
+        "address": 135,
+        "type": "UINT"
+      },
+      "arg1": {
+        "address": 137,
+        "type": "LREAL"
+      },
+      "arg2": {
+        "address": 145,
+        "type": "LREAL"
+      },
+      "seq": {
+        "address": 153,
+        "type": "UINT"
+      }
+    },
+    "protocol": 2
+  },
+  "results": {
+    "none": 0,
+    "ok": 1,
+    "revision": 2,
+    "unknown": 3,
+    "argument": 4,
+    "range": 5,
+    "value": 6
+  },
+  "entities": [
+    {
+      "id": "pilot_cycles",
+      "name": "Pilot cycles",
+      "platform": "sensor",
+      "symbol": "Pilot.cycles"
+    },
+    {
+      "id": "pilot_mode",
+      "name": "Pilot mode",
+      "platform": "switch",
+      "symbol": "Pilot.mode",
+      "command_symbol": "Pilot.mode"
+    }
+  ]
+}

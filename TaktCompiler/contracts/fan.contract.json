@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.fan",
+  "attribute": "Fan",
+  "haDomain": "fan",
+  "name": "Ventilátor",
+  "properties": {
+    "IsOn": {
+      "type": "bool"
+    },
+    "Percentage": {
+      "type": "integer",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "required": false
+    },
+    "SpeedCount": {
+      "type": "integer",
+      "required": false,
+      "min": 1
+    }
+  },
+  "commands": {
+    "TurnOn": {
+      "write": {
+        "property": "IsOn",
+        "value": true
+      }
+    },
+    "TurnOff": {
+      "write": {
+        "property": "IsOn",
+        "value": false
+      }
+    },
+    "SetPercentage": {
+      "required": false,
+      "parameters": [
+        {
+          "name": "percentage",
+          "type": "integer",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "write": {
+        "property": "Percentage",
+        "parameter": "percentage"
+      }
+    }
+  },
+  "features": {
+    "percentage": {
+      "members": [
+        "Percentage",
+        "SetPercentage"
+      ]
+    }
+  }
+}

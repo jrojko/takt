@@ -1,0 +1,8 @@
+{
+  "name": "ExportCommands",
+  "target": "F2",
+  "sources": ["ExportCommands.takt"],
+  "export": {
+    "strategy": "split"
+  }
+}

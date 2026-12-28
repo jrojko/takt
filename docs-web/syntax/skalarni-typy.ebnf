@@ -1,0 +1,6 @@
+(* Reader's view of the rules Integer, Hex, Binary and Octal from Takt.ebnf. *)
+integerLiteralDoc =
+    decimalDigit, { [ "_" ], decimalDigit }
+  | ( "0x" | "0X" ), hexDigit, { [ "_" ], hexDigit }
+  | ( "0b" | "0B" ), binaryDigit, { [ "_" ], binaryDigit }
+  | ( "0o" | "0O" ), octalDigit, { [ "_" ], octalDigit } ;

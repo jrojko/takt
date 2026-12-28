@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.number",
+  "attribute": "Number",
+  "haDomain": "number",
+  "name": "Číselné nastavení",
+  "properties": {
+    "Value": {
+      "type": "number",
+      "access": "readWrite",
+      "defaultMin": 0,
+      "defaultMax": 100
+    }
+  }
+}

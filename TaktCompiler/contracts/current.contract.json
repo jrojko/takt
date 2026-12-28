@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.current",
+  "attribute": "Current",
+  "haDomain": "sensor",
+  "name": "Proud",
+  "deviceClass": "current",
+  "stateClass": "measurement",
+  "properties": {
+    "Value": {
+      "type": "number",
+      "unit": "A"
+    }
+  }
+}

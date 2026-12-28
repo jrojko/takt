@@ -1,0 +1,7 @@
+{
+  // A Takt project (JSON with comments). Format: the handbook, chapter "The .taktproj file".
+  "name": "Toggle",
+  "target": "F2",
+  "sources": ["Toggle.takt"],
+  "output": "out"
+}

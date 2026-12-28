@@ -1,0 +1,75 @@
+// date, tod and dt composed from numbers (tests/Integration/test_calendarparts.py, D-081).
+// Parts out of their range give 1970-01-01 / 00:00; constant parts are folded (an invalid constant is TK0010).
+
+global int year;                        // test inputs
+global int month;
+global int day;
+global int hour;
+global int minute;
+global int second;
+global int milli;
+global bool sweep;                      // sweep the former 32-bit range
+
+program Cp
+{
+    date dateSec;
+    int todMs;
+    int tod3Ms;
+    dt dtSec;
+    date msDate;                        // the dt with milliseconds, part by part
+    dt msStamp;
+    int msClock;
+    bool msIsLiteral;                   // equal to the literal @2024-02-29T12:34:56.789, bit by bit
+    bool stormValid;                    // (date)(...) > @1992-02-24, the threshold of the Davis driver
+    date nestedSec;                     // calls as arguments of a call
+    bool ordered;                        // two calls in one expression
+    bool constOk;
+    int sweepDay;                       // next day of the sweep, 49710 when done
+    int sweepErrors;
+    int cycles;
+
+    void Sweep()
+    {
+        for (int i = 0; i < 100 && sweepDay <= 49709; i = i + 1)
+        {
+            date at = (date)((uint)sweepDay * 86400);
+            int y = at.Year;
+            int m = at.Month;
+            int d = at.Day;
+            if (date(y, m, d) != at) sweepErrors = sweepErrors + 1;
+            // the day after the last day of a month does not exist
+            if (((date)((uint)(sweepDay + 1) * 86400)).Day == 1 && date(y, m, d + 1) != @1970-01-01) sweepErrors = sweepErrors + 1;
+            sweepDay = sweepDay + 1;
+        }
+    }
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        dateSec = date(year, month, day);
+        todMs = (int)(tod(hour, minute, second, milli));
+        tod3Ms = (int)(tod(hour, minute, second));
+        dtSec = dt(year, month, day, hour, minute, second);
+        dt precise = dt(year, month, day, hour, minute, second, milli);
+        msDate = precise.Date;
+        msStamp = precise;
+        msClock = (int)precise.TimeOfDay;
+        msIsLiteral = precise == @2024-02-29T12:34:56.789;
+        stormValid = date(year, month, day) > @1992-02-24;
+        nestedSec = date(date(year, 1, 1).Year, date(2000, month, 1).Month, date(year, month, day).Day);
+        ordered = date(year, month, day) >= date(year, month, 1);
+        constOk = date(2024, 2, 29) == @2024-02-29 && date(2106, 2, 6) == @2106-02-06 && tod(23, 59, 59, 999) == @23:59:59.999
+            && dt(2106, 2, 6, 23, 59, 59, 999) == @2106-02-06T23:59:59.999 && (date)86400 == @1970-01-02;
+        if (year == 1) constOk = constOk && dateSec == @0001-01-01 && precise == @0001-01-01T12:34:56.789;
+        if (year == 9999) constOk = constOk && dateSec == @9999-12-31 && precise == @9999-12-31T23:59:59.999;
+        if (sweep)
+        {
+            Sweep();
+        }
+        else
+        {
+            sweepDay = 0;
+            sweepErrors = 0;
+        }
+    }
+}

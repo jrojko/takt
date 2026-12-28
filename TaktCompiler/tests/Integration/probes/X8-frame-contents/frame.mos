@@ -1,0 +1,94 @@
+; X8: does LINK/ULNK clear the Y frame? Two calls of the same POU at the same depth: the first writes its frame,
+; the second reads it before writing. Also a frame with a dint array and a call of another POU in between.
+#reg dint gFirst, gSecond, gArr, gOther, gCycles, gMov
+#reg bool gB0, gB1, gB8, gB9, gAfter
+
+#defpou P_Main
+  dint dummy
+
+#pou P_Main
+#table byte T_Values =
+      1, 2, 3, 4, 5, 6, 7, 8,
+      9, 10, 11, 12, 13, 14, 15, 16
+#table byte T_Bits =
+      165, 90
+#struct P_Main__temp__
+  dint x,
+  dint[4] arr,
+  aligned bool[16] fl,
+  aligned bool after
+P 61
+P_Main_L0:
+ LINK __SizeOf(P_Main__temp__)
+ LDY  x                       ; value left by the previous call (or 0 if the frame is cleared)
+ WR   gSecond
+ LDY  arr[2]
+ WR   gArr
+ LD   dint 123
+ WRY  x
+ LD   0                       ; block move from a table into the frame (ST pattern for VAR_TEMP initial values, X0)
+ SRC  byte T_Values
+ LEAY byte arr[0]
+ LD   16
+ MOV  %X0
+ LDY  arr[1]
+ WR   gMov                    ; expected $08070605
+ LD   bool -1
+ WRY  after
+ LD   0
+ SRC  byte T_Bits
+ LEAY byte fl[0]
+ LD   2
+ MOV  %X0
+ LDY  fl[0]
+ WR   gB0
+ LDY  fl[1]
+ WR   gB1
+ LDY  fl[8]
+ WR   gB8
+ LDY  fl[9]
+ WR   gB9
+ LDY  after
+ WR   gAfter                  ; $A5 -> fl[0]=1 fl[1]=0, $5A -> fl[8]=0 fl[9]=1, after untouched
+ LD   dint 456
+ WRY  arr[2]
+ ULNK
+ RET
+E 61
+#endpou
+
+#defpou P_Other
+  dint dummy
+
+#pou P_Other
+#struct P_Other__temp__
+  dint y
+P 61
+P_Other_L0:
+ LINK __SizeOf(P_Other__temp__)
+ LDY  y
+ WR   gOther
+ LD   dint 789
+ WRY  y
+ ULNK
+ RET
+E 61
+#endpou
+
+#reg P_Main main
+#reg P_Other other
+
+P 0
+ LD   gCycles
+ LD   1
+ ADD
+ WR   gCycles
+ LEA  main
+ CAL  P_Main_L0               ; 1st call: reads, then writes 123 / 456
+ LD   gSecond
+ WR   gFirst
+ LEA  main
+ CAL  P_Main_L0               ; 2nd call at the same depth: reads what the 1st left?
+ LEA  other
+ CAL  P_Other_L0              ; same depth, other frame layout: sees 123 in y?
+E 0

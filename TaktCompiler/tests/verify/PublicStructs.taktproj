@@ -1,0 +1,6 @@
+{
+  "name": "PublicStructs",
+  "target": "F2",
+  "constantOffsets": true,
+  "sources": ["PublicStructs.takt"]
+}

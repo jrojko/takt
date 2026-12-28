@@ -1,0 +1,57 @@
+// Web view (D-041, tests/Integration/test_webview.py): the description web/WebView.webview.json packs the lights, 40
+// window contacts (two UDINT fields) and a global into bit fields, publishes a counter and a blind position, and sends
+// commands through one channel (lights on/off, blind commands into the member 'cmd').
+
+global bool alarm;            // written by the test
+
+type Light
+{
+    bool button;              // written by the test
+    bool state;               // the light (a write from the page acts like a manual switch)
+    bool previous;
+
+    void Takt()
+    {
+        if (button && !previous) state = !state;
+        previous = button;
+    }
+}
+
+type Blind
+{
+    ushort cmd;               // command from the page: 1 up, 2 down, 3 stop
+    int position;             // 0..100
+    int moving;               // -1 up, 0 stop, 1 down
+
+    void Takt()
+    {
+        if (cmd == 1) moving = -1;
+        if (cmd == 2) moving = 1;
+        if (cmd == 3) moving = 0;
+        cmd = 0;
+        position = position + moving * 10;
+        if (position <= 0) { position = 0; moving = 0; }
+        if (position >= 100) { position = 100; moving = 0; }
+    }
+}
+
+program WebView
+{
+    Light hall;
+    Light kitchen;
+    Light porch;
+    Blind z101;
+    Blind z102;
+    bool[40] windows;          // written by the test
+    int cycles;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        hall.Takt();
+        kitchen.Takt();
+        porch.Takt();
+        z101.Takt();
+        z102.Takt();
+    }
+}

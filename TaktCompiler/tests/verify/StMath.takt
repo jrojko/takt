@@ -1,0 +1,72 @@
+// D-072: math of float and double, including the shared tangent runtime; abs of an int, deg and rad.
+// The ST block MathSt (StMath_user.st) computes the same with the ST functions. Runtime test: tests/Integration/test_stmath.py
+
+global float inX;       // test inputs
+global double inD;
+global float sunVer;
+global float inY;       // exponent of pow
+global double inE;
+global int inI;
+global float tExp; global float tLn; global float tLog; global float tAbs; global float tPow;
+global double uExp; global double uLn; global double uLog; global double uAbs; global double uPow;
+global float sExp; global float sLn; global float sLog; global float sAbs; global float sPow;
+global double vExp; global double vLn; global double vLog; global double vAbs; global double vPow;
+global int tAbsI;       // abs of an int
+global int sAbsI;
+global float cPow;      // folded at compile time: pow(2.0, 10.0)
+global float cLn;       // ln(0.0): not folded
+global float tSin; global float tCos; global float tTan; global float tAsin; global float tAcos; global float tAtan; global float tSqrt;
+global float tDeg; global float tRad;
+global double uSin; global double uCos; global double uTan; global double uAsin; global double uAcos; global double uAtan; global double uSqrt;
+global double uDeg; global double uRad;
+global float sSin; global float sCos; global float sTan; global float sAsin; global float sAcos; global float sAtan; global float sSqrt;
+global double vSin; global double vCos; global double vTan; global double vAsin; global double vAcos; global double vAtan; global double vSqrt;
+global float tShade;    // the shading angle written in Takt, as in the ST source of the project
+global float sShade;    // the same by ST
+global float cFold;     // folded at compile time: atan(1.0) in degrees
+global double cFoldD;   // folded at compile time: sin(rad(30.0)) in double
+global float cOut;      // acos(2.0): not folded, the PLC decides
+global float cNeg;      // sqrt(-1.0): not folded
+
+program Main
+{
+    MathSt st;
+
+    void Takt()
+    {
+        tSin = sin(inX); tCos = cos(inX); tTan = tan(inX); tAsin = asin(inX); tAcos = acos(inX); tAtan = atan(inX); tSqrt = sqrt(inX);
+        tDeg = deg(inX); tRad = rad(inX);
+        uSin = sin(inD); uCos = cos(inD); uTan = tan(inD); uAsin = asin(inD); uAcos = acos(inD); uAtan = atan(inD); uSqrt = sqrt(inD);
+        uDeg = deg(inD); uRad = rad(inD);
+
+        float a = deg(atan(80.0 / 90.0));
+        if ((sunVer > 0.0) && (sunVer < a))
+        {
+            a = sunVer + deg(acos(cos(rad(sunVer)) * 80.0 / 90.0));
+            tShade = clamp(a / 90.0, 0.0, 1.0);
+        }
+        else
+        {
+            tShade = 1.0;
+        }
+
+        tExp = exp(inX); tLn = ln(inX); tLog = log(inX); tAbs = abs(inX); tPow = pow(inX, inY);
+        uExp = exp(inD); uLn = ln(inD); uLog = log(inD); uAbs = abs(inD); uPow = pow(inD, inE);
+        tAbsI = abs(inI);
+
+        st(x: inX, d: inD, sunVer: sunVer, y: inY, e: inE, i: inI);
+        sExp = st.rExp; sLn = st.rLn; sLog = st.rLog; sAbs = st.rAbs; sPow = st.rPow;
+        vExp = st.dExp; vLn = st.dLn; vLog = st.dLog; vAbs = st.dAbs; vPow = st.dPow;
+        sAbsI = st.absI;
+        sSin = st.rSin; sCos = st.rCos; sTan = st.rTan; sAsin = st.rAsin; sAcos = st.rAcos; sAtan = st.rAtan; sSqrt = st.rSqrt;
+        vSin = st.dSin; vCos = st.dCos; vTan = st.dTan; vAsin = st.dAsin; vAcos = st.dAcos; vAtan = st.dAtan; vSqrt = st.dSqrt;
+        sShade = st.shade;
+
+        cFold = deg(atan(1.0));
+        cFoldD = sin(rad((double)30.0));
+        cOut = acos(2.0);
+        cNeg = sqrt(-1.0);
+        cPow = pow(2.0, 10.0);
+        cLn = ln(0.0);
+    }
+}

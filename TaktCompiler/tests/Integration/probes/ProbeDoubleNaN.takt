@@ -1,0 +1,30 @@
+// Runtime probe of D-062: < and > of double with NaN in the Takt output. For K the compiler adds no NaN test to them
+// (LTDF measured by StNaNComparisons.st). Measured by probe_double_nan.py through Run-Integration.ps1 -Test.
+global double gA;                           // test input, written as a bit pattern
+global double gB;                           // test input, written as a bit pattern
+global int    gCycles;
+
+program Main
+{
+    bool less;                              // gA < gB assigned
+    bool greater;                           // gA > gB assigned
+    bool ifLess;                            // gA < gB as a condition
+    bool ifGreater;
+    bool lessOne;                           // gA < 1.0
+    bool greaterOne;                        // gA > 1.0
+    bool oneLess;                           // 1.0 < gB
+    bool oneGreater;                        // 1.0 > gB
+
+    void Takt()
+    {
+        less = gA < gB;
+        greater = gA > gB;
+        if (gA < gB) { ifLess = true; } else { ifLess = false; }
+        if (gA > gB) { ifGreater = true; } else { ifGreater = false; }
+        lessOne = gA < 1.0;
+        greaterOne = gA > 1.0;
+        oneLess = 1.0 < gB;
+        oneGreater = 1.0 > gB;
+        gCycles = gCycles + 1;
+    }
+}

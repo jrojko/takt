@@ -1,0 +1,106 @@
+CompilationUnit  @1:1-66:2
+  Using StdLib  @1:1-1:14
+  Namespace Home  @3:1-66:2
+    Interface ISwitchable  @5:5-9:6
+      Signature bool IsOn()  @7:9-7:20
+      Signature void Off()  @8:9-8:19
+    Type Light : ISwitchable  @11:5-28:6
+      Attribute IecExport  @11:6-11:15
+      Port in bool button  @14:9-14:24
+      Port out bool relay  @15:9-15:24
+      Field bool state  @16:9-16:20
+      Field bool previousButton  @17:9-17:29
+      Method  @19:9-19:38
+        Signature bool IsOn()  @19:9-19:20
+        Block  @19:21-19:38
+          Return  @19:23-19:36
+            Name state  @19:30-19:35
+      Method  @20:9-20:38
+        Signature void Off()  @20:9-20:19
+        Block  @20:20-20:38
+          ExprStmt  @20:22-20:36
+            Assign  @20:22-20:35
+              Name state  @20:22-20:27
+              Literal bool false  @20:30-20:35
+      Method  @22:9-27:10
+        Signature void Takt()  @22:9-22:20
+        Block  @23:9-27:10
+          If  @24:13-24:59
+            cond:
+              Binary LogicalAnd  @24:17-24:42
+                Name button  @24:17-24:23
+                Unary Not  @24:27-24:42
+                  Name previousButton  @24:28-24:42
+            then:
+              ExprStmt  @24:44-24:59
+                Assign  @24:44-24:58
+                  Name state  @24:44-24:49
+                  Unary Not  @24:52-24:58
+                    Name state  @24:53-24:58
+          ExprStmt  @25:13-25:37
+            Assign  @25:13-25:36
+              Name previousButton  @25:13-25:27
+              Name button  @25:30-25:36
+          ExprStmt  @26:13-26:27
+            Assign  @26:13-26:26
+              Name relay  @26:13-26:18
+              Name state  @26:21-26:26
+    Type LightGroup  @30:5-46:6
+      Port ref ISwitchable[] lights  @32:9-32:34
+      Method  @34:9-39:10
+        Signature bool AnyOn()  @34:9-34:21
+        Block  @35:9-39:10
+          Foreach ref ISwitchable light  @36:13-37:47
+            in:
+              Name lights  @36:47-36:53
+            body:
+              If  @37:17-37:47
+                cond:
+                  Call (0 args)  @37:21-37:33
+                    Member .IsOn  @37:21-37:31
+                      Name light  @37:21-37:26
+                then:
+                  Return  @37:35-37:47
+                    Literal bool true  @37:42-37:46
+          Return  @38:13-38:26
+            Literal bool false  @38:20-38:25
+      Method  @41:9-45:10
+        Signature void Off()  @41:9-41:19
+        Block  @42:9-45:10
+          Foreach ref ISwitchable light  @43:13-44:29
+            in:
+              Name lights  @43:47-43:53
+            body:
+              ExprStmt  @44:17-44:29
+                Call (0 args)  @44:17-44:28
+                  Member .Off  @44:17-44:26
+                    Name light  @44:17-44:22
+    Program House  @48:5-65:6
+      Field Light office  @50:9-54:11
+        Attribute HaLight  @50:10-50:56
+          Arg Name  @50:18-50:35
+            Literal string "Pracovna"  @50:25-50:35
+          Arg Id  @50:37-50:55
+            Literal string "office-main"  @50:42-50:55
+        ObjectInit  @51:24-54:10
+          Member button =  @52:13-52:48
+            Member .TlacitkoHlavni  @52:22-52:48
+              Member .Pracovna  @52:22-52:33
+                Name IO  @52:22-52:24
+          Member relay =  @53:13-53:43
+            Member .ReleSvetlo  @53:21-53:43
+              Member .Pracovna  @53:21-53:32
+                Name IO  @53:21-53:23
+      Field LightGroup allLights  @56:9-58:11
+        ObjectInit  @56:32-58:10
+          Member lights =  @57:13-57:31
+            ArrayInit [1]  @57:22-57:31
+              Unary AddressOf  @57:23-57:30
+                Name office  @57:24-57:30
+      Method  @60:9-64:10
+        Signature void Takt()  @60:9-60:20
+        Block  @61:9-64:10
+          ExprStmt  @62:13-62:27
+            Call (0 args)  @62:13-62:26
+              Member .Takt  @62:13-62:24
+                Name office  @62:13-62:19

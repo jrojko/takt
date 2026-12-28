@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.wind_speed",
+  "attribute": "WindSpeed",
+  "haDomain": "sensor",
+  "name": "Rychlost větru",
+  "deviceClass": "wind_speed",
+  "stateClass": "measurement",
+  "properties": {
+    "Value": {
+      "type": "number",
+      "unit": "m/s"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+module Features
+root Main entry Main.Takt init Main.<init>
+
+global int input
+global bool run
+global int answer = 42
+global uint big = 4000000000
+
+struct Calc
+  ref int source
+  ref int result
+  int calls
+
+struct Main
+  Calc calc
+  iec TON timer
+  int out1
+  int clamped
+  int x
+  int y
+  int q
+  int r
+  int neg
+  uint ubig
+  uint udiv
+  time t
+  bool timerQ
+  bool flags
+  bool prevRun
+  int cycles
+
+function Clamp(int v, int lo, int hi) : int
+  # 11: if (v < lo) return lo;
+  ifnot (lt.bool param:v param:lo) goto L0
+  return param:lo
+ L0:
+  # 12: if (v > hi) return hi;
+  ifnot (gt.bool param:v param:hi) goto L1
+  return param:hi
+ L1:
+  # 13: return v;
+  return param:v
+
+function Swap(ref int a, ref int b) : void
+  local int t
+  # 18: int t = a;
+  %t = *param:a
+  # 19: a = b;
+  *param:a = *param:b
+  # 20: b = t;
+  *param:b = %t
+
+method Calc.Square(int x) : int
+  # 29: int Square(int x) { return x * x; }
+  return (mul.int param:x param:x)
+
+method Calc.SumTo(int n) : int
+  local int sum
+  local int i
+  local int k
+  # 33: int sum = 0;
+  %sum = 0:int
+  # 34: for (int i = 1; i <= 100; i = i + 1)
+  %i = 1:int
+ L0:
+  ifnot (le.bool %i 100:int) goto L2
+  # 36: if (i > n) break;
+  ifnot (gt.bool %i param:n) goto L3
+  goto L2
+ L3:
+  # 37: if (i % 2 == 0) continue;
+  ifnot (eq.bool (rem.int %i 2:int) 0:int) goto L4
+  goto L1
+ L4:
+  # 38: sum = sum + i;                 // sum of odd numbers 1..n
+  %sum = (add.int %sum %i)
+ L1:
+  # 34: for (int i = 1; i <= 100; i = i + 1)
+  %i = (add.int %i 1:int)
+  goto L0
+ L2:
+  # 40: int k = 0;
+  %k = 0:int
+  # 41: while (k < 3) { k = k + 1; }
+ L5:
+  ifnot (lt.bool %k 3:int) goto L6
+  %k = (add.int %k 1:int)
+  goto L5
+ L6:
+  # 42: return sum + k;                    // + 3
+  return (add.int %sum %k)
+
+method Calc.Takt() : void
+  local int __t0
+  local int __t1
+  # 47: calls = calls + 1;
+  this.calls = (add.int this.calls 1:int)
+  # 48: result = Square(source) + SumTo(source);   // own methods: this kept in the frame
+  %__t0 = call Calc.Square(this; *this.source)
+  %__t1 = call Calc.SumTo(this; *this.source)
+  *this.result = (add.int %__t0 %__t1)
+
+init Main.<init>() : void
+  this.calc.source = &input
+  this.calc.result = &this.out1
+  this.x = 5:int
+  this.y = 7:int
+
+method Main.Takt() : void
+  # 73: cycles = cycles + 1;
+  this.cycles = (add.int this.cycles 1:int)
+  # 74: calc.Takt();
+  call Calc.Takt(this.calc)
+  # 75: clamped = Clamp(input, -10, 10);
+  this.clamped = call Clamp(input, -10:int, 10:int)
+  # 76: if (run && !prevRun) { Swap(ref x, ref y); }   // once per rising edge of run
+  ifnot (and.bool run (not this.prevRun)) goto L0
+  call Swap(&this.x, &this.y)
+ L0:
+  # 77: prevRun = run;
+  this.prevRun = run
+  # 78: q = -17 / 5;                       // signed division: -3
+  this.q = -3:int
+  # 79: r = -17 % 5;                       // signed remainder: -2
+  this.r = -2:int
+  # 80: neg = -input;
+  this.neg = (negate input)
+  # 81: ubig = big + 1;
+  this.ubig = (add.uint big 1:uint)
+  # 82: udiv = big / 3;                    // unsigned division
+  this.udiv = (div.uint big 3:uint)
+  # 83: t = 2 * 750ms + 1s;                // 2500 ms
+  this.t = 2500:time
+  # 84: timer(IN: run, PT: 300ms);
+  iec TON this.timer(IN: run, PT: 300:time)
+  # 85: timerQ = timer.Q;
+  this.timerQ = this.timer.Q
+  # 86: flags = (input >= 3 && input != 4) || !run;
+  this.flags = (or.bool (and.bool (ge.bool input 3:int) (ne.bool input 4:int)) (not run))

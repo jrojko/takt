@@ -1,0 +1,4 @@
+program House
+{
+    int Takt() { return 0; }  // entry point must return void
+}

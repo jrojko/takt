@@ -1,0 +1,8 @@
+(* Syntax of the mathematical calls and queries in this chapter. *)
+numericIntrinsics = ( "sin" | "cos" | "tan" | "asin" | "acos" | "atan" | "sqrt" | "exp" | "ln" | "log" | "deg" | "rad" | "abs" ), "(", x, [ "," ], ")"
+                  | ( "pow" | "saturatingAdd" | "saturatingSub" ), "(", x, ",", y, [ "," ], ")"
+                  | "clamp", "(", x, ",", lo, ",", hi, [ "," ], ")" ;
+compileTimeQueries = "nameof", "(", name, [ "," ], ")" | "countof", "(", array, [ "," ], ")"
+                   | "sizeof", "(", typeOrValue, [ "," ], ")"
+                   | "implements", "(", value, ",", interfaceType, [ "," ], ")"
+                   | value, "implements", interfaceType ;

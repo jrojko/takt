@@ -1,0 +1,80 @@
+interface ICounter { void Set(int input); }
+
+type Counter : ICounter
+{
+    int value;
+    void Set(int input) { value = input; }
+}
+
+type Samples { int[2] values; }
+
+type Team
+{
+    ref ICounter[] members;
+    int index;
+    int trace;
+
+    int Pick() { trace = trace * 10 + 1; return index; }
+    int Argument() { trace = trace * 10 + 2; index = 1; return 42; }
+    void Apply() { members[Pick()].Set(Argument()); }
+}
+
+int Combine(int first, int second) { return first * 10 + second; }
+void Store(ref int target, int value) { target = value; }
+
+program Audit
+{
+    Counter[2] direct;
+    Counter[2] indirect;
+    Team team = { members = [&indirect[0], &indirect[1]] };
+    Samples[2] series = [{ values = [3, 9] }, { values = [30, 45] }];
+    int[2] slots;
+    bool[2] flags;
+    int index;
+    int state = 3;
+    int trace;
+    byte a = 255;
+    byte b = 1;
+    bool done;
+    [Public] int positional;
+    [Public] int directResult;
+    [Public] int interfaceResult;
+    [Public] int addressResult;
+    [Public] int traceResult;
+    [Public] bool bitTarget;
+    [Public] bool narrowCompare;
+    [Public] bool divisionGuard;
+    [Public] int foreachTotal;
+
+    int Change() { state = 7; return 1; }
+    int Pick() { trace = trace * 10 + 1; return index; }
+    int Argument() { trace = trace * 10 + 2; index = 1; return 73; }
+    bool FlipIndex() { index = 1; return true; }
+    byte Zero() { return 0; }
+
+    void Takt()
+    {
+        if (done) return;
+        positional = Combine(state, Change());
+        direct[Pick()].Set(Argument());
+        directResult = direct[0].value * 100 + direct[1].value;
+        team.Apply();
+        interfaceResult = indirect[0].value * 100 + indirect[1].value;
+        traceResult = trace * 100 + team.trace;
+        index = 0;
+        Store(ref slots[index], Argument());
+        addressResult = slots[0] * 100 + slots[1];
+        index = 0;
+        flags[index] = FlipIndex();
+        bitTarget = flags[0] && !flags[1];
+        narrowCompare = (a + b) == Zero();
+        divisionGuard = index < 0 && trace / (int)Zero() > 0;
+        index = 0;
+        foreach (int sample in series[index].values)
+        {
+            index = 1;
+            foreachTotal = foreachTotal + sample;
+        }
+        done = true;
+    }
+}

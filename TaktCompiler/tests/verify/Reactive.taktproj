@@ -1,0 +1,6 @@
+{
+  "name": "Reactive",
+  "target": "F2",
+  "sources": ["Reactive.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

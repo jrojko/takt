@@ -1,0 +1,822 @@
+﻿type Case0
+{
+    int v0 = 1073741823;
+    uint v1 = 2469284785;
+    sbyte v2 = 32;
+    byte v3 = 7;
+    ushort v4 = 57213;
+    int v5 = -663132485;
+    bool v6 = false;
+    bool v7 = true;
+    void S0()
+    {
+        v6 = v6;
+        v6 = v6;
+        v7 = v6;
+        v4 = ((byte)((((int)(v2)) ^ (v5 + v3))));
+        v6 = (((~v0) / 5) < v5);
+    }
+    void S1()
+    {
+        v7 = (!(((int)(v3)) < (v0 + v2)));
+        v2 = 10;
+        v4 = ((ushort)(((~v3) | ((v3 & v1) % (~v1)))));
+        v5 = ((int)(((v3 - 1) + (~v1))));
+    }
+    void S2()
+    {
+        v3 = ((byte)(((int)((~v5)))));
+        v0 %= ((sbyte)(v2));
+        v2 = ((~v2) % (~v2));
+    }
+}
+
+type Case1
+{
+    byte v0 = 7;
+    byte v1 = 7;
+    ushort v2 = 18391;
+    ushort v3 = 65535;
+    int v4 = -2;
+    bool v5 = false;
+    uint v6 = 3848856296;
+    short v7 = 22369;
+    void S0()
+    {
+        v4 = ((short)(((uint)((v6 * 1000)))));
+        v4 = ((int)(v6));
+        v5 = (!v5);
+        v0 = ((byte)((((v1 - v6) & (v6 * 10)) | (~v2))));
+    }
+    void S1()
+    {
+        v0 = (~v1);
+        v3 = ((ushort)((~v4)));
+        if (v5)
+        {
+            v4 = ((byte)(((ushort)((v0 + v0)))));
+            v4 = ((int)((~v6)));
+        }
+        v6 += v6;
+        v6 = (~v3);
+        if (v5)
+        {
+            if (((v2 * v2) > v4))
+            {
+                v5 = v5;
+            }
+        }
+    }
+    void S2()
+    {
+        v5 = (!((v4 >= 0) && (v7 == v7)));
+        v3 = ((ushort)((v7 ^ ((short)((4294967295 * v0))))));
+        v2 = v0;
+        v6 = ((uint)((~v7)));
+        v6 = v3;
+    }
+}
+
+type Case2
+{
+    short v0 = -24489;
+    sbyte v1 = 63;
+    ushort v2 = 0;
+    byte v3 = 44;
+    short v4 = 32767;
+    sbyte v5 = -23;
+    byte v6 = 127;
+    bool v7 = true;
+    void S0()
+    {
+        if (((100 % v4) >= (32768 - v0)))
+        {
+            if ((!v7))
+            {
+                v7 = (((sbyte)(v4)) != ((~v0) * (v5 - v1)));
+            }
+            else
+            {
+                v2 = (~v6);
+            }
+            v0 = ((short)((((sbyte)((~v6))) + 32768)));
+        }
+        else
+        {
+            v7 = (v4 == (~v4));
+            v0 += (((short)(v2)) % ((byte)(v1)));
+        }
+        v7 = (((sbyte)((v0 / 65536))) > 128);
+        if (((!v7) && (v7 && v7)))
+        {
+            v5 = ((sbyte)(v4));
+            v1 = (~v5);
+        }
+        else
+        {
+            v3 = ((byte)(((short)((~v5)))));
+            v4 = ((short)(((~v1) + 32768)));
+        }
+        v2 *= v2;
+        v7 = v7;
+        if (v7)
+        {
+            v4 = 0;
+            v7 = (((1 >= 3) || (false && v7)) || ((true || v7) && (127 > v6)));
+        }
+    }
+    void S1()
+    {
+        if (true)
+        {
+            if (((v7 && v7) && v7))
+            {
+                v0 = ((short)(((~v2) - ((uint)(v5)))));
+                v7 = (!(v2 <= (v3 * 2147483647)));
+            }
+            else
+            {
+                v3 = v3;
+                v6 = ((byte)(((uint)((256 + (v5 + 65535))))));
+            }
+        }
+        else
+        {
+            v6 = ((byte)(v2));
+        }
+        v2 = ((ushort)(((~v3) + 65536)));
+        if (((v2 == v2) || (256 > 255)))
+        {
+            if (((v0 - 100) == (v1 % v4)))
+            {
+                v1 = ((sbyte)((((sbyte)(v3)) % (32768 / (1000 + v4)))));
+                v2 = ((ushort)((((v4 % 2147483647) / ((short)(v3))) - ((short)((~v1))))));
+            }
+            else
+            {
+                v1 = ((sbyte)(v3));
+                v5 = ((sbyte)((2 - (~v2))));
+            }
+        }
+        v3 = ((byte)((v5 % ((127 + v4) + (v1 + v5)))));
+        v6 = ((byte)((((int)(v3)) - ((short)((v2 - 2147483647))))));
+    }
+    void S2()
+    {
+        v4 ^= ((v3 / v3) + (2147483647 * v6));
+        v4 = ((short)(((ushort)(((v2 + 4294967295) / 32767)))));
+        v5 += 255;
+        v4 = ((((short)(v5)) - 1) / (~v1));
+        v3 = ((byte)(v2));
+        if ((!(v7 && v7)))
+        {
+            v0 -= (~v3);
+        }
+    }
+}
+
+type Case3
+{
+    sbyte v0 = -57;
+    int v1 = 0;
+    uint v2 = 2512757633;
+    bool v3 = false;
+    int v4 = 1073741823;
+    int v5 = -1073741824;
+    uint v6 = 7;
+    ushort v7 = 1;
+    void S0()
+    {
+        if (v3)
+        {
+            v2 = ((uint)(((int)((((sbyte)(v6)) * (1000 % v4))))));
+        }
+        else
+        {
+            if (((v5 > v5) && (32768 <= v1)))
+            {
+                v3 = (!(!(7 < v1)));
+            }
+            else
+            {
+                v1 = (~v7);
+                v7 = ((ushort)((((256 << v2) >> (v2 << v4)) / ((v6 - 10) / v6))));
+            }
+            v3 = ((-(200 / v1)) < (~v4));
+        }
+        v7 |= (2 - (v2 % 2147483648));
+    }
+    void S1()
+    {
+        v5 = ((ushort)((((sbyte)(v1)) - 7)));
+        v1 = (((v0 + v5) - (~v4)) | 7);
+        v7 = ((ushort)(v1));
+    }
+    void S2()
+    {
+        v6 = ((uint)(v0));
+        v1 = (~v7);
+        v2 = ((uint)((v5 % ((sbyte)(v1)))));
+    }
+}
+
+type Case4
+{
+    sbyte v0 = -5;
+    int v1 = 2147483647;
+    short v2 = -16384;
+    byte v3 = 124;
+    bool v4 = true;
+    int v5 = 1073741823;
+    byte v6 = 86;
+    sbyte v7 = -103;
+    void S0()
+    {
+        v1 = (v0 % ((short)(v2)));
+        v5 = ((v2 * (~v2)) + (v0 - (v5 * v1)));
+    }
+    void S1()
+    {
+        v4 = (((byte)((v2 * 2))) != v6);
+        v1 &= (-(v6 - v1));
+    }
+    void S2()
+    {
+        if ((v5 == (5 % v2)))
+        {
+            v4 = (((short)((v1 - 127))) < ((int)((v3 * v2))));
+        }
+        else
+        {
+            v2 = ((short)((((uint)((~v7))) % 100)));
+            v3 *= (-(v1 & v5));
+        }
+        if ((((byte)(v1)) > 200))
+        {
+            v1 -= (-(v3 + 256));
+        }
+        else
+        {
+            v5 -= ((ushort)(v0));
+        }
+        v7 = ((sbyte)(((~v1) - ((2 - v1) % ((short)(v5))))));
+        v7 -= ((v1 - 1000) - (v6 | v6));
+        v0 = ((sbyte)(v2));
+    }
+}
+
+type Case5
+{
+    short v0 = -5030;
+    byte v1 = 0;
+    uint v2 = 0;
+    bool v3 = true;
+    short v4 = 1;
+    ushort v5 = 1;
+    ushort v6 = 1;
+    int v7 = 1924122223;
+    void S0()
+    {
+        v5 = v5;
+        v2 -= 200;
+        v1 = (((byte)((100000 * v0))) / ((byte)((v2 >> v7))));
+        v7 = (~v0);
+        v2 = 0;
+    }
+    void S1()
+    {
+        v6 += v1;
+        v5 = ((ushort)((~v4)));
+        if (((false && v3) && (!v3)))
+        {
+            v6 += (~v6);
+            if (((v4 / v1) <= (v0 % 32768)))
+            {
+                v5 *= ((byte)((v5 - 65536)));
+            }
+            else
+            {
+                v5 += (~v2);
+            }
+        }
+        if (((v0 / v7) < (-7)))
+        {
+            v2 = ((uint)(((int)(v2))));
+            v5 = ((ushort)((v2 / v1)));
+        }
+        else
+        {
+            v5 = ((ushort)(v4));
+        }
+        v2 &= ((uint)((v7 * v7)));
+    }
+    void S2()
+    {
+        v3 = (!(2147483647 <= (~v5)));
+        v5 *= v6;
+        if ((((uint)(v0)) != (~v6)))
+        {
+            v5 /= (~v2);
+        }
+        else
+        {
+            if (((v7 >= v4) && v3))
+            {
+                v1 /= (~v4);
+                v1 *= ((byte)((4294967295 % v1)));
+            }
+            if (((~v0) != (~v4)))
+            {
+                v5 = v1;
+                v7 = ((short)((~v4)));
+            }
+            else
+            {
+                v3 = (!(!(5 <= v5)));
+            }
+        }
+        v0 = ((short)((v2 & 5)));
+    }
+}
+
+type Case6
+{
+    uint v0 = 2147483647;
+    short v1 = -25859;
+    uint v2 = 1043447877;
+    ushort v3 = 65535;
+    uint v4 = 0;
+    ushort v5 = 7;
+    int v6 = -765412040;
+    bool v7 = false;
+    void S0()
+    {
+        v1 = ((short)(((((ushort)(v5)) * v0) - (((uint)(v4)) ^ (v0 & 7)))));
+        v5 = ((ushort)((((sbyte)(v4)) + (v6 - ((ushort)(v5))))));
+        v1 = ((short)(((((uint)(v1)) & v5) + ((200 ^ v5) * v4))));
+        if ((!(1 != v1)))
+        {
+            v7 = (((2 | v0) > (~v4)) && (!(v2 >= 3)));
+        }
+        else
+        {
+            v3 = ((ushort)((((v3 - 2147483648) + (v3 % v0)) / v2)));
+            v2 = ((uint)((~v1)));
+        }
+    }
+    void S1()
+    {
+        v7 = (false && v7);
+        if ((0 > (v0 * v0)))
+        {
+            v1 = ((short)(v0));
+        }
+        else
+        {
+            v0 = ((uint)(((short)(((v0 / 127) + (127 + v0))))));
+        }
+    }
+    void S2()
+    {
+        if ((v5 <= (v6 % v3)))
+        {
+            v7 = (!(200 == (255 % v4)));
+        }
+        v0 >>= ((v5 - v0) / (v2 * v3));
+        v0 = ((uint)((((200 | v1) - (v1 - 0)) - ((~v3) * (65535 | v1)))));
+        v4 = (~v2);
+        v0 = (127 >> ((byte)(v5)));
+    }
+}
+
+type Case7
+{
+    ushort v0 = 0;
+    bool v1 = true;
+    int v2 = -2141971851;
+    short v3 = 16383;
+    uint v4 = 1;
+    short v5 = 32767;
+    ushort v6 = 65535;
+    ushort v7 = 34451;
+    void S0()
+    {
+        v3 = ((short)((((~v0) - (v3 ^ v2)) / 2)));
+        v0 = ((ushort)((((v0 / 100) * (~v4)) % ((~v4) | ((byte)(v4))))));
+        v6 %= ((~v7) * (4294967295 - v6));
+        v0 = ((ushort)(v4));
+        if ((v4 <= v7))
+        {
+            v6 /= ((~v3) - (v2 + v2));
+        }
+        else
+        {
+            v2 -= 65536;
+        }
+    }
+    void S1()
+    {
+        v2 += ((sbyte)((~v4)));
+        v2 = ((int)(((uint)((~v7)))));
+        v5 = ((short)(((uint)((((int)(v6)) + (v2 - v2))))));
+        v2 = v5;
+        v1 = (((int)((-2147483647))) <= ((-2) * v0));
+    }
+    void S2()
+    {
+        v2 = v6;
+        v0 = ((ushort)(v4));
+        v1 = (!((v4 * 0) >= (~v0)));
+        if (((3 <= 10) || (v0 > 3)))
+        {
+            v6 = ((ushort)((((ushort)(v0)) | (v4 % 65536))));
+        }
+        v2 %= ((byte)(((sbyte)(v3))));
+        v1 = (2 <= ((ushort)((~v6))));
+    }
+}
+
+type Case8
+{
+    uint v0 = 167687678;
+    byte v1 = 0;
+    int v2 = 1;
+    byte v3 = 127;
+    short v4 = -439;
+    ushort v5 = 41344;
+    int v6 = -1483709562;
+    bool v7 = false;
+    void S0()
+    {
+        v4 = ((short)(((int)(v3))));
+        v6 = ((int)((65536 >> (v1 * (1 + v5)))));
+        if ((!(!v7)))
+        {
+            v6 = ((int)(((v0 / 1000) / (~v1))));
+        }
+    }
+    void S1()
+    {
+        v6 += (v1 / ((byte)(v4)));
+        v7 = v7;
+    }
+    void S2()
+    {
+        v6 *= ((ushort)(((sbyte)(v0))));
+        if ((!v7))
+        {
+            v0 = (~v5);
+            v4 = ((short)((((ushort)(((byte)(v1)))) * ((v5 - 100) / (v6 * v2)))));
+        }
+        v5 = ((ushort)((((~v3) + (~v2)) * (v5 / (v2 + v4)))));
+        v4 = ((short)((256 * ((-v6) * (v6 | v2)))));
+    }
+}
+
+type Case9
+{
+    int v0 = -2;
+    short v1 = 0;
+    bool v2 = true;
+    sbyte v3 = 38;
+    sbyte v4 = -128;
+    uint v5 = 0;
+    int v6 = 1217706613;
+    int v7 = -919672035;
+    void S0()
+    {
+        v0 -= v6;
+        v2 = (((v0 * v4) != ((byte)(v6))) || v2);
+        v7 = (v3 & ((-7) / ((ushort)(v6))));
+        v0 = (-((v0 - v6) & (v3 + v6)));
+        v7 = ((int)(((~v5) % 100)));
+    }
+    void S1()
+    {
+        v5 = ((uint)(((~v4) + v7)));
+        v3 = ((sbyte)((((short)((1000 / v3))) - (v1 * (-v6)))));
+        if (((~v1) < v6))
+        {
+            if (((100000 % v4) < (v1 * 200)))
+            {
+                v2 = (((v0 * v7) & ((sbyte)(v6))) <= (~v7));
+            }
+            else
+            {
+                v2 = (!((5 * v7) != 200));
+            }
+        }
+        else
+        {
+            v7 -= v3;
+        }
+    }
+    void S2()
+    {
+        v6 /= ((~v7) + (~v3));
+        v4 = v3;
+    }
+}
+
+program Batch
+{
+    Case0 c0;
+    Case1 c1;
+    Case2 c2;
+    Case3 c3;
+    Case4 c4;
+    Case5 c5;
+    Case6 c6;
+    Case7 c7;
+    Case8 c8;
+    Case9 c9;
+    int[240] obs;
+    int step;
+
+    void Takt()
+    {
+        if (step == 0)
+        {
+            c0.S0();
+            obs[0] = c0.v0;
+            obs[1] = (int)c0.v1;
+            obs[2] = c0.v2;
+            obs[3] = c0.v3;
+            obs[4] = c0.v4;
+            obs[5] = c0.v5;
+            obs[6] = (c0.v6 ? 1 : 0);
+            obs[7] = (c0.v7 ? 1 : 0);
+            c1.S0();
+            obs[24] = c1.v0;
+            obs[25] = c1.v1;
+            obs[26] = c1.v2;
+            obs[27] = c1.v3;
+            obs[28] = c1.v4;
+            obs[29] = (c1.v5 ? 1 : 0);
+            obs[30] = (int)c1.v6;
+            obs[31] = c1.v7;
+            c2.S0();
+            obs[48] = c2.v0;
+            obs[49] = c2.v1;
+            obs[50] = c2.v2;
+            obs[51] = c2.v3;
+            obs[52] = c2.v4;
+            obs[53] = c2.v5;
+            obs[54] = c2.v6;
+            obs[55] = (c2.v7 ? 1 : 0);
+            c3.S0();
+            obs[72] = c3.v0;
+            obs[73] = c3.v1;
+            obs[74] = (int)c3.v2;
+            obs[75] = (c3.v3 ? 1 : 0);
+            obs[76] = c3.v4;
+            obs[77] = c3.v5;
+            obs[78] = (int)c3.v6;
+            obs[79] = c3.v7;
+            c4.S0();
+            obs[96] = c4.v0;
+            obs[97] = c4.v1;
+            obs[98] = c4.v2;
+            obs[99] = c4.v3;
+            obs[100] = (c4.v4 ? 1 : 0);
+            obs[101] = c4.v5;
+            obs[102] = c4.v6;
+            obs[103] = c4.v7;
+            c5.S0();
+            obs[120] = c5.v0;
+            obs[121] = c5.v1;
+            obs[122] = (int)c5.v2;
+            obs[123] = (c5.v3 ? 1 : 0);
+            obs[124] = c5.v4;
+            obs[125] = c5.v5;
+            obs[126] = c5.v6;
+            obs[127] = c5.v7;
+            c6.S0();
+            obs[144] = (int)c6.v0;
+            obs[145] = c6.v1;
+            obs[146] = (int)c6.v2;
+            obs[147] = c6.v3;
+            obs[148] = (int)c6.v4;
+            obs[149] = c6.v5;
+            obs[150] = c6.v6;
+            obs[151] = (c6.v7 ? 1 : 0);
+            c7.S0();
+            obs[168] = c7.v0;
+            obs[169] = (c7.v1 ? 1 : 0);
+            obs[170] = c7.v2;
+            obs[171] = c7.v3;
+            obs[172] = (int)c7.v4;
+            obs[173] = c7.v5;
+            obs[174] = c7.v6;
+            obs[175] = c7.v7;
+            c8.S0();
+            obs[192] = (int)c8.v0;
+            obs[193] = c8.v1;
+            obs[194] = c8.v2;
+            obs[195] = c8.v3;
+            obs[196] = c8.v4;
+            obs[197] = c8.v5;
+            obs[198] = c8.v6;
+            obs[199] = (c8.v7 ? 1 : 0);
+            c9.S0();
+            obs[216] = c9.v0;
+            obs[217] = c9.v1;
+            obs[218] = (c9.v2 ? 1 : 0);
+            obs[219] = c9.v3;
+            obs[220] = c9.v4;
+            obs[221] = (int)c9.v5;
+            obs[222] = c9.v6;
+            obs[223] = c9.v7;
+        }
+        else if (step == 1)
+        {
+            c0.S1();
+            obs[8] = c0.v0;
+            obs[9] = (int)c0.v1;
+            obs[10] = c0.v2;
+            obs[11] = c0.v3;
+            obs[12] = c0.v4;
+            obs[13] = c0.v5;
+            obs[14] = (c0.v6 ? 1 : 0);
+            obs[15] = (c0.v7 ? 1 : 0);
+            c1.S1();
+            obs[32] = c1.v0;
+            obs[33] = c1.v1;
+            obs[34] = c1.v2;
+            obs[35] = c1.v3;
+            obs[36] = c1.v4;
+            obs[37] = (c1.v5 ? 1 : 0);
+            obs[38] = (int)c1.v6;
+            obs[39] = c1.v7;
+            c2.S1();
+            obs[56] = c2.v0;
+            obs[57] = c2.v1;
+            obs[58] = c2.v2;
+            obs[59] = c2.v3;
+            obs[60] = c2.v4;
+            obs[61] = c2.v5;
+            obs[62] = c2.v6;
+            obs[63] = (c2.v7 ? 1 : 0);
+            c3.S1();
+            obs[80] = c3.v0;
+            obs[81] = c3.v1;
+            obs[82] = (int)c3.v2;
+            obs[83] = (c3.v3 ? 1 : 0);
+            obs[84] = c3.v4;
+            obs[85] = c3.v5;
+            obs[86] = (int)c3.v6;
+            obs[87] = c3.v7;
+            c4.S1();
+            obs[104] = c4.v0;
+            obs[105] = c4.v1;
+            obs[106] = c4.v2;
+            obs[107] = c4.v3;
+            obs[108] = (c4.v4 ? 1 : 0);
+            obs[109] = c4.v5;
+            obs[110] = c4.v6;
+            obs[111] = c4.v7;
+            c5.S1();
+            obs[128] = c5.v0;
+            obs[129] = c5.v1;
+            obs[130] = (int)c5.v2;
+            obs[131] = (c5.v3 ? 1 : 0);
+            obs[132] = c5.v4;
+            obs[133] = c5.v5;
+            obs[134] = c5.v6;
+            obs[135] = c5.v7;
+            c6.S1();
+            obs[152] = (int)c6.v0;
+            obs[153] = c6.v1;
+            obs[154] = (int)c6.v2;
+            obs[155] = c6.v3;
+            obs[156] = (int)c6.v4;
+            obs[157] = c6.v5;
+            obs[158] = c6.v6;
+            obs[159] = (c6.v7 ? 1 : 0);
+            c7.S1();
+            obs[176] = c7.v0;
+            obs[177] = (c7.v1 ? 1 : 0);
+            obs[178] = c7.v2;
+            obs[179] = c7.v3;
+            obs[180] = (int)c7.v4;
+            obs[181] = c7.v5;
+            obs[182] = c7.v6;
+            obs[183] = c7.v7;
+            c8.S1();
+            obs[200] = (int)c8.v0;
+            obs[201] = c8.v1;
+            obs[202] = c8.v2;
+            obs[203] = c8.v3;
+            obs[204] = c8.v4;
+            obs[205] = c8.v5;
+            obs[206] = c8.v6;
+            obs[207] = (c8.v7 ? 1 : 0);
+            c9.S1();
+            obs[224] = c9.v0;
+            obs[225] = c9.v1;
+            obs[226] = (c9.v2 ? 1 : 0);
+            obs[227] = c9.v3;
+            obs[228] = c9.v4;
+            obs[229] = (int)c9.v5;
+            obs[230] = c9.v6;
+            obs[231] = c9.v7;
+        }
+        else if (step == 2)
+        {
+            c0.S2();
+            obs[16] = c0.v0;
+            obs[17] = (int)c0.v1;
+            obs[18] = c0.v2;
+            obs[19] = c0.v3;
+            obs[20] = c0.v4;
+            obs[21] = c0.v5;
+            obs[22] = (c0.v6 ? 1 : 0);
+            obs[23] = (c0.v7 ? 1 : 0);
+            c1.S2();
+            obs[40] = c1.v0;
+            obs[41] = c1.v1;
+            obs[42] = c1.v2;
+            obs[43] = c1.v3;
+            obs[44] = c1.v4;
+            obs[45] = (c1.v5 ? 1 : 0);
+            obs[46] = (int)c1.v6;
+            obs[47] = c1.v7;
+            c2.S2();
+            obs[64] = c2.v0;
+            obs[65] = c2.v1;
+            obs[66] = c2.v2;
+            obs[67] = c2.v3;
+            obs[68] = c2.v4;
+            obs[69] = c2.v5;
+            obs[70] = c2.v6;
+            obs[71] = (c2.v7 ? 1 : 0);
+            c3.S2();
+            obs[88] = c3.v0;
+            obs[89] = c3.v1;
+            obs[90] = (int)c3.v2;
+            obs[91] = (c3.v3 ? 1 : 0);
+            obs[92] = c3.v4;
+            obs[93] = c3.v5;
+            obs[94] = (int)c3.v6;
+            obs[95] = c3.v7;
+            c4.S2();
+            obs[112] = c4.v0;
+            obs[113] = c4.v1;
+            obs[114] = c4.v2;
+            obs[115] = c4.v3;
+            obs[116] = (c4.v4 ? 1 : 0);
+            obs[117] = c4.v5;
+            obs[118] = c4.v6;
+            obs[119] = c4.v7;
+            c5.S2();
+            obs[136] = c5.v0;
+            obs[137] = c5.v1;
+            obs[138] = (int)c5.v2;
+            obs[139] = (c5.v3 ? 1 : 0);
+            obs[140] = c5.v4;
+            obs[141] = c5.v5;
+            obs[142] = c5.v6;
+            obs[143] = c5.v7;
+            c6.S2();
+            obs[160] = (int)c6.v0;
+            obs[161] = c6.v1;
+            obs[162] = (int)c6.v2;
+            obs[163] = c6.v3;
+            obs[164] = (int)c6.v4;
+            obs[165] = c6.v5;
+            obs[166] = c6.v6;
+            obs[167] = (c6.v7 ? 1 : 0);
+            c7.S2();
+            obs[184] = c7.v0;
+            obs[185] = (c7.v1 ? 1 : 0);
+            obs[186] = c7.v2;
+            obs[187] = c7.v3;
+            obs[188] = (int)c7.v4;
+            obs[189] = c7.v5;
+            obs[190] = c7.v6;
+            obs[191] = c7.v7;
+            c8.S2();
+            obs[208] = (int)c8.v0;
+            obs[209] = c8.v1;
+            obs[210] = c8.v2;
+            obs[211] = c8.v3;
+            obs[212] = c8.v4;
+            obs[213] = c8.v5;
+            obs[214] = c8.v6;
+            obs[215] = (c8.v7 ? 1 : 0);
+            c9.S2();
+            obs[232] = c9.v0;
+            obs[233] = c9.v1;
+            obs[234] = (c9.v2 ? 1 : 0);
+            obs[235] = c9.v3;
+            obs[236] = c9.v4;
+            obs[237] = (int)c9.v5;
+            obs[238] = c9.v6;
+            obs[239] = c9.v7;
+        }
+        if (step < 3)
+        {
+            step = step + 1;
+        }
+    }
+}

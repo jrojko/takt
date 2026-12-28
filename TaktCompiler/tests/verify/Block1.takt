@@ -1,0 +1,127 @@
+// Runtime test (tests/Integration/test_block1.py): constant array bounds (L37), sizeof of structures (L40, B02),
+// clamp with dynamic bounds (L55), time arithmetic and its saturating functions (T04), calendar parts (T05), multiple assignment (L53),
+// aliases (L38), out declarations in conditions (L20) and omitted component calls (P05). The test writes the inputs
+// and compares the results with a reference model. Runs on the Foxtrot 2 and Foxtrot 1 simulators and on a PLC.
+
+global int    gValue;  global int    gLow;  global int    gHigh;
+global float  gReal;   global float  gRealLow;  global float  gRealHigh;
+global double gWide;   global double gWideLow;  global double gWideHigh;
+global time   gT1;     global time   gT2;   global int    gFactor;
+global tod    gTod;
+global date   gDate;   global dt     gStamp;
+global int    gIndex;
+
+const int Base = 3;
+
+struct Item
+{
+    bool[Base * 3] flags; bool a; bool b; short code; string[Base] name;
+}
+
+global int[Base * 2] gCells;
+global Item[2] gItems;
+alias SecondCell = gCells[Base - 2];
+alias SecondItem = gItems[1];
+alias SecondCode = SecondItem.code;
+
+type Meter
+{
+    int count;
+    int traced;
+    [Conditional(NEVER_DEFINED)] void Trace(int value) { traced = value; }
+    int Next() { count = count + 1; return count; }
+    void Takt() { Trace(Next()); }
+}
+
+program Main
+{
+    int clamped; float clampedReal; double clampedWide;
+    time sum; time difference; time product; time quotient; time negated; time constantSum;
+    time limitedSum; time limitedDifference;
+    tod laterTod; tod earlierTod;
+    int year; int month; int day; int stampYear; int stampMonth; int stampDay;
+    int left; int right; int[4] cells; int cursor; int[Base..Base + 2] shifted;
+    string[8] first; string[8] second;
+    Item one; Item two;
+    int aliased; int aliasedCode;
+    int outValue; int outTwice; bool outTaken;
+    Meter meter;
+    int itemSize; int cellsSize;
+
+    bool Half(int value, out int half)
+    {
+        half = value / 2;
+        return value >= 0;
+    }
+
+    void Takt()
+    {
+        clamped = clamp(gValue, gLow, gHigh);
+        clampedReal = clamp(gReal, gRealLow, gRealHigh);
+        clampedWide = clamp(gWide, gWideLow, gWideHigh);
+
+        sum = gT1 + gT2;
+        difference = gT1 - gT2;
+        product = gT1 * gFactor;
+        if (gFactor != 0) quotient = gT1 / gFactor;
+        negated = -gT1;
+        constantSum = saturatingAdd(2000000000ms, 2000000000ms);
+        limitedSum = saturatingAdd(gT1, gT2);
+        limitedDifference = saturatingSub(gT1, gT2);
+        laterTod = gTod + gT1;
+        earlierTod = gTod - gT1;
+
+        year = gDate.Year;
+        month = gDate.Month;
+        day = gDate.Day;
+        stampYear = gStamp.Year;
+        stampMonth = gStamp.Month;
+        stampDay = gStamp.Day;
+
+        left = gValue;
+        right = gLow;
+        (left, right) = (right, left);
+        cells[0] = 10; cells[1] = 11; cells[2] = 12; cells[3] = 13;
+        cursor = gIndex;
+        // the address of cells[cursor] is taken before cursor changes
+        (cursor, cells[cursor]) = (cursor + 1, cursor * 100);
+        shifted[Base] = gValue;
+        first = "first";
+        second = "second";
+        (first, second) = (second, first);
+        one.code = 1;
+        two.code = 2;
+        two.a = true;
+        one.a = false;              // the swap of the last cycle left true here
+        (one, two) = (two, one);
+
+        SecondCell = gValue;
+        SecondCode = (short)7;
+        alias Local = cells[3];
+        Local = Local + SecondCell - SecondCell;
+        aliased = gCells[1];
+        aliasedCode = gItems[1].code;
+
+        outValue = -1;
+        outTwice = -1;
+        outTaken = false;
+        if (gValue != 0 && Half(gValue, out var half) && Half(half, out int quarter))
+        {
+            outValue = half;
+            outTwice = quarter;
+            outTaken = true;
+        }
+        else
+        {
+            // a call skipped by the short circuit leaves the initial value
+            outValue = half;
+            outTwice = quarter;
+        }
+
+        meter.Takt();
+        meter.Trace(meter.Next());
+
+        itemSize = (int)(sizeof(Item));
+        cellsSize = (int)(sizeof(gItems));
+    }
+}

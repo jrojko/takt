@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.time",
+  "attribute": "Time",
+  "haDomain": "time",
+  "name": "Denní čas",
+  "properties": {
+    "Value": {
+      "type": "time",
+      "access": "readWrite"
+    }
+  }
+}

@@ -1,0 +1,125 @@
+// Runtime test (tests/Integration/test_structs.py): struct (D-049) - Takt data structures with value semantics and the IEC
+// STRUCT types T_JAL / T_EZS of the project's ST sources (Structs_user.st) with their global variables zal_101, zal_103, ezs.
+
+global int  tIn;              // test input: command for zal_101
+global int  idx;              // test input: array index
+global bool alarmIn;          // test input
+
+struct Pos
+{
+    byte value;
+    bool moving;
+}
+
+struct Config
+{
+    byte  up = 1;             // defaults of the fields
+    byte  down = 2;
+    Pos[2] limits = [{ value = 0 }, { value = 100, moving = true }];
+    bool  enabled = true;
+    float gain = 0.5;
+}
+
+global Config gCfg = { down = 3 };    // struct global: defaults with an override
+
+type Blind
+{
+    ref T_JAL web;            // IEC struct through a reference (bound to the ST global zal_101)
+    in Config cfg;            // Takt struct through an in port
+    Pos last;                 // struct member
+    int steps;
+
+    void Takt()
+    {
+        if (web.cmd == cfg.up && web.pos < cfg.limits[1].value) { web.pos = web.pos + 10; steps = steps + 1; }
+        if (web.cmd == cfg.down && web.pos > cfg.limits[0].value) { web.pos = web.pos - 10; steps = steps + 1; }
+        web.nahoru = web.cmd == cfg.up;
+        web.dolu = web.cmd == cfg.down;
+        last.value = web.pos;
+        last.moving = web.nahoru || web.dolu;
+    }
+}
+
+program Main
+{
+    Config cfg;                                              // defaults
+    Config cfg2 = { up = 7, limits = [{ value = 5 }, { value = 6, moving = true }] };
+    Blind blind = { web = zal_101, cfg = cfg };
+    T_JAL copy103;                                           // IEC struct as a Takt member
+    T_EZS ezsCopy;
+    Pos[3] history;                                          // array of structs
+    Config cfgCopy;
+    Pos avg;
+    int localUp;                                             // defaults of a local struct
+    int localGainX10;
+    int zeroCheck;                                           // a local struct starts cleared
+    bool copyIndependent;
+    int loopSum;                                             // foreach over an array of structs
+    int globalDown;
+    int cycles;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+
+        // IEC struct global: field write and read, also bool fields
+        zal_101.cmd = (byte)tIn;
+        blind.Takt();
+
+        // whole-struct copies: IEC global -> member, member -> IEC global field by field, Takt struct -> Takt struct
+        zal_103.sp = 42;
+        zal_103.t3 = true;
+        copy103 = zal_103;
+        copy103.cmd = 9;                                     // the copy is independent
+        zal_103.rezim = copy103.cmd;
+        ezs.poplach = alarmIn;
+        ezs.vlhkost = 55.5;
+        ezsCopy = ezs;
+
+        cfgCopy = cfg2;
+        cfgCopy.up = 99;
+        copyIndependent = cfg2.up == 7 && cfgCopy.up == 99 && cfgCopy.limits[1].moving;
+
+        // array of structs: element copy with a run-time index, member of an element
+        history[idx] = blind.last;
+        history[0].moving = true;
+
+        // struct parameters: by value, out, ref
+        Average(cfg2.limits[0], cfg2.limits[1], out avg);
+        Bump(ref history[2]);
+
+        // local structs: defaults, copy, cleared on every call
+        localUp = LocalDefaults();
+        zeroCheck = Cleared();
+
+        loopSum = 0;
+        foreach (Pos p in cfg2.limits) loopSum = loopSum + p.value;
+
+        globalDown = gCfg.down;
+    }
+
+    void Average(Pos a, Pos b, out Pos r)
+    {
+        r.value = (byte)((a.value + b.value) / 2);
+        r.moving = a.moving || b.moving;
+        a.value = 200;                                       // a is a copy: cfg2 stays unchanged
+    }
+
+    void Bump(ref Pos p) { p.value = p.value + 1; }
+
+    int LocalDefaults()
+    {
+        Config c;
+        localGainX10 = (int)(c.gain * 10.0);
+        return c.up * 100 + c.limits[1].value;              // 1 * 100 + 100
+    }
+
+    int Cleared()
+    {
+        Pos p;
+        int before = p.value;
+        p.value = 77;
+        Pos q = p;
+        return before * 1000 + q.value;                      // 0 * 1000 + 77, also on the next cycle
+    }
+}

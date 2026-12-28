@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.duration",
+  "attribute": "Duration",
+  "haDomain": "number",
+  "name": "Doba trvání",
+  "deviceClass": "duration",
+  "properties": {
+    "Value": {
+      "type": "duration",
+      "access": "readWrite",
+      "unit": "ms",
+      "step": 1
+    }
+  }
+}

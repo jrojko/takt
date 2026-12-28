@@ -1,0 +1,46 @@
+// Example 09 – a library for an ST program (D-057): the project has no Takt program. The ST program prgUser (Library_user.st)
+// uses the exported types as function blocks; the task configuration of the Mosaic project (Library_config.st) runs it.
+namespace Lib
+{
+    global int libVersion = 7;            // initial value: P 58 of the library sets it
+    [Public] global int published = 3;    // a published global with an initial value (PUBLIC mirror)
+
+    int Clamp(int v, int lo, int hi) { if (v < lo) return lo; if (v > hi) return hi; return v; }
+}
+
+[IecExport]
+type EdgeCounter
+{
+    in bool pulse;           // VAR_INPUT
+    out int count;           // VAR_OUTPUT
+    out bool limitReached;
+    int step = 2;            // initial value in the ST adapter (step : DINT := 2)
+    int limit = 10;
+    bool last;
+
+    void Takt()
+    {
+        if (pulse && !last) Add(step);
+        last = pulse;
+        limitReached = count >= limit;
+    }
+
+    void Add(int by) { count = Lib.Clamp(count + by, 0, limit); }
+}
+
+[IecExport]
+type Blinker
+{
+    in bool enable;
+    out bool q;
+    out int cycles;
+
+    void Takt()
+    {
+        if (enable)
+        {
+            cycles = cycles + 1;
+            q = cycles % 2 == 1;
+        }
+    }
+}

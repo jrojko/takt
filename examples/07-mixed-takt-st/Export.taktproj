@@ -1,0 +1,10 @@
+{
+  "name": "Export",
+  "target": "F2",
+  "sources": ["Export.takt"],
+  // ST files of the Mosaic project that use the exported types: takt build copies them to the output (CRLF)
+  // and lists them in <name>.files after the adapter Export.iec.st.
+  "iecSources": ["Export_user.st"],
+  // ST programs that the generated cyclic process P 0 calls after Main.Takt(); P 58 calls their initialization.
+  "iecPrograms": ["prgUser"]
+}

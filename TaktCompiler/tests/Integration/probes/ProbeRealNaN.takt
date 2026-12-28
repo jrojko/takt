@@ -1,0 +1,33 @@
+// Runtime probe of D-062: all six comparisons of float and double with NaN in the Takt output.
+// ProbeRealNaN.taktproj builds it with realComparisons "platform" (on F2 the forms of the ST compiler: < is LTF/LTDF,
+// > is GTF/GTDF, == is EQF/EQDF, <= is LTF/LTDF and >= GTF/GTDF, each OR the equality flag %S0.0).
+// ProbeRealNaNIeee.taktproj builds the same source in the default mode "ieee". Measured by probe_real_nan.py through
+// Run-Integration.ps1 -Test.
+global float  gFA;                          // test inputs, written as bit patterns
+global float  gFB;
+global double gDA;
+global double gDB;
+global int    gCycles;
+
+program Main
+{
+    bool fEq; bool fNe; bool fLt; bool fGt; bool fLe; bool fGe;
+    bool dEq; bool dNe; bool dLt; bool dGt; bool dLe; bool dGe;
+
+    void Takt()
+    {
+        fEq = gFA == gFB;
+        fNe = gFA != gFB;
+        fLt = gFA < gFB;
+        fGt = gFA > gFB;
+        fLe = gFA <= gFB;
+        fGe = gFA >= gFB;
+        dEq = gDA == gDB;
+        dNe = gDA != gDB;
+        dLt = gDA < gDB;
+        dGt = gDA > gDB;
+        dLe = gDA <= gDB;
+        dGe = gDA >= gDB;
+        gCycles = gCycles + 1;
+    }
+}

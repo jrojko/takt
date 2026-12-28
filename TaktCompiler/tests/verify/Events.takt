@@ -1,0 +1,238 @@
+// E01, E04, E06: static event bindings through owned members, 'ref' members and interfaces.
+// The trace variables collect one decimal digit per handler, so they show the order of the calls.
+global bool Start;
+global int Order;
+global int OtherOrder;
+global int Offered;
+global bool Consumed;
+
+// E02, E03, E05: a second scenario with its own trigger. The inputs are Run, TakeBy, Enabled, Level and Label.
+global bool Run;
+global int TakeBy;          // the consumable handler which returns true: 1..3, 0 = none
+global bool Enabled;        // left operand of a short-circuited emit
+global int Level;
+global string[12] Label;
+
+global int Trace;           // E02: steps before, inside and after nested synchronous emits
+global int Spellings;
+global int Repeats;
+global int Evaluated;       // E03: digits of the arguments in evaluation order
+global int First1; global int First2; global int Second1; global int Second2;
+global int Level1; global int Level2;
+global string[12] Label1; global string[12] Label2;
+global bool Flag; global int Small; global int Mid; global uint Big; global float Ratio; global time Delay; global int Shade;
+global int Unheard;         // arguments of events without handlers
+global bool UnheardResult;
+global int Calls;           // E05: handlers called by an emit used as an expression
+global bool Result;
+global int Dropped;         // E05: handlers called by an emit used as a statement
+global int Defaults;
+global int Reads;
+global bool Guarded;
+global int Pair;            // E05: two results of one method, a taken one and a free one
+global int OtherGate;
+
+enum Colour { Red, Green = 5, Blue }
+
+interface IButton
+{
+    event Pressed;
+    event bool Offer(int code);
+}
+
+type WallButton : IButton
+{
+    event Pressed;
+    event bool Offer(int value);
+
+    void Press() { emit Pressed(); }
+    bool Ask(int code) { return emit Offer(code); }
+}
+
+type RemoteButton : IButton
+{
+    event Pressed;
+    event bool Offer(int code);
+
+    void Press() { emit Pressed(); }
+}
+
+type Relay
+{
+    event Fired;
+    void Fire() { emit Fired(); }
+}
+
+type Beeper
+{
+    event Changed;              // three spellings of an event without a result and without parameters
+    event void Cleared;
+    event Reset();
+
+    void Work() { Trace = Trace * 10 + 1; emit Changed(); Trace = Trace * 10 + 3; }
+    void Spell() { emit Changed(); emit Cleared(); emit Reset(); }
+    void Repeat(int count) { for (int i = 0; i < count; i = i + 1) { emit Cleared(); } }
+}
+
+type Sensor
+{
+    event Pair(int first, int second);
+    event Snapshot(int level, string[12] label);
+    event Typed(bool flag, sbyte small, short mid, uint big, float ratio, time delay, Colour shade);
+
+    int Next(int digit) { Evaluated = Evaluated * 10 + digit; return digit * 10; }
+    void SendPair() { emit Pair(second: Next(2), first: Next(1)); }
+    void SendSnapshot() { emit Snapshot(Level, Label); }
+    void SendTyped() { emit Typed(true, -5, -30000, 4000000000, 2.5, 1500ms, Colour.Blue); }
+}
+
+type Gate
+{
+    event bool Request(int code);
+
+    int Read(int code) { Reads = Reads + 1; return code; }
+    bool Ask(int code) { return emit Request(Read(code)); }
+    void Drop(int code) { emit Request(Read(code)); }
+    void Guard(int code) { Guarded = Enabled && emit Request(Read(code)); }
+    void Act(int code) { if (!emit Request(Read(code))) { Defaults = Defaults + 1; } }
+    int Twice(int taken, int free)
+    {
+        bool a = emit Request(taken);
+        bool b = emit Request(free);
+        return (a ? 10 : 0) + (b ? 1 : 0);
+    }
+}
+
+type Panel
+{
+    ref WallButton direct;
+    ref IButton contract;
+    ref IButton[] all;
+}
+
+type Room
+{
+    WallButton own;
+    Panel panel = { direct = &own, contract = &own, all = [&own] };
+}
+
+program Events
+{
+    WallButton wall;
+    RemoteButton remote;
+    Panel panel = { direct = &wall, contract = &remote, all = [&wall, &remote] };
+    Room[2] rooms;
+    Beeper beeper;
+    Beeper silent;      // no handlers
+    Relay relay;
+    Sensor sensor;
+    Gate gate;
+    Gate spare;
+
+    event Idle(int code);                // events of the program have no handlers
+    event bool Ignored(int code);
+
+    on beeper.Changed { Trace = Trace * 10 + 2; relay.Fire(); Trace = Trace * 10 + 5; }
+    on relay.Fired Trace = Trace * 10 + 4;
+    on beeper.Changed Spellings = Spellings * 10 + 1;
+    on beeper.Cleared { Spellings = Spellings * 10 + 2; Repeats = Repeats + 1; }
+    on beeper.Reset() Spellings = Spellings * 10 + 3;
+
+    // the first handler changes its own parameters; the second one, with other names, must not see that
+    on sensor.Pair(int first, int second) { First1 = first; Second1 = second; first = 0; second = 0; }
+    on sensor.Pair(int a, int b) { First2 = a; Second2 = b; }
+
+    // the first handler changes the sources of the arguments; both receive the values from the moment of 'emit'
+    on sensor.Snapshot(int level, string[12] label) { Level = level + 100; Label = "changed"; Level1 = level; Label1 = label; }
+    on sensor.Snapshot(int level, string[12] label) { Level2 = level; Label2 = label; }
+
+    on sensor.Typed(bool flag, sbyte small, short mid, uint big, float ratio, time delay, Colour shade)
+    {
+        Flag = flag; Small = small; Mid = mid; Big = big; Ratio = ratio; Delay = delay; Shade = (int)shade;
+    }
+
+    on gate.Request(int code) { Calls = Calls * 10 + 1; return TakeBy == 1 || code == 91; }
+    on gate.Request(int code) { Calls = Calls * 10 + 2; return TakeBy == 2; }
+    on gate.Request(int code) { Calls = Calls * 10 + 3; return TakeBy == 3; }
+    on spare.Request(int code) { OtherGate = OtherGate * 10 + code; return false; }
+
+    int Unseen(int digit) { Unheard = Unheard * 10 + digit; return digit; }
+
+    // wall: four spellings of one instance, called in the order written here
+    on wall.Pressed Order = Order * 10 + 1;
+    on panel.direct.Pressed Order = Order * 10 + 2;
+    on panel.all[0].Pressed Order = Order * 10 + 3;
+    on wall.Pressed Order = Order * 10 + 4;
+
+    // remote: the same interface type, another implementation
+    on panel.contract.Pressed OtherOrder = OtherOrder * 10 + 5;
+    on panel.all[1].Pressed OtherOrder = OtherOrder * 10 + 6;
+
+    // a reference declared inside a component, in one element of an instance array
+    on rooms[1].panel.contract.Pressed OtherOrder = OtherOrder * 10 + 7;
+
+    on panel.all[0].Offer(int code)
+    {
+        Offered = Offered * 10 + 1;
+        return code == 1;
+    }
+    on wall.Offer(int code)
+    {
+        Offered = Offered * 10 + 2;
+        return code == 2;
+    }
+
+    void Takt()
+    {
+        on rising(Start)
+        {
+            Order = 0;
+            OtherOrder = 0;
+            Offered = 0;
+            wall.Press();
+            remote.Press();
+            rooms[0].own.Press();   // no handler is bound to this instance
+            rooms[1].own.Press();
+            Consumed = wall.Ask(1);
+        }
+
+        on rising(Run)
+        {
+            Spellings = 0;
+            beeper.Spell();
+            silent.Spell();         // the same method on an instance without handlers
+            int spelled = Spellings;
+
+            Trace = 0;              // after Spell, whose Changed also writes the trace
+            beeper.Work();
+            Trace = Trace * 10 + 6;
+            silent.Work();          // only the steps 1 and 3
+
+            Repeats = 0;
+            beeper.Repeat(7);
+            silent.Repeat(3);
+            Spellings = spelled;    // Work and Repeat raised Changed and Cleared again
+
+            Evaluated = 0; First1 = 0; First2 = 0; Second1 = 0; Second2 = 0;
+            sensor.SendPair();
+            sensor.SendSnapshot();
+            sensor.SendTyped();
+
+            Unheard = 0;
+            emit Idle(Unseen(1));
+            UnheardResult = emit Ignored(Unseen(2)) || emit Ignored(Unseen(3));
+
+            Calls = 0; Reads = 0; Defaults = 0; OtherGate = 0;
+            Result = gate.Ask(7);
+            int asked = Calls;
+            Calls = 0;
+            gate.Drop(7);
+            Dropped = Calls;
+            gate.Act(7);
+            gate.Guard(7);
+            Pair = gate.Twice(91, 7);
+            Calls = asked;
+            spare.Drop(4);          // must call only the handler of 'spare'
+        }
+    }
+}

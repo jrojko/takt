@@ -1,0 +1,6 @@
+CONFIGURATION Simulation
+  RESOURCE CPM
+    TASK FreeWheeling(Number := 0);
+    PROGRAM Main WITH FreeWheeling : prgSimulation ();
+  END_RESOURCE
+END_CONFIGURATION

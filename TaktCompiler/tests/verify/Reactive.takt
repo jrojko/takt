@@ -1,0 +1,55 @@
+// R12-R21: pulse, blink, repeat, delay, hold, then, signal, triggered, until, while.
+// Checked by tests/Integration/test_reactive.py.
+// The program counts edges itself, so the test does not depend on how fast it can poll.
+global bool gStart;
+global bool gStop;
+global bool gRun;
+global bool gInput;
+global bool gHeld;
+global bool gSequence;
+global bool gSequenceActive;
+global bool gSequenceDone;
+
+global bool gPulse;
+global bool gControlled;
+global bool gBlink;
+global bool gBurst;
+
+program Controller
+{
+    int pulseRises;
+    int controlledRises;
+    int blinkRises;
+    int burstRises;
+    int sent;
+    int periodic;
+    int sequenceRises;
+    int completions;
+
+    void Takt()
+    {
+        gPulse = pulse(2s) triggered rising(gStart);
+        gControlled = pulse(20s) triggered rising(gStart) until gStop;
+        gBlink = blink(500ms, 1s) while gRun;
+        gBurst = repeat(blink(300ms), 3) triggered rising(gStart) until gStop;
+
+        on rising(gPulse) pulseRises = pulseRises + 1;
+        on rising(gControlled) controlledRises = controlledRises + 1;
+        on rising(gBlink) blinkRises = blinkRises + 1;
+        on rising(gBurst) burstRises = burstRises + 1;
+
+        on repeat(every(400ms), 3) sent = sent + 1;
+        if (every(500ms) while gRun) periodic = periodic + 1;
+
+        gHeld = hold(gInput, 2s);
+
+        // two short beeps, a pause and one long beep
+        signal sequence = (repeat(blink(300ms), 2) then delay(1s) then pulse(1s))
+            triggered rising(gStart) until gStop;
+        gSequence = sequence;
+        gSequenceActive = sequence.Active;
+        gSequenceDone = sequence.Completed;
+        on rising(sequence) sequenceRises = sequenceRises + 1;
+        on rising(sequence.Completed) completions = completions + 1;
+    }
+}

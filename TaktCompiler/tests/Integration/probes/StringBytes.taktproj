@@ -1,0 +1,1 @@
+{"name":"StringBytes","target":"F2","sources":["StringBytes.takt"],"libraries":["StdLib_V23_20261021.mlb","ToStringLib_V13_20110203.mlb","ConvertLib_V28_20260924.mlb"]}

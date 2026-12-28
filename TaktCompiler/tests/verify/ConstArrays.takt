@@ -1,0 +1,69 @@
+// Constant arrays in code memory (tests/Integration/test_constarrays.py, D-080): const T[N] name = [ ... ];
+// #data byte __Init___x + #def __Const__x T[N] (like the ST compiler); an element is read with LEA, index, RCHK, MUL, ADD, LDI*.
+// No RAM and no initialization at run time; one table per constant, not per instance.
+
+global int idx;                         // test input 0..3
+
+const ushort[4] Crc = [0, 4129, 8258, 65535];
+const short[3] Signed = [-2, 300, -32768];
+const int[4] Big = [5, -6, 7, 100000];
+const float[2] Fl = [1.25, -0.5];
+const byte[3] Raw = [255, 1, 128];
+const uint[2] Wide = [4000000000, 7];
+const int Base = 10;
+const int[3] Calc = [Base * 2, Base + 5, -Base];   // constant expressions
+
+int Twice(int n)
+{
+    return Big[n] * 2;                  // free function reads a global constant array
+}
+
+type Meter
+{
+    const ushort[3] Steps = [100, 200, 300];   // one table of the type, not one per instance
+    int sum;
+
+    void Add(int k)
+    {
+        sum = sum + Steps[k];
+    }
+}
+
+program Ca
+{
+    Meter a;
+    Meter b;
+    int crcIdx;
+    int signedIdx;
+    int sumSigned;
+    int bigIdx;
+    float flSum;
+    int rawSum;
+    uint wideIdx;
+    int calcIdx;
+    int funcResult;
+    int meterA;
+    int meterB;
+    int cycles;
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        crcIdx = Crc[idx];
+        signedIdx = Signed[idx % 3];
+        sumSigned = Signed[0] + Signed[1] * 2 + Signed[2];     // constant indexes
+        bigIdx = Big[idx];
+        flSum = Fl[0] + Fl[1] * 2.0 + Fl[idx % 2];
+        rawSum = Raw[0] + Raw[1] + Raw[2];
+        wideIdx = Wide[idx % 2];
+        calcIdx = Calc[idx % 3];
+        funcResult = Twice(idx);
+        a.sum = 0;
+        b.sum = 0;
+        a.Add(idx % 3);
+        b.Add(2);
+        b.Add(idx % 3);
+        meterA = a.sum;
+        meterB = b.sum;
+    }
+}

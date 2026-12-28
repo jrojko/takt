@@ -1,0 +1,41 @@
+// D-071: VAR_IN_OUT of an IEC function block (StInOut_user.st) is a structure (an element of an array is allowed); the call passes
+// its address: block(name: ref variable). Runtime test: tests/Integration/test_stinout.py
+
+global bool go;       // test input: a rising edge runs the two Adder blocks once
+global int addIn;      // test input: value added by the blocks
+global int sumTotal;   // sumA.total
+global int sumCnt;     // sumA.cnt
+global int sumLast;    // sumA.last
+global bool sumOk;     // sumA.ok
+global int elemTotal;  // list[1].total (an element of the array bound to the second block)
+global int elemCnt;    // list[1].cnt
+global int firstTotal; // list[0].total must stay untouched
+global int grandTotal; // sums.grand = sumA.total + list[1].total
+
+program Main
+{
+    Adder ad;
+    Adder ad2;
+    Tally sums;
+    T_SUM sumA;
+    T_SUM[3] list;
+
+    void Takt()
+    {
+        if (rising(go))
+        {
+            ad(add: addIn, rec: ref sumA);
+            ad2(add: 100, rec: ref list[1]);
+        }
+
+        sums(second: ref list[1], first: ref sumA);
+        sumTotal = sumA.total;
+        sumCnt = sumA.cnt;
+        sumLast = sumA.last;
+        sumOk = sumA.ok;
+        elemTotal = list[1].total;
+        elemCnt = list[1].cnt;
+        firstTotal = list[0].total;
+        grandTotal = sums.grand;
+    }
+}

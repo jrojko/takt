@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.temperature",
+  "attribute": "Temperature",
+  "haDomain": "sensor",
+  "name": "Teplota",
+  "deviceClass": "temperature",
+  "stateClass": "measurement",
+  "properties": {
+    "Value": {
+      "type": "number",
+      "unit": "°C"
+    }
+  }
+}

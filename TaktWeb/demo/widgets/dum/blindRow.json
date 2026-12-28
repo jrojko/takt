@@ -1,0 +1,58 @@
+{
+  "$schema": "../../../runtime/schema.json#/$defs/widget",
+  "title": "Řádek žaluzie",
+  "representation": "row",
+  "inputs": {
+    "device": {
+      "type": "component",
+      "profile": "cover"
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "events": {
+    "select": {
+      "type": "component",
+      "profile": "cover"
+    }
+  },
+  "body": {
+    "type": "row",
+    "layout": "device-row",
+    "children": [
+      {
+        "type": "text",
+        "text": {
+          "ref": "input",
+          "key": "name"
+        },
+        "style": "strong"
+      },
+      {
+        "type": "value",
+        "value": {
+          "ref": "property",
+          "device": {
+            "ref": "input",
+            "key": "device"
+          },
+          "property": "position"
+        },
+        "unit": "%"
+      },
+      {
+        "type": "button",
+        "label": "Detail",
+        "action": {
+          "kind": "emit",
+          "event": "select",
+          "value": {
+            "ref": "input",
+            "key": "device"
+          }
+        }
+      }
+    ]
+  }
+}

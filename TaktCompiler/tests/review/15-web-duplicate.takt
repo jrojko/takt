@@ -1,0 +1,7 @@
+type Device { ushort command; }
+program Audit
+{
+    Device alpha;
+    Device beta;
+    void Takt() { }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "plain_iec_program",
+  "sources": ["12-empty-component.takt"],
+  "iecSources": ["18-plain-iec-user.st"],
+  "iecPrograms": ["AuditPlain"]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Other",
+  "target": "F2",
+  "sources": ["RetainOther.takt"],
+  "libraries": ["StdLib_V23_20261021.mlb"]
+}

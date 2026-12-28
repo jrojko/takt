@@ -1,0 +1,16 @@
+﻿// Project1 for the CP-1001 rewritten from ST to Takt.
+// The original prgMain: r0_p5_DO.DO1 := r0_p5_DI.DI0;
+// The inputs and outputs of the IR-1061 module have aliases in the IOConfigurator.
+
+alias input = IO.Input_DI0;
+alias output = IO.Output_DO1;
+
+alias Temperature = float;
+
+program Main
+{
+    void Takt()
+    {
+        output = input;
+    }
+}

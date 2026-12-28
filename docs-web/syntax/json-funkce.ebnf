@@ -1,0 +1,9 @@
+(* Reader's rules for the built-in reading and writing of JSON. *)
+jsonCalls = "json", ".", ( "parse", "(", source, ",", jsonObjectMap, [ jsonEncodingOption ], [ "," ], ")"
+         | "tryGet", "(", source, ",", path, ",", "out", target, [ jsonEncodingOption ], [ "," ], ")"
+         | "deserialize", "(", source, ",", "out", target, [ jsonEncodingOption ], [ "," ], ")"
+         | "serialize", "(", value, [ "," ], ")" ) ;
+jsonEncodingOption = ",", "encoding", ":", stringLiteral ;
+jsonObjectMap = "{", jsonMapEntry, { ",", jsonMapEntry }, [ "," ], "}" ;
+jsonMapEntry = key, ( [ "?" ], ":", ( jsonObjectMap | "out", target, [ ",", "count", ":", "out", count ] )
+         | "?", ":", "out", scalarTarget, "=", constantExpression ) ;

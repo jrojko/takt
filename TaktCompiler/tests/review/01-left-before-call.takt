@@ -1,0 +1,15 @@
+program Audit
+{
+    int state = 3;
+    [Public] int observed;
+    bool done;
+
+    int Change() { state = 7; return 1; }
+
+    void Takt()
+    {
+        if (done) return;
+        observed = state + Change();
+        done = true;
+    }
+}

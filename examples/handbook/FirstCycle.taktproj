@@ -1,0 +1,6 @@
+{
+  "name": "FirstCycle",
+  "target": "F2",
+  "sources": ["FirstCycle.takt"],
+  "output": "out"
+}

@@ -1,0 +1,20 @@
+(* Reader's grammar of the chapter. Takt.ebnf and Takt.g4 are more general;
+   the compiler checks the types of arguments and the permitted combinations. *)
+timedDeclaration = ("bool" | "signal"), Identifier, "=", timedConstruction, ";" ;
+timedConstruction = (timedCall | timedSequence), [timedControl]
+                  | "(", timedConstruction, ")" ;
+timedCall         = "pulse", "(", duration, [ "," ], ")"
+                  | "delay", "(", duration, [ "," ], ")"
+                  | "blink", "(", ( duration | onDuration, ",", offDuration ), [ "," ], ")"
+                  | "hold", "(", condition, ",", duration, [ "," ], ")"
+                  | "repeat", "(", source, ",", count, [ "," ], ")"
+                  | "(", timedCall, ")" ;
+timedSequence     = timedFinitePhase, "then", { timedFinitePhase, "then" }, timedLastPhase
+                  | "(", timedSequence, ")" ;
+timedFinitePhase = "pulse", "(", duration, [ "," ], ")" | "delay", "(", duration, [ "," ], ")"
+                 | "repeat", "(", source, ",", count, [ "," ], ")" | "(", timedFiniteSequence, ")" | "(", timedFinitePhase, ")" ;
+timedFiniteSequence = timedFinitePhase, { "then", timedFinitePhase }, "then", timedFinitePhase ;
+timedLastPhase   = timedCall | detectorOrTimer | "(", timedSequence, ")" ;
+timedControl      = "triggered", triggerSource, ["until", condition]
+                  | "until", condition, ["while", condition]
+                  | "while", condition ;

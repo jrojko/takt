@@ -1,0 +1,49 @@
+// Example 03 – interfaces and groups of devices.
+//
+// Shows: an interface, types that implement it, an array of references whose length comes from the initializer,
+// foreach over references, a polymorphic call and one instance shared by several groups.
+// The program is the same as TaktCompiler/tests/verify/Groups.takt (verified on F2 10/10 and K 10/10).
+
+global int  cmd;      // command: 1 turn all on, 2 turn all off, 3 turn off only the lamps (the program clears it)
+global bool anyOn;    // anything is on or running
+global bool lampsOn;  // some lamp is on
+
+interface ISwitchable { bool IsOn(); void Set(bool on); }
+
+type Lamp : ISwitchable
+{
+    bool state; int sets;
+    bool IsOn() { return state; }
+    void Set(bool on) { state = on; sets = sets + 1; }
+}
+
+type Fan : ISwitchable
+{
+    int speed;
+    bool IsOn() { return speed > 0; }
+    void Set(bool on) { if (on) speed = 3; else speed = 0; }
+}
+
+// The group does not know the concrete types of its members, only the interface.
+type Group
+{
+    ref ISwitchable[] items;     // an array of references without a length: the initializer of each instance sets it
+    bool AnyOn() { foreach (ref ISwitchable x in items) if (x.IsOn()) return true; return false; }
+    void SetAll(bool on) { foreach (ref ISwitchable x in items) x.Set(on); }
+}
+
+program Main
+{
+    Lamp a; Lamp b; Fan f;
+    Group all = { items = [&a, &f, &b] };
+    Group lamps = { items = [&a, &b] };       // a and b belong to two groups, the instances are not copied
+    void Takt()
+    {
+        if (cmd == 1) all.SetAll(true);
+        if (cmd == 2) all.SetAll(false);
+        if (cmd == 3) lamps.SetAll(false);
+        cmd = 0;
+        anyOn = all.AnyOn();
+        lampsOn = lamps.AnyOn();
+    }
+}

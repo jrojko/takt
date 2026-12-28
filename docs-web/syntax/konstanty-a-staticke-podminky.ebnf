@@ -1,0 +1,2 @@
+(* Static branch of the statement rule. *)
+staticIfStatement = "static", "if", "(", expression, ")", statement, [ "else", statement ] ;

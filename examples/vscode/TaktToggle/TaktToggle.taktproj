@@ -1,0 +1,6 @@
+{
+  "name": "TaktToggle",
+  "target": "K",
+  "sources": ["TaktToggle/TaktToggle/*.takt"],
+  "output": "TaktToggle/TaktToggle/out"
+}

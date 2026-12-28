@@ -1,0 +1,5 @@
+(* Forms of a separate statement. The core of a simple or compound assignment may also be in the header of a for. *)
+assignmentCommandDoc = assignmentCore, ";" | chainedAssignmentDoc ;
+chainedAssignmentDoc = writableTarget, "=", writableTarget, "=", { writableTarget, "=" }, valueExpression, ";" ;
+assignmentCore = writableTarget, assignmentOperator, valueExpression ;
+assignmentOperator = "=" | "+=" | "-=" | "*=" | "/=" | "%=" | "<<=" | ">>=" | "&=" | "^=" | "|=" ;

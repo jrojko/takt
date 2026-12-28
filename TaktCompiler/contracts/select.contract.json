@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.select",
+  "attribute": "Select",
+  "haDomain": "select",
+  "name": "Výběr",
+  "properties": {
+    "Option": {
+      "type": "enum",
+      "access": "readWrite"
+    }
+  }
+}

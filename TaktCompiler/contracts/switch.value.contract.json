@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.switch.value",
+  "attribute": "Switch",
+  "haDomain": "switch",
+  "name": "Přepínač",
+  "properties": {
+    "Value": {
+      "type": "bool",
+      "access": "readWrite"
+    }
+  }
+}

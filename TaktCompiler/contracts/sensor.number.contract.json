@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "takt.sensor.number",
+  "attribute": "Sensor",
+  "haDomain": "sensor",
+  "name": "Číselný senzor",
+  "properties": {
+    "Value": {
+      "type": "number"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "foxtrot-vscode-development",
+  "private": true,
+  "workspaces": ["TaktWorkbench"],
+  "engines": { "node": ">=22", "npm": ">=10" },
+  "scripts": {
+    "build": "npm run build --workspace takt-workbench",
+    "test": "npm run build && npm test --workspace takt-workbench",
+    "package": "npm run build && npm run vsix --workspace takt-workbench",
+    "test:host": "npm run build && tsc -p TaktWorkbench/test && node testing/vscode/vscode-smoke.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "@types/vscode": "1.100.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.27.3",
+    "typescript": "5.9.3",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.3.0"
+  }
+}

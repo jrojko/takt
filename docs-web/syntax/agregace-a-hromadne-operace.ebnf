@@ -1,0 +1,3 @@
+(* Reader's syntax of the built-in reductions over an array. *)
+arrayReduction = ("any" | "all" | "none" | "count" | "sum"), "(", projection, [ "," ], ")"
+               | ("min" | "max" | "avg"), "(", projection, [ ",", "empty", ":", defaultValue ], [ "," ], ")" ;

@@ -1,0 +1,39 @@
+// Compile probe of block 5 (uncalled code): instantiated types whose methods are never called and which need no
+// initialization. Expected shape: #defpou T_Silent and T_Idle without a #pou of the same name. Only compiled.
+global int cycles;
+global int seen;
+
+type Silent
+{
+    int value;
+
+    void Raise(int by) { value = value + by; }
+    int Twice() { return value * 2; }
+}
+
+type Idle
+{
+    bool flag;
+
+    void Flip() { flag = !flag; }
+}
+
+type Watcher
+{
+    ref Silent target;
+}
+
+program Main
+{
+    Silent single;
+    Silent[3] row;
+    Idle idle;
+    Watcher watcher = { target = &row[1] };
+
+    void Takt()
+    {
+        cycles = cycles + 1;
+        seen = single.value + row[2].value + watcher.target.value;
+        if (idle.flag) { seen = 0; }
+    }
+}
